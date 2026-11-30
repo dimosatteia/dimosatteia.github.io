@@ -2,9 +2,9 @@
 title: "Preview: Alert grouping και entity mapping στα custom detections"
 seoTitle: "Preview: Alert grouping στα custom detections του Defender"
 slug: "defender-xdr-custom-detection-alert-grouping-entity-mapping"
-date: 2026-11-27T08:05:00+02:00
-lastmod: 2026-11-27T08:05:00+02:00
-draft: true
+date: 2026-11-30T11:05:00+02:00
+lastmod: 2026-11-30T11:05:00+02:00
+draft: false
 keywords:
   - Microsoft Defender XDR
   - custom detection rules
@@ -44,12 +44,12 @@ verification:
     status: "Public Preview"
     license: "Δεν αναφέρεται"
     source: "https://learn.microsoft.com/en-us/defender-xdr/custom-detection-rules#alert-grouping-preview"
-    verified: 2026-11-26
+    verified: 2026-11-30
   - feature: "Expanded entity mapping: έως τέσσερα identifiers ανά entity, ίδιος τύπος entity πολλές φορές, νέα identifiers"
     status: "Public Preview"
     license: "Δεν αναφέρεται"
     source: "https://learn.microsoft.com/en-us/defender-xdr/custom-detection-rules#expanded-entity-mapping"
-    verified: 2026-11-26
+    verified: 2026-11-30
 # MITRE ATT&CK®: ονόματα στο data/mitre.yaml
 mitre: ["M1047"]
 ---
@@ -130,4 +130,4 @@ mitre: ["M1047"]
 
 Επιπλέον πηγές: [Create custom detection rules in Microsoft Defender XDR](https://learn.microsoft.com/en-us/defender-xdr/custom-detection-rules) · [Manage existing custom detection rules](https://learn.microsoft.com/en-us/defender-xdr/custom-detection-manage) · [What's new in Microsoft Defender XDR](https://learn.microsoft.com/en-us/defender-xdr/whats-new) · [What's new in Microsoft Defender unified RBAC](https://learn.microsoft.com/en-us/defender-xdr/whats-new-in-microsoft-defender-urbac). Δεν βρέθηκε ανακοίνωση στο Message Center για τη δυνατότητα. Το θέμα πρωτοεμφανίστηκε στο [Microsoft 365 Security: τι άλλαξε (εβδομάδα 48/2026)](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w48/).
 
-Τελευταίος έλεγχος στοιχείων: 26 Νοεμβρίου 2026.
+Τελευταίος έλεγχος στοιχείων: 30 Νοε 2026.
