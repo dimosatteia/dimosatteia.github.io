@@ -1,10 +1,13 @@
 ---
 title: "Microsoft Entra Conditional Access Μέρος 3: Από τον σχεδιασμό στις πρώτες πολιτικές, με ασφάλεια"
 seoTitle: "Conditional Access Μέρος 3: σχεδιασμός και υλοποίηση"
-# Προσωρινή ημερομηνία: αλλάζει στην πραγματική ημερομηνία δημοσίευσης
-date: 2026-10-19T11:00:00+03:00
-lastmod: 2026-10-19T11:00:00+03:00
-draft: true
+slug: conditional-access-meros-3-ylopoiisi-stin-praxi
+date: 2026-11-30T11:30:00+02:00
+lastmod: 2026-11-30T11:30:00+02:00
+draft: false
+# Εμφανίζεται ως «Νέο άρθρο» στην αρχική και πρώτο στα «Πρόσφατα Άρθρα» (weight -13: πάνω από το τεύχος 48, που έχει -12)
+homeHighlight: true
+weight: -13
 keywords:
   - Conditional Access deployment plan
   - Conditional Access naming convention
@@ -45,52 +48,52 @@ verification:
     status: "Generally Available"
     license: "Microsoft Entra ID P1 (risk-based: P2)"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/plan-conditional-access"
-    verified: 2026-10-19
+    verified: 2026-11-30
   - feature: "Conditional Access policy templates"
     status: "Generally Available"
     license: "Microsoft Entra ID P1"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-policy-common"
-    verified: 2026-10-19
+    verified: 2026-11-30
   - feature: "Conditional Access Optimization Agent"
     status: "Generally Available"
     license: "Microsoft Entra ID P1 και Microsoft Security Copilot (SCU)"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/plan-conditional-access"
-    verified: 2026-10-19
+    verified: 2026-11-30
   - feature: "Report-only mode και policy impact"
     status: "Generally Available"
     license: "Microsoft Entra ID P1"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-report-only"
-    verified: 2026-10-19
+    verified: 2026-11-30
   - feature: "Require multifactor authentication for all users (authentication strength)"
     status: "Generally Available"
     license: "Microsoft Entra ID P1"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-all-users-mfa-strength"
-    verified: 2026-10-19
+    verified: 2026-11-30
   - feature: "Register security information: εφαρμογή και στην εγγραφή Windows Hello for Business και macOS Platform SSO"
     status: "Σε ισχύ από 6 Ιουλίου 2026"
     license: "Microsoft Entra ID P1"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-all-users-security-info-registration"
-    verified: 2026-10-19
+    verified: 2026-11-30
   - feature: "Phishing-resistant MFA για administrators"
     status: "Generally Available"
     license: "Microsoft Entra ID P1"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-admin-phish-resistant-mfa"
-    verified: 2026-10-19
+    verified: 2026-11-30
   - feature: "Block legacy authentication"
     status: "Generally Available"
     license: "Microsoft Entra ID P1 (ή Security defaults)"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-legacy-authentication"
-    verified: 2026-10-19
+    verified: 2026-11-30
   - feature: "Named locations (IP ranges, χώρες)"
     status: "Generally Available"
     license: "Microsoft Entra ID P1"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-assignment-network"
-    verified: 2026-10-19
+    verified: 2026-11-30
   - feature: "Compliant network check"
     status: "Generally Available"
     license: "Άδεια Global Secure Access"
     source: "https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-compliant-network"
-    verified: 2026-10-19
+    verified: 2026-11-30
 # MITRE ATT&CK®: ονόματα στο data/mitre.yaml
 mitre: ["T1078.004", "T1110", "T1110.003", "T1528", "M1032", "M1026"]
 ---
@@ -170,7 +173,7 @@ mitre: ["T1078.004", "T1110", "T1110.003", "T1528", "M1032", "M1026"]
 
 ## Η πρώτη σου πολιτική: δημιουργία, report-only και έλεγχος
 
-Κάθε πολιτική, όποια κι αν είναι, ακολουθεί τον ίδιο κύκλο: **δημιουργία σε report-only, έλεγχος, επιβολή, παρακολούθηση**.
+Σχεδόν κάθε πολιτική ακολουθεί τον ίδιο κύκλο: **δημιουργία σε report-only, έλεγχος, επιβολή, παρακολούθηση**. Η εξαίρεση είναι οι πολιτικές που στοχεύουν **user actions**, όπως το Register security information και το Register or join devices: η Microsoft σημειώνει ότι το report-only δεν τις αξιολογεί. Αυτές τις δοκιμάζεις σε On, πρώτα μόνο σε μια ομάδα pilot.
 
 ### Δημιουργία
 
@@ -185,7 +188,7 @@ mitre: ["T1078.004", "T1110", "T1110.003", "T1528", "M1032", "M1026"]
 
 Η Microsoft προτείνει κάθε πολιτική να μένει σε report-only **τουλάχιστον μία εβδομάδα**. Σε αυτό το διάστημα αξιολογείται σε κάθε πραγματικό sign-in, χωρίς να επιβάλλει τίποτα. Το αποτέλεσμα το βλέπεις σε δύο σημεία:
 
-- **Policy impact:** στη σελίδα της πολιτικής, με **View policy impact**. Δείχνει σε γράφημα πόσα sign-ins θα πετύχαιναν, θα αποτύγχαναν ή δεν θα επηρεάζονταν, και παραδείγματα sign-ins που δεν θα πληρούσαν την πολιτική.
+- **Policy impact (preview):** στη σελίδα της πολιτικής, με **View policy impact**. Δείχνει σε γράφημα πόσα sign-ins θα πετύχαιναν, θα αποτύγχαναν ή δεν θα επηρεάζονταν, και παραδείγματα sign-ins που δεν θα πληρούσαν την πολιτική.
 - **Sign-in logs:** σε κάθε sign-in, η καρτέλα **Report-only** δείχνει το αποτέλεσμα κάθε report-only πολιτικής, π.χ. Report-only: Success, Failure ή Not applied.
 
 [![Το policy impact μιας report-only πολιτικής MFA για όλους](/images/Conditional-Access/ca-p3-policy-impact.webp)](/images/Conditional-Access/ca-p3-policy-impact.webp)
@@ -216,11 +219,11 @@ mitre: ["T1078.004", "T1110", "T1110.003", "T1528", "M1032", "M1026"]
 2. **Target resources → User actions:** **Register security information**.
 3. **Network:** Include **Any location**, Exclude **All trusted locations**.
 4. **Grant:** **Require authentication strength**.
-5. **Enable policy:** Report-only.
+5. **Enable policy:** On, αλλά πρώτα μόνο για μια ομάδα pilot. Το report-only δεν αξιολογεί πολιτικές σε user actions, οπότε στο βήμα 1 κάνε αρχικά Include την ομάδα με τον test user αντί για **All users**. Όταν η εγγραφή δουλεύει όπως περιμένεις, άλλαξε το Include σε **All users**.
 
 Οι νέοι χρήστες, που δεν έχουν ακόμη μέθοδο MFA, παίρνουν από τον admin ένα **Temporary Access Pass**. Ικανοποιεί την απαίτηση MFA και τους επιτρέπει να εγγραφούν από οποιαδήποτε συσκευή ή τοποθεσία.
 
-> ⚠️ **Αλλαγή σε ισχύ από τις 6 Ιουλίου 2026:** οι πολιτικές για το **Register security information** εφαρμόζονται πλέον και στην εγγραφή credentials του **Windows Hello for Business** και του **macOS Platform SSO**. Αν η πολιτική σου ζητά συγκεκριμένο authentication strength ή trusted location, θα το ζητήσει και εκεί. Έλεγξέ τη σε report-only, ειδικά πριν από μαζικό onboarding συσκευών.
+> ⚠️ **Αλλαγή σε ισχύ από τις 6 Ιουλίου 2026:** οι πολιτικές για το **Register security information** εφαρμόζονται πλέον και στην εγγραφή credentials του **Windows Hello for Business** και του **macOS Platform SSO**. Αν η πολιτική σου ζητά συγκεκριμένο authentication strength ή trusted location, θα το ζητήσει και εκεί. Δοκίμασέ τη σε ομάδα pilot, ειδικά πριν από μαζικό onboarding συσκευών, αφού το report-only δεν αξιολογεί πολιτικές σε user actions.
 
 ### Βήμα 2: η βασική πολιτική MFA
 
@@ -235,7 +238,7 @@ mitre: ["T1078.004", "T1110", "T1110.003", "T1528", "M1032", "M1026"]
 
 ### Βήμα 3: MFA για device join και registration
 
-Στη φάση 2 η Microsoft προτείνει και πολιτική για το user action **Register or join devices**, με **Require MFA** ή **Require authentication strength**. Θυμήσου από το Μέρος 2 ότι, αν τη χρησιμοποιήσεις, το **Require Multifactor Authentication to register or join devices with Microsoft Entra** στις Device settings πρέπει να είναι **No**.
+Στη φάση 2 η Microsoft προτείνει και πολιτική για το user action **Register or join devices**, με **Require MFA** ή **Require authentication strength**. Όπως και στο βήμα 1, το report-only δεν την αξιολογεί, οπότε τη δοκιμάζεις σε On πρώτα σε ομάδα pilot. Θυμήσου από το Μέρος 2 ότι, αν τη χρησιμοποιήσεις, το **Require Multifactor Authentication to register or join devices with Microsoft Entra** στις Device settings πρέπει να είναι **No**.
 
 ## Προστασία των admins με phishing-resistant MFA
 
@@ -299,7 +302,7 @@ mitre: ["T1078.004", "T1110", "T1110.003", "T1528", "M1032", "M1026"]
 - **Το trusted location δεν είναι απόδειξη.** Ένα sign-in από το εταιρικό δίκτυο μπορεί να προέρχεται από παραβιασμένο υπολογιστή. Χρησιμοποίησε τα trusted locations για να μειώσεις την τριβή, όχι για να αφαιρέσεις έλεγχο.
 - **Οι λίστες IP παλιώνουν.** Κάθε αλλαγή παρόχου, νέο γραφείο ή failover γραμμής αφήνει το named location λάθος.
 - **Cloud proxy και VPN κρύβουν την πραγματική IP.** Το Microsoft Entra ID βλέπει την IP του proxy και δεν εμπιστεύεται το X-Forwarded-For.
-- **Τα MFA trusted IPs είναι παλιός μηχανισμός.** Η Microsoft δεν τα προτείνει πια: δέχονται μόνο IPv4 και δεν χρησιμοποιούν τα protected actions των named locations. Μετάφερέ τα σε named locations.
+- **Τα MFA trusted IPs είναι παλιός μηχανισμός.** Η Microsoft δεν τα προτείνει: δέχονται μόνο IPv4 και είναι σχεδιασμένα για συγκεκριμένα σενάρια. Μετάφερέ τα σε named locations.
 - **Η τοποθεσία μέσω GPS ενοχλεί τους χρήστες.** Ζητά επιβεβαίωση στο Microsoft Authenticator κάθε ώρα. Κράτησέ τη για πολύ ευαίσθητες εφαρμογές.
 
 ### Η εναλλακτική: compliant network με Global Secure Access
@@ -334,7 +337,7 @@ mitre: ["T1078.004", "T1110", "T1110.003", "T1528", "M1032", "M1026"]
 
 ## Validation: test cases και αναμενόμενα αποτελέσματα
 
-Πριν αλλάξεις μια πολιτική σε On, τρέξε τα αντίστοιχα test cases με τον test user και έλεγξε την καρτέλα **Conditional Access** ή **Report-only** στο sign-in.
+Πριν αλλάξεις μια πολιτική σε On, τρέξε τα αντίστοιχα test cases με τον test user και έλεγξε την καρτέλα **Conditional Access** ή **Report-only** στο sign-in. Για την πολιτική του security info registration, που είναι σε user action, το test 3 γίνεται με την πολιτική σε On για την ομάδα pilot.
 
 | # | Πολιτική | Σενάριο | Αναμενόμενο αποτέλεσμα | Πού το βλέπεις |
 | --- | --- | --- | --- | --- |
