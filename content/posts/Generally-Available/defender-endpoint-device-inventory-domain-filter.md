@@ -2,9 +2,9 @@
 title: "Generally Available: Φίλτρο Domain στο device inventory του MDE"
 seoTitle: "GA: Φίλτρο Domain στο device inventory του Defender"
 slug: "defender-endpoint-device-inventory-domain-filter"
-date: 2026-11-27T08:15:00+02:00
-lastmod: 2026-11-27T08:15:00+02:00
-draft: true
+date: 2026-11-30T11:15:00+02:00
+lastmod: 2026-11-30T11:15:00+02:00
+draft: false
 keywords:
   - Microsoft Defender for Endpoint
   - device inventory
@@ -41,7 +41,7 @@ verification:
     status: "Generally Available"
     license: "Δεν αναφέρεται"
     source: "https://learn.microsoft.com/en-us/defender-endpoint/device-inventory-field-reference#filters-reference"
-    verified: 2026-11-26
+    verified: 2026-11-30
 # MITRE ATT&CK®: ονόματα στο data/mitre.yaml
 mitre: ["M1047"]
 ---
@@ -97,4 +97,4 @@ mitre: ["M1047"]
 
 Επιπλέον πηγές: [Device inventory field reference](https://learn.microsoft.com/en-us/defender-endpoint/device-inventory-field-reference) · [Explore devices in the device inventory](https://learn.microsoft.com/en-us/defender-endpoint/machines-view-overview) · [What's new in Microsoft Defender for Endpoint](https://learn.microsoft.com/en-us/defender-endpoint/whats-new-in-microsoft-defender-endpoint) · [What's new in Microsoft Defender XDR](https://learn.microsoft.com/en-us/defender-xdr/whats-new). Οι σελίδες για το device inventory του Defender for Endpoint δεν έχουν screenshot, οπότε η εικόνα είναι από τη σελίδα [Devices in multitenant management](https://learn.microsoft.com/en-us/defender-xdr/mto-tenant-devices). Δεν βρέθηκε ανακοίνωση στο Message Center για τη δυνατότητα. Το θέμα πρωτοεμφανίστηκε στο [Microsoft 365 Security: τι άλλαξε (εβδομάδα 48/2026)](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w48/).
 
-Τελευταίος έλεγχος στοιχείων: 26 Νοεμβρίου 2026.
+Τελευταίος έλεγχος στοιχείων: 30 Νοε 2026.

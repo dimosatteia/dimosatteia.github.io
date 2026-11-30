@@ -1,9 +1,9 @@
 ---
 title: "Microsoft 365 Security: τι άλλαξε (εβδομάδα 48/2026)"
 slug: "microsoft-365-security-ti-allaxe-2026-w48"
-date: 2026-11-27T08:00:00+02:00
-lastmod: 2026-11-27T08:00:00+02:00
-draft: true
+date: 2026-11-30T11:00:00+02:00
+lastmod: 2026-11-30T11:00:00+02:00
+draft: false
 keywords:
   - Microsoft Defender νέα
   - custom detection rules alert grouping
@@ -29,7 +29,7 @@ mitre: ["M1016", "M1047", "M1051"]
 series: ["Microsoft 365 Security Weekly"]
 ShowToc: true
 TocOpen: false
-weight: -6
+weight: -12
 cover:
   image: "/images/WSUM365.webp"
   alt: "Weekly Security Update: εβδομαδιαία ενημέρωση για το Microsoft 365 Security"
@@ -42,17 +42,17 @@ verification:
     status: "Public Preview"
     license: "Δεν αναφέρεται"
     source: "https://learn.microsoft.com/en-us/defender-xdr/custom-detection-rules"
-    verified: 2026-11-26
+    verified: 2026-11-30
   - feature: "Defender Vulnerability Management: server-side filtering ($filter) στα export assessment APIs"
     status: "Public Preview"
     license: "Defender for Endpoint Plan 2 ή Defender Vulnerability Management standalone"
     source: "https://learn.microsoft.com/en-us/defender-endpoint/api/export-assessment-server-side-filtering"
-    verified: 2026-11-26
+    verified: 2026-11-30
   - feature: "Defender for Endpoint: φίλτρο Domain στο device inventory"
     status: "Generally Available"
     license: "Δεν αναφέρεται"
     source: "https://learn.microsoft.com/en-us/defender-endpoint/device-inventory-field-reference#filters-reference"
-    verified: 2026-11-26
+    verified: 2026-11-30
 ---
 
 ## Με μια ματιά
@@ -99,7 +99,7 @@ verification:
 
 ## Προσοχή αυτή την εβδομάδα
 
-**30 Νοεμβρίου 2026, Defender for Identity.** Σύμφωνα με την ανακοίνωση MC1552387, αποσύρονται τα classic alerts **Remote code execution attempt** και **Suspected identity theft (pass-the-hash)**, με «Act by» τις 30 Νοεμβρίου. Αν δεν έχεις φτιάξει ακόμα το custom detection για το remote code execution, όπως γράψαμε στο [τεύχος 47](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w47/), έχεις το Σαββατοκύριακο. Πηγή: Message Center [MC1552387](https://mc.merill.net/message/MC1552387) (αρχείο mc.merill.net) · [Microsoft Defender for Identity classic alerts](https://learn.microsoft.com/en-us/defender-for-identity/alerts-mdi-classic).
+**30 Νοεμβρίου 2026, Defender for Identity.** Σύμφωνα με την ανακοίνωση MC1552387, αποσύρονται τα classic alerts **Remote code execution attempt** και **Suspected identity theft (pass-the-hash)**, με «Act by» τις 30 Νοεμβρίου. Η προθεσμία λήγει σήμερα. Αν δεν έχεις φτιάξει ακόμα το custom detection για το remote code execution, όπως γράψαμε στο [τεύχος 47](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w47/), κάν' το πριν κλείσει η μέρα. Πηγή: Message Center [MC1552387](https://mc.merill.net/message/MC1552387) (αρχείο mc.merill.net) · [Microsoft Defender for Identity classic alerts](https://learn.microsoft.com/en-us/defender-for-identity/alerts-mdi-classic).
 
 **2 Δεκεμβρίου 2026, Defender XDR.** Σύμφωνα με την ανακοίνωση MC1537494, τα tenants με Defender for Office 365 Plan 2, μαζί με το Microsoft 365 E5, περνούν αυτόματα στο Defender RBAC, με διάθεση από τις αρχές Δεκεμβρίου 2026 έως τα τέλη Ιανουαρίου 2027. Έλεγξε τους ρόλους που εισάχθηκαν στο **Permissions → Roles** και τα runbooks σου, όπως γράψαμε στο [τεύχος 45](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w45/). Πηγή: Message Center [MC1537494](https://mc.merill.net/message/MC1537494) (αρχείο mc.merill.net) · [Compare Microsoft Defender RBAC roles](https://learn.microsoft.com/en-us/defender-xdr/compare-rbac-roles).
 
@@ -126,10 +126,10 @@ verification:
 
 Για αυτό το τεύχος ελέγχθηκαν το αρχείο mc.merill.net (αναρτήσεις Message Center για τα προϊόντα Defender και Sentinel που δημοσιεύθηκαν ή ενημερώθηκαν από τις 20 έως τις 26 Νοεμβρίου 2026, και ανακοινώσεις Defender παλαιότερων εβδομάδων με ημερομηνίες μέσα στις επόμενες δύο εβδομάδες), οι σελίδες «What's new» των Defender XDR, Defender for Endpoint, Defender for Office 365, Defender for Identity, Defender for Cloud Apps, Defender for Cloud και Microsoft Sentinel, και τα blogs του Microsoft Defender XDR, του Microsoft Sentinel και του Defender for Cloud στο Tech Community και το Microsoft Security Blog.
 
-Στο αρχείο δεν βρέθηκε νέα ανακοίνωση για Defender ή Sentinel μέσα στην εβδομάδα. Η ροή RSS και η αρχική σελίδα διαβάστηκαν μόνο εν μέρει, οπότε μπορεί να υπάρχει ανακοίνωση που δεν εντοπίστηκε. Τελευταία ενημέρωση από τις ανακοινώσεις με ημερομηνίες στις επόμενες εβδομάδες είχε η MC1479503 (19 Νοεμβρίου). Η MC1484009 για τους πίνακες SubmissionEvents και SubmissionResults, που καλύψαμε στο [τεύχος 42](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w42/), δίνει πλέον GA από τα τέλη Νοεμβρίου έως τα μέσα Δεκεμβρίου 2026.
+Στο αρχείο δεν βρέθηκε νέα ανακοίνωση για Defender ή Sentinel μέσα στην εβδομάδα. Στον έλεγχο της 30ής Νοεμβρίου, η πιο πρόσφατη ανάρτηση του αρχείου ήταν της 26ης Νοεμβρίου. Η ροή RSS και η αρχική σελίδα διαβάστηκαν μόνο εν μέρει, οπότε μπορεί να υπάρχει ανακοίνωση που δεν εντοπίστηκε. Τελευταία ενημέρωση από τις ανακοινώσεις με ημερομηνίες στις επόμενες εβδομάδες είχε η MC1479503 (19 Νοεμβρίου). Η MC1484009 για τους πίνακες SubmissionEvents και SubmissionResults, που καλύψαμε στο [τεύχος 42](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w42/), δίνει πλέον GA από τα τέλη Νοεμβρίου έως τα μέσα Δεκεμβρίου 2026.
 
 Τι βρέθηκε στις σελίδες «What's new»: του Defender XDR έχει για τον Νοέμβριο το alert grouping και το expanded entity mapping (αλλαγή 1) και το φίλτρο Domain (αλλαγή 3). Τα υπόλοιπα, όπως η νέα πλοήγηση για ISOC και η προστασία για το GitHub Copilot CLI, καλύφθηκαν στο τεύχος 47. Του Defender for Endpoint έχει τις αλλαγές 2 και 3, και όσα καλύφθηκαν ήδη. Του Defender for Office 365, του Defender for Identity, του Defender for Cloud Apps, του Defender for Cloud και του Microsoft Sentinel δεν έχουν κάτι νέο από το προηγούμενο τεύχος. Τα blogs του Tech Community δεν είχαν νέα ανάρτηση για Defender ή Sentinel μέσα στην εβδομάδα. Το Microsoft Security Blog είχε την ανακοίνωση για τη θέση του Microsoft Sentinel στο Gartner Magic Quadrant για SIEM (20 Νοεμβρίου) και μια ανάρτηση threat intelligence για το ARTEX (25 Νοεμβρίου), που δεν μπήκαν στο τεύχος.
 
 Οι ανακοινώσεις MC1552387, MC1537494, MC1546447, MC1556107, MC1479503 και MC1484009 διαβάστηκαν από το έγκυρο, δημόσιο και ανεξάρτητο αρχείο του Microsoft 365 Message Center, mc.merill.net, που το συντηρεί η κοινότητα και όχι η Microsoft. Δεν διαβάστηκαν σε Message Center κάποιου tenant. Πριν ενεργήσεις, δες τις ανακοινώσεις στο δικό σου Message Center.
 
-Τελευταίος έλεγχος αδειών και στοιχείων: 26 Νοεμβρίου 2026.
+Τελευταίος έλεγχος αδειών και στοιχείων: 30 Νοε 2026.
