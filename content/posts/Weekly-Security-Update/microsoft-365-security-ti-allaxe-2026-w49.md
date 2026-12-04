@@ -76,6 +76,9 @@ verification:
 
 **Τι αλλάζει.** Στο Linux, το tamper protection εντοπίζει αλλαγές στα αρχεία ρυθμίσεων, διαγραφή ή μετακίνηση αρχείων και binaries του Defender, και τερματισμό των processes ή restart των services του, ακόμα κι όταν τα κάνει ο root. Βγάζει alert, δεν μπλοκάρει. Θέλει έκδοση `101.26102.0001` ή νεότερη, πρόσβαση στο `https://config.edge.skype.com/config/v1` και kernel με eBPF και BTF. Σύμφωνα με το Microsoft Learn, ενεργοποιείται από προεπιλογή με σταδιακή διάθεση από τις αρχές Δεκεμβρίου 2026, χωρίς ρύθμιση από εσένα. Η σελίδα «Tamper protection overview» γράφει ακόμα ότι για Linux είναι σε Preview, οπότε η τεκμηρίωση δεν έχει ευθυγραμμιστεί πλήρως.
 
+[![Το alert Tampering with the Microsoft Defender for Endpoint sensor στο Microsoft Defender portal](https://learn.microsoft.com/en-us/defender-endpoint/media/tampering-sensor-portal.png)](https://learn.microsoft.com/en-us/defender-endpoint/media/tampering-sensor-portal.png)
+> 📷 **Εικόνα 1:** Ένα alert tampering στο Defender portal. Η εικόνα είναι από τη σελίδα για το macOS, γιατί η σελίδα για το Linux δεν έχει εικόνα. Πηγή εικόνας: Microsoft Learn.
+
 **Τι να κάνεις.** Τρέξε `mdatp health --details tamper_protection` σε μερικούς servers. Αν βλέπεις `disabled`, έλεγξε έκδοση, kernel και πρόσβαση στο URL. Ενημέρωσε όσους κάνουν αλλαγές στο `mdatp_managed.json` με scripts ή Ansible ότι θα δουν alerts, και φτιάξε alert tuning rules για τις εγκεκριμένες αλλαγές αντί να αγνοείτε τα alerts.
 
 **Αναλυτικά:** [Generally Available: Tamper protection σε audit mode για Linux](/posts/generally-available/defender-endpoint-linux-tamper-protection-audit-mode/)
@@ -88,6 +91,9 @@ verification:
 
 **Τι αλλάζει.** Από την έκδοση `101.26102.0001`, όλες οι διανομές που υποστηρίζονται σε servers υποστηρίζονται και σε desktops, με τα ίδια πακέτα, μεθόδους εγκατάστασης και δυνατότητες. Ο Defender αποφασίζει μόνος του αν μια συσκευή Linux είναι Server ή Workstation, από σήματα όπως τα μεταδεδομένα του λειτουργικού και τα στοιχεία άδειας. Όταν τα σήματα δεν αρκούν, τη χαρακτηρίζει Server. Όσες συσκευές μπαίνουν μέσω Defender for Servers Plan 1 ή Plan 2 χαρακτηρίζονται πάντα servers.
 
+[![Η σελίδα Onboarding του Defender portal με Linux και το κουμπί Download package για το Defender deployment tool](https://learn.microsoft.com/en-us/defender-endpoint/media/linux-install-with-defender-deployment-tool/deployment-tool-download-package.png)](https://learn.microsoft.com/en-us/defender-endpoint/media/linux-install-with-defender-deployment-tool/deployment-tool-download-package.png)
+> 📷 **Εικόνα 2:** Το πακέτο του Defender deployment tool για Linux στο **Settings → Endpoints → Device management → Onboarding**. Το ίδιο πακέτο ισχύει για servers και desktops. Πηγή εικόνας: Microsoft Learn.
+
 **Τι να κάνεις.** Βρες τα Linux laptops των developers και των admins, που συνήθως μένουν έξω από το EDR. Κάνε onboarding σε μια ομάδα δοκιμής με το Defender deployment tool και έλεγξε στο device inventory πώς ταξινομήθηκαν. Αν ένα desktop εμφανίζεται ως Server, ξέρεις ότι η ταξινόμηση έπεσε στην προεπιλογή.
 
 **Αναλυτικά:** [Generally Available: Το MDE υποστηρίζει πλέον Linux desktops](/posts/generally-available/defender-endpoint-linux-desktops-support/)
@@ -99,6 +105,9 @@ verification:
 **Φάση:** New Feature, στη σελίδα «What's new» του Δεκεμβρίου 2026, χωρίς τη σήμανση preview · **Άδεια:** το Threat Explorer και τα Campaigns θέλουν Defender for Office 365 Plan 2. Η άδεια για το ίδιο το κουμπί δεν αναφέρεται στην πηγή.
 
 **Τι αλλάζει.** Μια έρευνα για email ξεκινά συνήθως στο Threat Explorer ή στα Campaigns και συνεχίζει στο advanced hunting, όπου ως τώρα ξανάγραφες φίλτρα, entities και εύρος από την αρχή. Το νέο **Continue in Advanced Hunting** ανοίγει το advanced hunting με το πλαίσιο της έρευνας ήδη μέσα στο query.
+
+[![Η προβολή All email του Threat Explorer στο Microsoft Defender portal](https://learn.microsoft.com/en-us/defender-office-365/media/te-rtd-all-email-view.png)](https://learn.microsoft.com/en-us/defender-office-365/media/te-rtd-all-email-view.png)
+> 📷 **Εικόνα 3:** Η προβολή **All email** του Threat Explorer, από όπου ξεκινά η έρευνα πριν περάσεις στο advanced hunting. Πηγή εικόνας: Microsoft Learn.
 
 **Τι να κάνεις.** Δοκίμασε το στην επόμενη έρευνα phishing και κράτα το query που προκύπτει. Αν το query είναι χρήσιμο, αποθήκευσέ το ή κάν' το custom detection, ώστε η επόμενη παρόμοια καμπάνια να βγάλει alert μόνη της. Ενημέρωσε το playbook phishing με το νέο βήμα.
 
