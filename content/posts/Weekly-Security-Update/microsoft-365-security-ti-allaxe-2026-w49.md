@@ -9,21 +9,22 @@ keywords:
   - tamper protection Linux audit mode
   - Defender for Endpoint Linux desktops
   - Continue in Advanced Hunting Threat Explorer
-  - App governance unified RBAC
+  - KB5005292 EDR updates
+  - MC1575673
+  - MC1484009
   - IdentityDirectoryEvents DRSR
   - Defender for Identity advanced hunting
 tags:
   - Microsoft Defender XDR
   - Microsoft Defender for Endpoint
   - Microsoft Defender for Office 365
-  - Microsoft Defender for Cloud Apps
   - Microsoft Defender for Identity
   - Εβδομαδιαία σύνοψη
 author: "Dimosthenis Atteia"
 description: "Εβδομάδα 49/2026: tamper protection σε audit mode από προεπιλογή στο MDE για Linux, Linux desktops σε GA και Continue in Advanced Hunting στο MDO."
-summary: "Το Defender for Endpoint για Linux ανοίγει από προεπιλογή το tamper protection σε audit mode και υποστηρίζει πλέον και Linux desktops. Στο Defender for Office 365 περνάς από το Threat Explorer στο advanced hunting με ένα κλικ, το App governance δέχεται Unified RBAC σε preview, και τα identity tables παίρνουν νέα γεγονότα Active Directory."
+summary: "Το Defender for Endpoint για Linux ανοίγει από προεπιλογή το tamper protection σε audit mode και υποστηρίζει πλέον και Linux desktops. Στο Defender for Office 365 περνάς από το Threat Explorer στο advanced hunting με ένα κλικ, οι ενημερώσεις του EDR sensor έρχονται πλέον μόνο μέσω του KB5005292, και τα identity tables παίρνουν νέα γεγονότα Active Directory."
 categories: ["Security Operations & XDR"]
-mitre: ["T1003.006", "T1087.002", "T1566", "T1685", "M1026", "M1040", "M1047", "M1049"]
+mitre: ["T1003.006", "T1087.002", "T1566", "T1685", "M1040", "M1047", "M1049", "M1051"]
 series: ["Microsoft 365 Security Weekly"]
 ShowToc: true
 TocOpen: false
@@ -40,32 +41,32 @@ verification:
     status: "Generally Available"
     license: "Δεν αναφέρεται"
     source: "https://learn.microsoft.com/en-us/defender-endpoint/tamper-protection-linux-audit-mode"
-    verified: 2026-12-03
+    verified: 2026-12-04
   - feature: "Defender for Endpoint: υποστήριξη για Linux desktops"
     status: "Generally Available"
     license: "Defender for Endpoint P2 (και με Microsoft 365 E5 ή E7)"
     source: "https://learn.microsoft.com/en-us/defender-endpoint/mde-linux-prerequisites"
-    verified: 2026-12-03
+    verified: 2026-12-04
   - feature: "Defender for Office 365: Continue in Advanced Hunting από Threat Explorer και Campaigns"
     status: "New Feature"
     license: "Threat Explorer και Campaigns: Defender for Office 365 Plan 2"
     source: "https://learn.microsoft.com/en-us/defender-office-365/defender-for-office-365-whats-new"
-    verified: 2026-12-03
-  - feature: "Defender for Cloud Apps: App governance με Unified RBAC"
-    status: "Public Preview"
+    verified: 2026-12-04
+  - feature: "Defender for Endpoint: ενημερώσεις του EDR sensor μόνο μέσω KB5005292 (MC1575673)"
+    status: "Not stated"
     license: "Δεν αναφέρεται"
-    source: "https://learn.microsoft.com/en-us/defender-cloud-apps/release-notes"
-    verified: 2026-12-03
+    source: "https://mc.merill.net/message/MC1575673"
+    verified: 2026-12-04
   - feature: "Defender XDR: νέα γεγονότα Active Directory στα identity tables του advanced hunting"
     status: "Not stated"
     license: "Δεν αναφέρεται"
     source: "https://learn.microsoft.com/en-us/defender-xdr/whats-new"
-    verified: 2026-12-03
+    verified: 2026-12-04
 ---
 
 ## Με μια ματιά
 
-Η σημαντικότερη αλλαγή της εβδομάδας αφορά όσους έχουν Linux: το Defender for Endpoint ενεργοποιεί από προεπιλογή το **tamper protection σε audit mode**, με σταδιακή διάθεση από τις αρχές Δεκεμβρίου 2026, και υποστηρίζει πλέον και **Linux desktops** σε GA. Όποιος πειράξει τον agent, ακόμα και με root, θα αφήσει πια alert. Στα υπόλοιπα: **Continue in Advanced Hunting** στο Defender for Office 365, **Unified RBAC** στο App governance σε preview και νέα γεγονότα Active Directory στο advanced hunting.
+Η σημαντικότερη αλλαγή της εβδομάδας αφορά όσους έχουν Linux: το Defender for Endpoint ενεργοποιεί από προεπιλογή το **tamper protection σε audit mode**, με σταδιακή διάθεση από τις αρχές Δεκεμβρίου 2026, και υποστηρίζει πλέον και **Linux desktops** σε GA. Όποιος πειράξει τον agent, ακόμα και με root, θα αφήσει πια alert. Η αλλαγή που θέλει ενέργεια από εσένα είναι η 4: οι ενημερώσεις του EDR sensor στα Windows έρχονται μόνο μέσω του **KB5005292**, και όποια συσκευή δεν το παίρνει μένει πίσω. Στα υπόλοιπα: **Continue in Advanced Hunting** στο Defender for Office 365 και νέα γεγονότα Active Directory στο advanced hunting.
 
 ## Οι αλλαγές της εβδομάδας
 
@@ -105,17 +106,15 @@ verification:
 
 **Πηγή:** [What's new in Microsoft Defender for Office 365](https://learn.microsoft.com/en-us/defender-office-365/defender-for-office-365-whats-new) · [Campaigns in Microsoft Defender for Office 365](https://learn.microsoft.com/en-us/defender-office-365/campaigns)
 
-### 4. Defender for Cloud Apps: App governance με Unified RBAC
+### 4. Defender for Endpoint: οι ενημερώσεις του EDR sensor μόνο μέσω KB5005292
 
-**Φάση:** Public Preview, Δεκέμβριος 2026 · **Άδεια:** δεν αναφέρεται στην πηγή.
+**Φάση:** δεν αναφέρεται, πρόκειται για αλλαγή στον τρόπο διανομής των ενημερώσεων · **Άδεια:** δεν αναφέρεται στην πηγή.
 
-**Τι αλλάζει.** Το App governance δέχεται πλέον custom roles του Unified RBAC του Microsoft Defender, εκτός από τους ρόλους του Microsoft Entra ID. Δίνεις πρόσβαση στο App governance ανάλογα με τις αρμοδιότητες της ομάδας, από ένα σημείο στο Defender. Η σελίδα «Configure SaaS security admin access» γράφει ακόμα ότι σχεδόν όλο το App governance ελέγχεται μόνο από ρόλους του Entra, οπότε περίμενε να ευθυγραμμιστεί.
+**Τι αλλάζει.** Σύμφωνα με την ανακοίνωση MC1575673 (1 Δεκεμβρίου 2026), οι ενημερώσεις του EDR sensor του Defender for Endpoint δεν έρχονται πια μαζί με το μηνιαίο cumulative update των Windows. Έρχονται μόνο ως **KB5005292**, μέσω Microsoft Update, WSUS, Configuration Manager και ADL. Η αλλαγή γίνεται σταδιακά εδώ και μήνες. Η διάθεση της έκδοσης `10.8839.26080.2007` ή νεότερης σε clients και servers (Windows Server 2019 και νεότερα) ξεκίνησε και, σύμφωνα με την ανακοίνωση, θα κρατήσει περίπου δύο μήνες. Όποια συσκευή δεν είναι ρυθμισμένη να παίρνει το KB5005292 σταματά να παίρνει ενημερώσεις EDR. Προϋπόθεση είναι Sense `10.8798.25857.1000` ή νεότερο.
 
-**Τι να κάνεις.** Δες ποιοι custom roles του Unified RBAC για το Defender for Cloud Apps υπάρχουν ήδη, γιατί αυτοί θα δουν το App governance. Αν κάποιοι έχουν ευρύ ρόλο του Entra μόνο και μόνο για να βλέπουν το App governance, εδώ μπορείς να τον αντικαταστήσεις με στενότερο custom role. Δοκίμασέ το πρώτα, αφού είναι ακόμα preview.
+**Τι να κάνεις.** Βάλε το KB5005292 σε όλες τις ρυθμίσεις ενημερώσεων, και στις ομάδες που συνήθως ξεχνιούνται: LTSC, kiosks, servers και συσκευές με περιοριστικές πολιτικές. Στο WSUS ή στο Configuration Manager έλεγξε product, classification και κανόνες έγκρισης. Ενημέρωσε το helpdesk και τη βάρδια. Η ανακοίνωση συνεχίζει την παλαιότερη MC1381119.
 
-**Αναλυτικά:** [Generally Available: Αλλάζουν τα δικαιώματα των ρόλων του Entra στο App Governance του Defender for Cloud Apps](/posts/generally-available/defender-cloud-apps-app-governance-roles-unified-rbac/)
-
-**Πηγή:** [What's new in Microsoft Defender for Cloud Apps](https://learn.microsoft.com/en-us/defender-cloud-apps/release-notes) · [Configure SaaS security admin access in Microsoft Defender](https://learn.microsoft.com/en-us/defender-cloud-apps/manage-admins)
+**Πηγή:** Message Center [MC1575673](https://mc.merill.net/message/MC1575673) (αρχείο mc.merill.net)
 
 ### 5. Defender XDR: νέα γεγονότα Active Directory στο advanced hunting
 
@@ -131,9 +130,13 @@ verification:
 
 **Αρχές Δεκεμβρίου 2026, Defender for Endpoint για Linux.** Ξεκινά η σταδιακή ενεργοποίηση του tamper protection σε audit mode από προεπιλογή (αλλαγή 1). Δεν χρειάζεται ενέργεια για να ανοίξει, χρειάζεται όμως να ξέρει η βάρδια τι alerts θα δει.
 
+**Δεκέμβριος 2026 έως Φεβρουάριος 2027, Defender for Office 365.** Σύμφωνα με την ανακοίνωση MC1484009, όπως ενημερώθηκε στις 2 Δεκεμβρίου, οι πίνακες `SubmissionEvents` και `SubmissionResults` του advanced hunting ([τεύχος 42](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w42/)) καθυστερούν. Το Public Preview ξεκινά τον Δεκέμβριο 2026 και ολοκληρώνεται τον Ιανουάριο 2027, και το GA ξεκινά τον Δεκέμβριο 2026 και ολοκληρώνεται τον Φεβρουάριο 2027. Αν περίμενες τους πίνακες για detections, μετάθεσε το πλάνο. Πηγή: Message Center [MC1484009](https://mc.merill.net/message/MC1484009) (αρχείο mc.merill.net).
+
+**Μέσα Δεκεμβρίου 2026 έως μέσα Ιανουαρίου 2027, Defender for Cloud Apps.** Σύμφωνα με την ανακοίνωση MC1558114, το Unified RBAC στο App governance ([τεύχος 47](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w47/)) περνά σε GA. Η σελίδα «What's new» του Defender for Cloud Apps το καταγράφει πλέον ως Preview για τον Δεκέμβριο. Σύμφωνα με την ανακοίνωση MC1479503, οι αλλαγές στα δικαιώματα των ρόλων του Entra στο App governance έρχονται από τις αρχές έως τα τέλη Δεκεμβρίου ([άρθρο](/posts/generally-available/defender-cloud-apps-app-governance-roles-unified-rbac/)).
+
 **6 Ιανουαρίου 2027, Defender for Cloud Apps.** Αποσύρονται τα file policies. Η προστασία αρχείων περνά στο Microsoft Purview, οπότε ξαναφτιάξε τα file policies σου ως Purview DLP ή auto-labeling policies πριν από την ημερομηνία. Πηγή: [What's new in Microsoft Defender for Cloud Apps](https://learn.microsoft.com/en-us/defender-cloud-apps/release-notes).
 
-Οι προθεσμίες από τις ανακοινώσεις του Message Center που γράψαμε στο [τεύχος 48](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w48/), όπως η μετάβαση στο Defender RBAC, δεν ξαναελέγχθηκαν αυτή την εβδομάδα. Δες τις στο δικό σου Message Center.
+Οι ημερομηνίες των ανακοινώσεων μπορεί να διαφέρουν ανά tenant, οπότε δες τις στο δικό σου Message Center.
 
 ## Σύνδεση με την ΚΥΑ 1689/2025
 
@@ -141,11 +144,11 @@ verification:
 - **[11.α](/kya-1689-2025/#11-α), κατάλογος αγαθών:** τα Linux desktops εμφανίζονται στο device inventory με ταξινόμηση Server ή Workstation (αλλαγή 2).
 - **[24.γ](/kya-1689-2025/#24-γ), καταγραφή δραστηριοτήτων:** περισσότερα γεγονότα Active Directory καταγράφονται στο advanced hunting (αλλαγή 5).
 - **[24.ε](/kya-1689-2025/#24-ε), έλεγχος καταγραφών και όρια ειδοποίησης:** τα alerts για tampering και η ταχύτερη μετάβαση από το Threat Explorer στο advanced hunting κάνουν τον έλεγχο πιο γρήγορο (αλλαγές 1 και 3).
-- **[13.γ](/kya-1689-2025/#13-γ) και [13.δ](/kya-1689-2025/#13-δ), least privilege και περιορισμός προνομιούχων λογαριασμών:** με custom roles του Unified RBAC δίνεις πρόσβαση στο App governance χωρίς ευρείς ρόλους του Entra (αλλαγή 4).
+- **[17.γ](/kya-1689-2025/#17-γ), εγκατάσταση ενημερώσεων ασφάλειας σε εύλογο χρόνο:** οι ενημερώσεις του EDR sensor φτάνουν μόνο αν το KB5005292 είναι στις ρυθμίσεις ενημερώσεων κάθε ομάδας συσκευών (αλλαγή 4).
 
 Όλες οι απαιτήσεις της ΚΥΑ 1689/2025 με την αντιστοίχισή τους βρίσκονται στον [οδηγό της ΚΥΑ 1689/2025](/kya-1689-2025/).
 
-Στον οδηγό για την **[Οδηγία NIS2](/nis2/)** οι αλλαγές της εβδομάδας αντιστοιχούν στα [21.2.β](/nis2/#21-2-β) και [21.2.θ](/nis2/#21-2-θ). Στο **[ISO/IEC 27001](/iso-27001/)** αντιστοιχούν στα [A.5.18](/iso-27001/#A-5-18), [A.5.25](/iso-27001/#A-5-25), [A.8.1](/iso-27001/#A-8-1), [A.8.2](/iso-27001/#A-8-2), [A.8.7](/iso-27001/#A-8-7), [A.8.9](/iso-27001/#A-8-9), [A.8.15](/iso-27001/#A-8-15) και [A.8.16](/iso-27001/#A-8-16), και στον **[GDPR](/gdpr/)** στα [32.1.β](/gdpr/#32-1-β), [32.4](/gdpr/#32-4) και [33.1](/gdpr/#33-1). Ο καθένας έχει checklist σε Excel.
+Στον οδηγό για την **[Οδηγία NIS2](/nis2/)** οι αλλαγές της εβδομάδας αντιστοιχούν στα [21.2.β](/nis2/#21-2-β), [21.2.ε](/nis2/#21-2-ε) και [21.2.θ](/nis2/#21-2-θ). Στο **[ISO/IEC 27001](/iso-27001/)** αντιστοιχούν στα [A.5.25](/iso-27001/#A-5-25), [A.8.1](/iso-27001/#A-8-1), [A.8.7](/iso-27001/#A-8-7), [A.8.8](/iso-27001/#A-8-8), [A.8.9](/iso-27001/#A-8-9), [A.8.15](/iso-27001/#A-8-15) και [A.8.16](/iso-27001/#A-8-16), και στον **[GDPR](/gdpr/)** στα [32.1.β](/gdpr/#32-1-β) και [33.1](/gdpr/#33-1). Ο καθένας έχει checklist σε Excel.
 
 ## Πηγές και επαλήθευση {#last-verified}
 
@@ -153,8 +156,12 @@ verification:
 
 Για αυτό το τεύχος ελέγχθηκαν οι σελίδες «What's new» των Defender XDR, Defender for Endpoint, Defender for Office 365, Defender for Identity, Defender for Cloud Apps, Defender for Cloud και Microsoft Sentinel, και οι σελίδες λεπτομερειών του Microsoft Learn για κάθε αλλαγή.
 
-**Το αρχείο mc.merill.net δεν ήταν προσβάσιμο σε αυτόν τον έλεγχο**, οπότε το τεύχος δεν βασίζεται σε ανακοινώσεις του Message Center και δεν αναφέρει αριθμούς MC. Ούτε τα blogs του Tech Community και το Microsoft Security Blog μπόρεσαν να ανοιχτούν. Πριν από τη δημοσίευση, δες στο δικό σου Message Center αν υπάρχουν ανακοινώσεις για Defender ή Sentinel αυτής της εβδομάδας.
+Ελέγχθηκαν επίσης το αρχείο mc.merill.net (αναρτήσεις Message Center για Defender και Sentinel που δημοσιεύθηκαν ή ενημερώθηκαν από τις 27 Νοεμβρίου έως τις 4 Δεκεμβρίου 2026, με νεότερη ανάρτηση του αρχείου της 3ης Δεκεμβρίου), τα blogs του Microsoft Defender XDR και του Microsoft Sentinel στο Tech Community και το Microsoft Security Blog. Το blog του Defender for Cloud στο Tech Community δεν άνοιξε.
 
-Τι βρέθηκε στις σελίδες «What's new»: του Defender for Endpoint έχει για τον Δεκέμβριο τις αλλαγές 1 και 2. Του Defender for Office 365 έχει την αλλαγή 3, και για τον Νοέμβριο τον πίνακα `SyntheticMediaDetectionEvents`, που καλύψαμε στο [τεύχος 47](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w47/). Του Defender for Cloud Apps έχει την αλλαγή 4. Του Defender XDR δεν έχει ακόμα ενότητα Δεκεμβρίου, και από τον Νοέμβριο κρατάμε την αλλαγή 5. Του Defender for Identity έχει για τον Νοέμβριο μόνο το sensor v3.x χωρίς Defender for Endpoint στα government clouds, που δεν αφορά οργανισμούς στην Ελλάδα. Του Defender for Cloud δεν έχει κάτι νέο μετά τις 4 Νοεμβρίου. Του Microsoft Sentinel έχει για τον Νοέμβριο την τιμολόγηση του SAP solution για πελάτες ISOC, που δεν μπήκε στο τεύχος.
+Στο αρχείο βρέθηκαν μέσα στην εβδομάδα η MC1575673 (αλλαγή 4) και η ενημέρωση της MC1484009. Για τις αλλαγές 1, 2, 3 και 5 δεν βρέθηκε ανακοίνωση στο Message Center μέσα στην εβδομάδα. Τα blogs του Tech Community για Defender XDR και Sentinel δεν είχαν νέα ανάρτηση μετά τις 17 Νοεμβρίου. Το Microsoft Security Blog είχε δύο αναρτήσεις threat intelligence, για επιθέσεις σε Linux με το εργαλείο CyberStrikeAI (1 Δεκεμβρίου) και για τα πειραγμένα installers της SoftwareOK (2 Δεκεμβρίου), με advanced hunting queries για το Defender XDR, και την ανακοίνωση για τη θέση της Microsoft στο Gartner Magic Quadrant για Integrated Security Operations Center Systems (1 Δεκεμβρίου). Δεν μπήκαν στο τεύχος.
 
-Τελευταίος έλεγχος αδειών και στοιχείων: 3 Δεκ 2026.
+Τι βρέθηκε στις σελίδες «What's new»: του Defender for Endpoint έχει για τον Δεκέμβριο τις αλλαγές 1 και 2. Του Defender for Office 365 έχει την αλλαγή 3, και για τον Νοέμβριο τον πίνακα `SyntheticMediaDetectionEvents`, που καλύψαμε στο [τεύχος 47](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w47/). Του Defender for Cloud Apps έχει για τον Δεκέμβριο το Unified RBAC στο App governance σε Preview, που καλύψαμε στο τεύχος 47 με την MC1558114. Του Defender XDR δεν έχει ακόμα ενότητα Δεκεμβρίου, και από τον Νοέμβριο κρατάμε την αλλαγή 5. Του Defender for Identity έχει για τον Νοέμβριο μόνο το sensor v3.x χωρίς Defender for Endpoint στα government clouds, που δεν αφορά οργανισμούς στην Ελλάδα. Του Defender for Cloud δεν έχει κάτι νέο μετά τις 4 Νοεμβρίου. Του Microsoft Sentinel έχει για τον Νοέμβριο την τιμολόγηση του SAP solution για πελάτες ISOC, που δεν μπήκε στο τεύχος.
+
+Οι ανακοινώσεις MC1575673, MC1484009, MC1558114 και MC1479503 διαβάστηκαν από το έγκυρο, δημόσιο και ανεξάρτητο αρχείο του Microsoft 365 Message Center, mc.merill.net, που το συντηρεί η κοινότητα και όχι η Microsoft. Δεν διαβάστηκαν σε Message Center κάποιου tenant. Πριν ενεργήσεις, δες τις ανακοινώσεις στο δικό σου Message Center.
+
+Τελευταίος έλεγχος αδειών και στοιχείων: 4 Δεκ 2026.

@@ -40,7 +40,7 @@ verification:
     status: "New Feature"
     license: "Threat Explorer και Campaigns: Defender for Office 365 Plan 2"
     source: "https://learn.microsoft.com/en-us/defender-office-365/defender-for-office-365-whats-new"
-    verified: 2026-12-03
+    verified: 2026-12-04
 # MITRE ATT&CK®: ονόματα στο data/mitre.yaml
 mitre: ["T1566", "T1566.002"]
 ---
@@ -91,6 +91,6 @@ mitre: ["T1566", "T1566.002"]
 
 {{< verification >}}
 
-Επιπλέον πηγές: [Campaigns in Microsoft Defender for Office 365](https://learn.microsoft.com/en-us/defender-office-365/campaigns) · [About Threat Explorer and Real-time detections in Microsoft Defender for Office 365](https://learn.microsoft.com/en-us/defender-office-365/threat-explorer-real-time-detections-about). Ο έλεγχος αυτής της εβδομάδας δεν μπόρεσε να ανοίξει το αρχείο mc.merill.net, οπότε δεν αναφέρεται ανακοίνωση του Message Center. Το θέμα πρωτοεμφανίστηκε στο [Microsoft 365 Security: τι άλλαξε (εβδομάδα 49/2026)](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w49/).
+Επιπλέον πηγές: [Campaigns in Microsoft Defender for Office 365](https://learn.microsoft.com/en-us/defender-office-365/campaigns) · [About Threat Explorer and Real-time detections in Microsoft Defender for Office 365](https://learn.microsoft.com/en-us/defender-office-365/threat-explorer-real-time-detections-about). Στο αρχείο mc.merill.net δεν βρέθηκε ανακοίνωση του Message Center για τη δυνατότητα, στις αναρτήσεις από τις 27 Νοεμβρίου έως τις 4 Δεκεμβρίου 2026. Το θέμα πρωτοεμφανίστηκε στο [Microsoft 365 Security: τι άλλαξε (εβδομάδα 49/2026)](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w49/).
 
-Τελευταίος έλεγχος στοιχείων: 3 Δεκ 2026.
+Τελευταίος έλεγχος στοιχείων: 4 Δεκ 2026.

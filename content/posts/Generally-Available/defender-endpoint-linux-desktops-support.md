@@ -39,7 +39,7 @@ verification:
     status: "Generally Available"
     license: "Defender for Endpoint P2 (και με Microsoft 365 E5 ή E7)"
     source: "https://learn.microsoft.com/en-us/defender-endpoint/mde-linux-prerequisites"
-    verified: 2026-12-03
+    verified: 2026-12-04
 # MITRE ATT&CK®: ονόματα στο data/mitre.yaml
 mitre: ["M1040", "M1049"]
 ---
@@ -104,6 +104,6 @@ mitre: ["M1040", "M1049"]
 
 {{< verification >}}
 
-Επιπλέον πηγές: [New features in Microsoft Defender for Endpoint](https://learn.microsoft.com/en-us/defender-endpoint/whats-new-in-microsoft-defender-endpoint) · [Deploy Microsoft Defender endpoint security to Linux devices using the Defender deployment tool](https://learn.microsoft.com/en-us/defender-endpoint/linux-install-with-defender-deployment-tool). Η σελίδα των prerequisites δεν έχει screenshot, οπότε η εικόνα είναι από τη σελίδα του Defender deployment tool για Linux. Ο έλεγχος αυτής της εβδομάδας δεν μπόρεσε να ανοίξει το αρχείο mc.merill.net, οπότε δεν αναφέρεται ανακοίνωση του Message Center. Το θέμα πρωτοεμφανίστηκε στο [Microsoft 365 Security: τι άλλαξε (εβδομάδα 49/2026)](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w49/).
+Επιπλέον πηγές: [New features in Microsoft Defender for Endpoint](https://learn.microsoft.com/en-us/defender-endpoint/whats-new-in-microsoft-defender-endpoint) · [Deploy Microsoft Defender endpoint security to Linux devices using the Defender deployment tool](https://learn.microsoft.com/en-us/defender-endpoint/linux-install-with-defender-deployment-tool). Η σελίδα των prerequisites δεν έχει screenshot, οπότε η εικόνα είναι από τη σελίδα του Defender deployment tool για Linux. Στο αρχείο mc.merill.net δεν βρέθηκε ανακοίνωση του Message Center για τη δυνατότητα, στις αναρτήσεις από τις 27 Νοεμβρίου έως τις 4 Δεκεμβρίου 2026. Το θέμα πρωτοεμφανίστηκε στο [Microsoft 365 Security: τι άλλαξε (εβδομάδα 49/2026)](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w49/).
 
-Τελευταίος έλεγχος στοιχείων: 3 Δεκ 2026.
+Τελευταίος έλεγχος στοιχείων: 4 Δεκ 2026.

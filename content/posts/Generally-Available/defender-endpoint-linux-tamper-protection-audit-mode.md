@@ -40,7 +40,7 @@ verification:
     status: "Generally Available"
     license: "Δεν αναφέρεται"
     source: "https://learn.microsoft.com/en-us/defender-endpoint/tamper-protection-linux-audit-mode"
-    verified: 2026-12-03
+    verified: 2026-12-04
 # MITRE ATT&CK®: ονόματα στο data/mitre.yaml
 mitre: ["T1685", "M1047"]
 ---
@@ -106,6 +106,6 @@ mitre: ["T1685", "M1047"]
 
 {{< verification >}}
 
-Επιπλέον πηγές: [Tamper protection overview](https://learn.microsoft.com/en-us/defender-endpoint/tamper-protection-overview) · [New features in Microsoft Defender for Endpoint](https://learn.microsoft.com/en-us/defender-endpoint/whats-new-in-microsoft-defender-endpoint) · [Configure tamper protection for Microsoft Defender for Endpoint on macOS](https://learn.microsoft.com/en-us/defender-endpoint/tamper-protection-macos-configure). Η σελίδα για το Linux δεν έχει screenshot, οπότε η εικόνα είναι από τη σελίδα για το macOS και δείχνει alert tampering στο Defender portal. Ο έλεγχος αυτής της εβδομάδας δεν μπόρεσε να ανοίξει το αρχείο mc.merill.net, οπότε δεν αναφέρεται ανακοίνωση του Message Center. Το θέμα πρωτοεμφανίστηκε στο [Microsoft 365 Security: τι άλλαξε (εβδομάδα 49/2026)](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w49/).
+Επιπλέον πηγές: [Tamper protection overview](https://learn.microsoft.com/en-us/defender-endpoint/tamper-protection-overview) · [New features in Microsoft Defender for Endpoint](https://learn.microsoft.com/en-us/defender-endpoint/whats-new-in-microsoft-defender-endpoint) · [Configure tamper protection for Microsoft Defender for Endpoint on macOS](https://learn.microsoft.com/en-us/defender-endpoint/tamper-protection-macos-configure). Η σελίδα για το Linux δεν έχει screenshot, οπότε η εικόνα είναι από τη σελίδα για το macOS και δείχνει alert tampering στο Defender portal. Στο αρχείο mc.merill.net δεν βρέθηκε ανακοίνωση του Message Center για τη δυνατότητα, στις αναρτήσεις από τις 27 Νοεμβρίου έως τις 4 Δεκεμβρίου 2026. Το θέμα πρωτοεμφανίστηκε στο [Microsoft 365 Security: τι άλλαξε (εβδομάδα 49/2026)](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w49/).
 
-Τελευταίος έλεγχος στοιχείων: 3 Δεκ 2026.
+Τελευταίος έλεγχος στοιχείων: 4 Δεκ 2026.
