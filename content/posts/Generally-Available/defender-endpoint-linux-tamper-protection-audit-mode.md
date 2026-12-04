@@ -4,7 +4,7 @@ seoTitle: "GA: Tamper protection σε audit mode στο MDE για Linux"
 slug: "defender-endpoint-linux-tamper-protection-audit-mode"
 date: 2026-12-04T08:05:00+02:00
 lastmod: 2026-12-04T08:05:00+02:00
-draft: true
+draft: false
 keywords:
   - Microsoft Defender for Endpoint Linux
   - tamper protection Linux

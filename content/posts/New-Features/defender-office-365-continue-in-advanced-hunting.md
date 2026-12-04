@@ -4,7 +4,7 @@ seoTitle: "MDO: Continue in Advanced Hunting από Threat Explorer"
 slug: "defender-office-365-continue-in-advanced-hunting"
 date: 2026-12-04T08:15:00+02:00
 lastmod: 2026-12-04T08:15:00+02:00
-draft: true
+draft: false
 keywords:
   - Microsoft Defender for Office 365
   - Continue in Advanced Hunting

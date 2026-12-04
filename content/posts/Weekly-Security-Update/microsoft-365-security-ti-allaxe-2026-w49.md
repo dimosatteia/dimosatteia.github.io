@@ -3,7 +3,7 @@ title: "Microsoft 365 Security: τι άλλαξε (εβδομάδα 49/2026)"
 slug: "microsoft-365-security-ti-allaxe-2026-w49"
 date: 2026-12-04T08:00:00+02:00
 lastmod: 2026-12-04T08:00:00+02:00
-draft: true
+draft: false
 keywords:
   - Microsoft Defender νέα
   - tamper protection Linux audit mode
@@ -28,7 +28,7 @@ mitre: ["T1003.006", "T1087.002", "T1566", "T1685", "M1040", "M1047", "M1049", "
 series: ["Microsoft 365 Security Weekly"]
 ShowToc: true
 TocOpen: false
-weight: -6
+weight: -14
 cover:
   image: "/images/WSUM365.webp"
   alt: "Weekly Security Update: εβδομαδιαία ενημέρωση για το Microsoft 365 Security"
