@@ -4,7 +4,7 @@ seoTitle: "GA: Defender for Endpoint σε Linux desktops"
 slug: "defender-endpoint-linux-desktops-support"
 date: 2026-12-04T08:10:00+02:00
 lastmod: 2026-12-04T08:10:00+02:00
-draft: true
+draft: false
 keywords:
   - Microsoft Defender for Endpoint Linux desktop
   - Linux workstation EDR
