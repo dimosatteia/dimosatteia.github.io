@@ -1,0 +1,11 @@
+{{- /* Τα tags της σελίδας: κλειστά για να μη γεμίζει η κεφαλίδα, ανοίγουν με κλικ στο «Tags:». Κλήση: partial "tag-chips.html" (dict "tags" .Params.tags "class" "mt-2") */ -}}
+{{- with .tags -}}
+<details class="chips not-prose{{ with $.class }} {{ . }}{{ end }}">
+  <summary title="Δες τα tags της σελίδας"><span class="chips-label">Tags:</span><span class="chips-n">{{ len . }}</span></summary>
+  <div class="chips-list">
+  {{- range . }}
+    <a href="{{ "tags/" | relLangURL }}{{ . | urlize }}" class="px-2 py-1 bg-slate-900 border border-slate-700 text-slate-300 hover:text-white hover:border-blue-500 text-[10px] font-mono rounded transition-colors">{{ . }}</a>
+  {{- end }}
+  </div>
+</details>
+{{- end -}}

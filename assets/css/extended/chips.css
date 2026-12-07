@@ -1,0 +1,11 @@
+/* Tags και ATT&CK® chips στην κεφαλίδα των σελίδων: κλειστά, ανοίγουν με κλικ (layouts/partials/tag-chips.html, mitre-chips.html) */
+details.chips > summary { display: inline-flex; align-items: center; gap: .5rem; cursor: pointer; list-style: none; user-select: none; }
+details.chips > summary::-webkit-details-marker { display: none; }
+details.chips > summary::before { content: "▸"; font-size: .7rem; color: #64748b; transition: transform .2s ease; }
+details.chips[open] > summary::before { transform: rotate(90deg); }
+details.chips .chips-label { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .75rem; text-transform: uppercase; color: #64748b; }
+details.chips > summary:hover .chips-label, details.chips > summary:focus-visible .chips-label { color: #cbd5e1; }
+details.chips .chips-n { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .65rem; color: #94a3b8; background: rgba(30,41,59,.8); border: 1px solid #334155; border-radius: 9999px; padding: 0 .45rem; line-height: 1.3rem; }
+details.chips .chips-list { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .5rem; }
+details.chips .chips-more { font-size: .7rem; color: #60a5fa; text-decoration: underline; }
+details.chips .chips-more:hover { color: #93c5fd; }
