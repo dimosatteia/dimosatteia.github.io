@@ -1,8 +1,8 @@
-{{ if .Site.Data.certifications }}
+{{ if hugo.Data.certifications }}
 <div class="cert-widget">
   <h4 class="cert-widget-title">Certifications</h4>
   <div class="cert-badges">
-    {{ range .Site.Data.certifications }}
+    {{ range hugo.Data.certifications }}
     <a href="{{ .verify }}" target="_blank" rel="noopener noreferrer" title="{{ .title }}" class="cert-badge">
       {{ $d := partial "img-dims.html" .badge }}<img src="{{ .badge }}" alt="{{ .name }} - {{ .title }}"{{ with $d.w }} width="{{ . }}" height="{{ $d.h }}"{{ end }} loading="lazy" />
       <span>{{ .name }}</span>
@@ -44,9 +44,20 @@
     <a href="https://thecybersec.gr/poia-adeia-microsoft-365/" class="announce-cta">Δες ποια άδεια χρειάζεσαι →</a>
     </div>
 
-    <!-- 04/12/2026: τα 3 πρώτα των «Πρόσφατα Άρθρα»: τεύχος 49/2026, Conditional Access Μέρος 3, τεύχος 48/2026. -->
+    <!-- 07/12/2026: τα 3 πρώτα των «Πρόσφατα Άρθρα»: Conditional Access Μέρος 4, τεύχος 49/2026, Conditional Access Μέρος 3. -->
     <div class="announce-item announce-default">
-    <h3 id="announce-title">Microsoft 365 Security: τι άλλαξε (εβδομάδα 49/2026)</h3>
+    <h3 id="announce-title">Microsoft Entra Conditional Access Μέρος 4: Advanced Identity Security, από τα passkeys ως τα workload identities</h3>
+    <p>
+      Phishing-resistant MFA και token protection απέναντι στο AiTM,
+      risk-based πολιτικές με το Microsoft Entra ID Protection, πρόσβαση
+      με βάση τη συσκευή και BYOD, Continuous Access Evaluation και τι
+      προστατεύει το Conditional Access στα workload identities.
+    </p>
+    <a href="https://thecybersec.gr/posts/conditional-access-series/conditional-access-meros-4-advanced-identity-security/" class="announce-cta">Διάβασε το Μέρος 4 →</a>
+    </div>
+
+    <div class="announce-item announce-default">
+    <h3>Microsoft 365 Security: τι άλλαξε (εβδομάδα 49/2026)</h3>
     <p>
       Tamper protection σε audit mode από προεπιλογή και υποστήριξη για
       Linux desktops στο Defender for Endpoint. Οι ενημερώσεις του EDR
@@ -64,17 +75,6 @@
       κατάργηση του legacy authentication και named locations.
     </p>
     <a href="https://thecybersec.gr/posts/conditional-access-series/conditional-access-meros-3-ylopoiisi-stin-praxi/" class="announce-cta">Διάβασε το Μέρος 3 →</a>
-    </div>
-
-    <div class="announce-item announce-default">
-    <h3>Microsoft 365 Security: τι άλλαξε (εβδομάδα 48/2026)</h3>
-    <p>
-      Σήμερα λήγει η προθεσμία για δύο classic alerts του Defender for
-      Identity και στις 2/12 για το Defender RBAC. Μαζί, alert grouping στα
-      custom detections, $filter στα export APIs του Defender Vulnerability
-      Management και φίλτρο Domain στο device inventory.
-    </p>
-    <a href="https://thecybersec.gr/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w48/" class="announce-cta">Δες το τεύχος →</a>
     </div>
 
   </div>
@@ -192,7 +192,7 @@
 
 <script>
   (function () {
-    var STORAGE_KEY = "announce_two_articles_39_v1"; // άλλαξε το suffix (v1 -> v2) όταν θες να ξαναδείξεις σε όλους
+    var STORAGE_KEY = "announce_two_articles_40_v1"; // άλλαξε το suffix (v1 -> v2) όταν θες να ξαναδείξεις σε όλους
 
     var overlay = document.getElementById("announce-overlay");
     var closeBtn = document.getElementById("announce-close");
@@ -247,7 +247,7 @@
 {{ end }}
 {{- /* ⭐ για νέα KQL queries: εμφανίζεται 7 ημέρες μετά το «added» του data/kql.yaml και κρύβεται μόνο του */ -}}
 {{- $kqlAdded := "" -}}
-{{- range site.Data.kql.queries }}{{ if and .added (not .draft) }}{{ $a := (time .added).Format "2006-01-02" }}{{ if gt $a $kqlAdded }}{{ $kqlAdded = $a }}{{ end }}{{ end }}{{ end -}}
+{{- range hugo.Data.kql.queries }}{{ if and .added (not .draft) }}{{ $a := (time .added).Format "2006-01-02" }}{{ if gt $a $kqlAdded }}{{ $kqlAdded = $a }}{{ end }}{{ end }}{{ end -}}
 <script>
 (function () {
   var latest = "{{ with $kqlAdded }}{{ ((time .).AddDate 0 0 7).Format "2006-01-02" }}{{ end }}";
