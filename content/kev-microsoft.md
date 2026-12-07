@@ -136,7 +136,7 @@ mitre: ["T1190", "T1203", "T1068", "M1051", "M1016"]
 
 ## Οι ευπάθειες στο MITRE ATT&CK®
 
-Πάτησε μια τεχνική, π.χ. {{< attack "T1190" >}}, και θα δεις στο [MITRE ATT&CK® με Microsoft](/mitre/) ποια Microsoft controls την ανιχνεύουν, από το Defender for Cloud μέχρι το Azure WAF.
+Πάτησε μια τεχνική, π.χ. {{< attack "T1190" >}}, και θα δεις στο [MITRE ATT&CK® με Microsoft](/mitre/) ποια Microsoft controls την ανιχνεύουν ή την μπλοκάρουν, από το Defender for Cloud μέχρι το Azure WAF.
 
 | Τι κάνει η ευπάθεια | Τεχνική MITRE ATT&CK® |
 |---|---|
