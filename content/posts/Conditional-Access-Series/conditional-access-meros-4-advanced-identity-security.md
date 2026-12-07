@@ -1,10 +1,13 @@
 ---
 title: "Microsoft Entra Conditional Access Μέρος 4: Advanced Identity Security, από τα passkeys ως τα workload identities"
 seoTitle: "Conditional Access Μέρος 4: Advanced Identity Security"
-# Προσωρινή ημερομηνία: αλλάζει στην πραγματική ημερομηνία δημοσίευσης
-date: 2026-10-19T12:00:00+03:00
-lastmod: 2026-10-19T12:00:00+03:00
-draft: true
+slug: conditional-access-meros-4-advanced-identity-security
+date: 2026-12-07T07:00:00+02:00
+lastmod: 2026-12-07T07:00:00+02:00
+draft: false
+# Εμφανίζεται ως «Νέο άρθρο» στην αρχική και πρώτο στα «Πρόσφατα Άρθρα» (weight -15: πάνω από το τεύχος 49, που έχει -14)
+homeHighlight: true
+weight: -15
 keywords:
   - Authentication strengths
   - Phishing-resistant MFA passkeys FIDO2
@@ -47,62 +50,62 @@ verification:
     status: "Generally Available"
     license: "Microsoft Entra ID P1"
     source: "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-strengths"
-    verified: 2026-10-19
+    verified: 2026-12-07
   - feature: "Token Protection, native εφαρμογές (Windows, iOS/iPadOS, macOS)"
     status: "Generally Available"
     license: "Microsoft Entra ID P1"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-token-protection"
-    verified: 2026-10-19
+    verified: 2026-12-07
   - feature: "Token Protection, εφαρμογές browser για Azure Resource Manager"
     status: "Public Preview"
     license: "Microsoft Entra ID P1"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-token-protection"
-    verified: 2026-10-19
+    verified: 2026-12-07
   - feature: "Authentication flows (device code flow, authentication transfer)"
     status: "Public Preview"
     license: "Microsoft Entra ID P1"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-authentication-flows"
-    verified: 2026-10-19
+    verified: 2026-12-07
   - feature: "Risk-based πολιτικές (user risk, sign-in risk, Require risk remediation)"
     status: "Generally Available"
     license: "Microsoft Entra ID P2 ή Microsoft Entra Suite"
     source: "https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-configure-risk-policies"
-    verified: 2026-10-19
+    verified: 2026-12-07
   - feature: "Απόσυρση των legacy risk policies του ID Protection"
     status: "Retired (1 Οκτωβρίου 2026)"
     license: "Microsoft Entra ID P2"
     source: "https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-configure-risk-policies"
-    verified: 2026-10-19
+    verified: 2026-12-07
   - feature: "Filter for devices"
     status: "Generally Available"
     license: "Microsoft Entra ID P1"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-condition-filters-for-devices"
-    verified: 2026-10-19
+    verified: 2026-12-07
   - feature: "App protection policy στο Conditional Access (iOS, Android)"
     status: "Generally Available"
     license: "Microsoft Entra ID P1, Microsoft Intune"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-all-users-approved-app-or-app-protection"
-    verified: 2026-10-19
+    verified: 2026-12-07
   - feature: "App protection policy για Microsoft Edge σε Windows"
     status: "Public Preview"
     license: "Microsoft Entra ID P1, Microsoft Intune"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-all-users-approved-app-or-app-protection"
-    verified: 2026-10-19
+    verified: 2026-12-07
   - feature: "Sign-in frequency και persistent browser session"
     status: "Generally Available"
     license: "Microsoft Entra ID P1"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-session-lifetime"
-    verified: 2026-10-19
+    verified: 2026-12-07
   - feature: "Continuous Access Evaluation"
     status: "Generally Available"
     license: "Microsoft Entra ID P1 (critical events: όλοι οι tenants)"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-continuous-access-evaluation"
-    verified: 2026-10-19
+    verified: 2026-12-07
   - feature: "Conditional Access για workload identities"
     status: "Generally Available"
     license: "Microsoft Entra Workload ID (Workload Identities Premium)"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/workload-identity"
-    verified: 2026-10-19
+    verified: 2026-12-07
 # MITRE ATT&CK®: ονόματα στο data/mitre.yaml
 mitre: ["T1566.002", "T1557", "T1539", "T1550.004", "T1528", "T1078.004", "M1032"]
 ---
