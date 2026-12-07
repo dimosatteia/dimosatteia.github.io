@@ -44,12 +44,7 @@
                     {{ end }}
                 </div>
                 
-                <div class="flex flex-wrap items-center gap-2 mt-2">
-                    <span class="text-xs font-mono text-slate-500 mr-2 uppercase">Tags:</span>
-                    {{ range .Params.tags }}
-                        <a href="{{ "tags/" | relLangURL }}{{ . | urlize }}" class="px-2 py-1 bg-slate-900 border border-slate-700 text-slate-300 hover:text-white hover:border-blue-500 text-[10px] font-mono rounded transition-colors">{{ . }}</a>
-                    {{ end }}
-                </div>
+                {{ partial "tag-chips.html" (dict "tags" .Params.tags "class" "mt-2") }}
                 {{ partial "mitre-chips.html" . }}
             </div>
 
