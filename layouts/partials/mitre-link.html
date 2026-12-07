@@ -1,0 +1,20 @@
+{{- /*
+  layouts/partials/mitre-link.html
+  Ο ένας κοινός προορισμός για κάθε link σε MITRE ATT&CK® ID μέσα στο blog. Δέχεται ένα ID (T1557, T1566.002, M1032).
+    Enterprise technique ή sub-technique  →  /mitre/#T1557  (ανοίγει το κελί στο matrix: Microsoft controls, άρθρα, attack.mitre.org)
+    Mitigation ή ID άλλου matrix          →  /mitre/m1032/  (η σελίδα του ID στο blog, αν υπάρχει)
+    Οτιδήποτε άλλο                         →  attack.mitre.org (partials/mitre-url.html)
+  Χρήση: <a href="{{ partial "mitre-link.html" "T1557" }}">
+*/ -}}
+{{- $id := upper . -}}
+{{- $ids := partialCached "mitre-ids.html" "all" -}}
+{{- $url := "" -}}
+{{- $term := index site.Taxonomies.mitre (lower $id) -}}
+{{- if index $ids $id -}}
+  {{- $url = printf "%s#%s" ("mitre/" | relLangURL) $id -}}
+{{- else if $term -}}
+  {{- $url = $term.Page.RelPermalink -}}
+{{- else -}}
+  {{- $url = partial "mitre-url.html" $id -}}
+{{- end -}}
+{{- return $url -}}

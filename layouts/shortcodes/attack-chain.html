@@ -87,8 +87,9 @@
             {{- with $st.mitre }}
             <p class="ac-meta"><span class="ac-k">ATT&amp;CK®</span>
               {{- range . }}{{ $item := index hugo.Data.mitre.items . }}
-              <a href="{{ partial "mitre-url.html" . }}" target="_blank" rel="noopener" class="ac-mitre" title="MITRE ATT&CK® {{ . }}{{ with $item }}: {{ .name }}{{ end }}">{{ . }}</a>
+              <a href="{{ partial "mitre-link.html" . }}" class="ac-mitre" title="MITRE ATT&CK® {{ . }}{{ with $item }}: {{ .name }}{{ end }} · τι κάνει η Microsoft">{{ . }}</a>
               {{- end }}
+              <span class="ac-mhint">πάτησε μια τεχνική: τι κάνει η Microsoft</span>
             </p>
             {{- end }}
             <p class="ac-meta"><span class="ac-k">Συμμόρφωση</span>
@@ -186,6 +187,8 @@
 .ac-prod{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;font-weight:700;color:#f1f5f9;margin-bottom:.25rem!important}
 .ac-chip{font:700 10px ui-monospace,monospace;color:#0b1220;background:var(--c);padding:.1rem .4rem;border-radius:6px}
 .ac-meta{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-top:.55rem!important;font-size:.75rem}
+.ac-mhint{font-size:11px;color:#94a3b8;font-style:italic}
+.ac-mitre::after{content:" →";opacity:.6}
 .ac-meta .ac-k{color:#64748b;font:600 10px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.05em}
 .ac-mitre,.ac-fw,.ac-kql{display:inline-block;padding:.1rem .45rem;border-radius:6px;font:600 11px ui-monospace,monospace;text-decoration:none;border:1px solid #334155;color:#cbd5e1;background:#0b1220}
 .ac-mitre{border-color:rgba(239,68,68,.35)}
