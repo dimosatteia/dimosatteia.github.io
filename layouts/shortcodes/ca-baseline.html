@@ -4,7 +4,7 @@
        αντιστοίχιση σε ΚΥΑ 1689/2025, NIS2, ISO/IEC 27001 και GDPR, και εξαγωγές .zip, .xlsx και .pdf.
        Οι πολιτικές έρχονται από το data/ca_baseline.yaml. Οι εξαγωγές από το static/js/ca-baseline-export.js.
        Δεν αποστέλλεται και δεν αποθηκεύεται κανένα στοιχείο. Χρήση: {{< ca-baseline >}} */ -}}
-{{- $D := site.Data.ca_baseline -}}
+{{- $D := hugo.Data.ca_baseline -}}
 {{- $in := "w-full rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-sm text-slate-100 focus:outline-none focus:border-blue-500" -}}
 {{- $card := "flex items-start gap-3 rounded-lg border border-slate-700 bg-slate-900/60 p-3 text-sm text-slate-300 cursor-pointer has-[:checked]:border-blue-500 has-[:checked]:bg-blue-500/10" -}}
 {{- $chev := `<svg class="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>` -}}

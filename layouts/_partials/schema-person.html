@@ -1,5 +1,5 @@
 {{- $credentials := slice }}
-{{- range .Site.Data.certifications }}
+{{- range hugo.Data.certifications }}
   {{- $credentials = $credentials | append (dict
       "@type" "EducationalOccupationalCredential"
       "credentialCategory" "certification"

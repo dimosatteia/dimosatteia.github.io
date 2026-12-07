@@ -18,7 +18,7 @@
 {{- $anyHits := false -}}
 {{- range $guides -}}
   {{- $hits := slice -}}
-  {{- with index site.Data .data -}}
+  {{- with index hugo.Data .data -}}
     {{- range .articles -}}
       {{- range .requirements -}}
         {{- $code := .code -}}

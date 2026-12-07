@@ -4,7 +4,7 @@
   Όλα τα δεδομένα έρχονται από το data/nis2.yaml. Χωρίς JavaScript η σελίδα δείχνει τα πάντα το script προσθέτει μόνο φίλτρα.
 */ -}}
 {{- /* dataKey στο front matter: ποιο αρχείο του data/ διαβάζει η σελίδα (προεπιλογή: nis2 = ΚΥΑ 1689/2025) */ -}}
-{{- $d := index site.Data (.Params.dataKey | default "nis2") -}}
+{{- $d := index hugo.Data (.Params.dataKey | default "nis2") -}}
 {{- /* Λέξεις που αλλάζουν ανά σελίδα (π.χ. «controls» στο ISO 27001). Προεπιλογή: απαιτήσεις και άρθρα. */ -}}
 {{- $items := $d.source.items | default "απαιτήσεις" -}}
 {{- $item := $d.source.item | default "απαίτηση" -}}
@@ -146,7 +146,7 @@
                         {{ end }}
                         {{- $code := .code -}}
                         {{- $kqlHits := slice -}}
-                        {{- if $kqlPage }}{{ range site.Data.kql.queries }}{{ if not .draft }}{{ $kq := . }}{{ with index .map $kqlKey }}{{ if in . $code }}{{ $kqlHits = $kqlHits | append $kq }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end -}}
+                        {{- if $kqlPage }}{{ range hugo.Data.kql.queries }}{{ if not .draft }}{{ $kq := . }}{{ with index .map $kqlKey }}{{ if in . $code }}{{ $kqlHits = $kqlHits | append $kq }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end -}}
                         {{ with $kqlHits }}
                         <dt class="text-[11px] font-mono uppercase tracking-wider text-slate-500 md:pt-0.5">KQL</dt>
                         <dd>
