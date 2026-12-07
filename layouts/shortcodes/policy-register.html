@@ -105,7 +105,7 @@
                         <p class="mt-1.5 text-slate-300">{{ $it.what }}</p>
                         <p class="mt-1"><span class="text-slate-500">Τεκμήριο:</span> {{ $it.evidence }}</p>
                         <p class="prChips mt-1" data-id="{{ $it.id }}"></p>
-                        {{- with $it.mitre }}<p class="mt-1"><span class="text-slate-500">MITRE ATT&amp;CK®:</span> {{ range $i, $m := . }}{{ if $i }} · {{ end }}<a href="{{ partial "mitre-url.html" $m }}" target="_blank" rel="noopener" class="text-blue-400 hover:text-blue-300 underline font-mono">{{ $m }}</a> {{ with index hugo.Data.mitre.items $m }}{{ .name }}{{ end }}{{ end }}</p>{{ end }}
+                        {{- with $it.mitre }}<p class="mt-1"><span class="text-slate-500">MITRE ATT&amp;CK®:</span> {{ range $i, $m := . }}{{ if $i }} · {{ end }}<a {{ partial "mitre-attrs.html" $m }} class="text-blue-400 hover:text-blue-300 underline font-mono">{{ $m }}</a> {{ with index hugo.Data.mitre.items $m }}{{ .name }}{{ end }}{{ end }}</p>{{ end }}
                         {{- with $it.tool }}<p class="mt-1">Δωρεάν εργαλείο: <a href="{{ .url | relURL }}" class="text-blue-400 hover:text-blue-300 underline">{{ .label }}</a></p>{{ end }}
                     </details>
                     <div class="mt-2 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Κατάσταση: {{ $it.title }}">

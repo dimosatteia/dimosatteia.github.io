@@ -125,7 +125,7 @@
                             {{ with .mitre }}
                             <dt class="text-[11px] font-mono uppercase tracking-wider text-slate-500 md:pt-1">MITRE ATT&amp;CK®</dt>
                             <dd class="flex flex-wrap gap-2">
-                                {{ range . }}{{ $mi := index hugo.Data.mitre.items . }}<a href="{{ partial "mitre-url.html" . }}" target="_blank" rel="noopener" title="{{ with $mi }}{{ .name }}{{ end }}" class="inline-block text-xs font-mono font-bold text-slate-100 bg-slate-800 border border-red-500/30 hover:border-red-400 rounded px-2 py-0.5 no-underline">{{ . }}{{ with $mi }} <span class="font-normal text-slate-400">{{ .name }}</span>{{ end }} ↗</a>{{ end }}
+                                {{ range . }}{{ $mi := index hugo.Data.mitre.items . }}{{ $ext := hasPrefix (print (partial "mitre-link.html" .)) "http" }}<a {{ partial "mitre-attrs.html" . }} title="{{ with $mi }}{{ .name }}{{ end }}{{ if not $ext }} · τι κάνει η Microsoft{{ end }}" class="inline-block text-xs font-mono font-bold text-slate-100 bg-slate-800 border border-red-500/30 hover:border-red-400 rounded px-2 py-0.5 no-underline">{{ . }}{{ with $mi }} <span class="font-normal text-slate-400">{{ .name }}</span>{{ end }} {{ if $ext }}↗{{ else }}→{{ end }}</a>{{ end }}
                             </dd>
                             {{ end }}
                             <dt class="text-[11px] font-mono uppercase tracking-wider text-slate-500 md:pt-0.5">Άδεια</dt>

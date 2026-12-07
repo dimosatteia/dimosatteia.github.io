@@ -5,6 +5,8 @@
        Οι πολιτικές έρχονται από το data/ca_baseline.yaml. Οι εξαγωγές από το static/js/ca-baseline-export.js.
        Δεν αποστέλλεται και δεν αποθηκεύεται κανένα στοιχείο. Χρήση: {{< ca-baseline >}} */ -}}
 {{- $D := hugo.Data.ca_baseline -}}
+{{- /* Προορισμός κάθε MITRE ATT&CK® ID (ίδιος με το mitre-link.html): οι τεχνικές ανοίγουν στο /mitre/#ID */ -}}
+{{- $ML := dict }}{{ range $k, $_ := hugo.Data.mitre.items }}{{ $ML = merge $ML (dict $k (print (partial "mitre-link.html" $k))) }}{{ end -}}
 {{- $in := "w-full rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-sm text-slate-100 focus:outline-none focus:border-blue-500" -}}
 {{- $card := "flex items-start gap-3 rounded-lg border border-slate-700 bg-slate-900/60 p-3 text-sm text-slate-300 cursor-pointer has-[:checked]:border-blue-500 has-[:checked]:bg-blue-500/10" -}}
 {{- $chev := `<svg class="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>` -}}
@@ -212,6 +214,7 @@
     'use strict';
     var D = {{ $D | jsonify | safeJS }};
     var BASE = {{ "" | absURL }};
+    var ML = {{ $ML | jsonify | safeJS }};
     var FW = [
         { key: 'kya', label: 'ΚΥΑ 1689/2025', url: BASE + 'kya-1689-2025/' },
         { key: 'nis2', label: 'Οδηγία NIS2', url: BASE + 'nis2/' },
@@ -474,7 +477,7 @@
         }).filter(Boolean).join('<span class="mx-2 text-slate-700">·</span>');
     }
     function mitre(ids) {
-        return ids.map(function (id) { return '<a href="' + BASE + 'mitre/' + id.toLowerCase() + '/" class="text-[11px] font-mono rounded border border-red-500/40 px-1.5 py-0.5 text-red-300 hover:underline">' + esc(id) + '</a>'; }).join(' ');
+        return ids.map(function (id) { var h = ML[id] || (BASE + 'mitre/' + id.toLowerCase() + '/'), ext = /^https?:/.test(h) && h.indexOf(BASE) !== 0; return '<a href="' + h + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + ' title="' + (ext ? '' : 'τι κάνει η Microsoft') + '" class="text-[11px] font-mono rounded border border-red-500/40 px-1.5 py-0.5 text-red-300 hover:underline">' + esc(id) + '</a>'; }).join(' ');
     }
     // ---------- Δακτύλιος: τμήματα ανά άδεια, σχεδίαση και μέτρημα όπως στους οδηγούς (hub-rings) ----------
     // Ένα χρώμα ανά άδεια: το ίδιο στο κομμάτι του δακτυλίου, στη σήμανση και στο αριστερό περίγραμμα της πολιτικής.
