@@ -143,7 +143,10 @@
     </div>
     {{ end }}
 
+    <div>
     {{ partial "tag-chips.html" (dict "tags" .Params.tags) }}
+    {{ partial "mitre-chips.html" . }}
+    </div>
 </main>
 
 <style>

@@ -176,6 +176,10 @@
         <h2 class="text-sm font-bold text-slate-200 uppercase tracking-wider mb-2">Πριν τα χρησιμοποιήσεις</h2>
         <p class="text-sm text-slate-400 leading-relaxed">Τα queries δίνονται ως παράδειγμα, χωρίς εγγύηση. Ένα query που φέρνει αποτελέσματα υποστηρίζει μια απαίτηση, δεν αποδεικνύει από μόνο του συμμόρφωση. Η Microsoft αλλάζει κατά καιρούς ονόματα πινάκων και στηλών: αν πάρεις σφάλμα, έλεγξε το Schema reference του Advanced Hunting. Η αντιστοίχιση στις απαιτήσεις ακολουθεί τους οδηγούς για την <a href="{{ "kya-1689-2025/" | relURL }}" class="text-blue-400 hover:text-blue-300 underline">ΚΥΑ 1689/2025</a>, την <a href="{{ "nis2/" | relURL }}" class="text-blue-400 hover:text-blue-300 underline">Οδηγία NIS2</a>, το <a href="{{ "iso-27001/" | relURL }}" class="text-blue-400 hover:text-blue-300 underline">ISO/IEC 27001</a> και τον <a href="{{ "gdpr/" | relURL }}" class="text-blue-400 hover:text-blue-300 underline">GDPR</a>.</p>
     </div>
+    <div>
+    {{ partial "tag-chips.html" (dict "tags" .Params.tags) }}
+    {{ partial "mitre-chips.html" . }}
+    </div>
 </main>
 
 <script>
