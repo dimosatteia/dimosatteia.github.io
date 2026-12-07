@@ -1,0 +1,61 @@
+# data/admin_portals.yaml
+# Τα 8 admin portals του Microsoft 365.
+# Τα διαβάζουν: η μπάρα «Admin Quick Access» της αρχικής (layouts/partials/admin-quick-access.html)
+# και το cheat sheet «Τα 8 portals του Microsoft 365» (layouts/_default/cheatsheets.html, /cheat-sheets/).
+# Αλλαγή εδώ = αλλαγή και στα δύο σημεία.
+- short: Admin
+  name: Microsoft 365 Admin Center
+  domain: TENANT
+  url: https://admin.microsoft.com
+  host: admin.microsoft.com
+  desc: Χρήστες, licenses, service health
+  color: "#94a3b8"
+- short: Entra
+  name: Microsoft Entra
+  domain: ΤΑΥΤΟΤΗΤΑ
+  url: https://entra.microsoft.com
+  host: entra.microsoft.com
+  desc: Conditional Access, MFA, sign-in logs
+  color: "#60a5fa"
+- short: Intune
+  name: Microsoft Intune
+  domain: ΣΥΣΚΕΥΕΣ
+  url: https://intune.microsoft.com
+  host: intune.microsoft.com
+  desc: Compliance, ASR, BitLocker, LAPS
+  color: "#a78bfa"
+- short: Exchange
+  name: Exchange Online
+  domain: EMAIL
+  url: https://admin.exchange.microsoft.com
+  host: admin.exchange.microsoft.com
+  desc: Mail flow, message trace, rules
+  color: "#fbbf24"
+- short: Teams
+  name: Microsoft Teams
+  domain: ΣΥΝΕΡΓΑΣΙΑ
+  url: https://admin.teams.microsoft.com
+  host: admin.teams.microsoft.com
+  desc: Policies, external access, meetings
+  color: "#f472b6"
+- short: Defender
+  name: Microsoft Defender XDR
+  domain: ΑΝΙΧΝΕΥΣΗ & ΑΠΟΚΡΙΣΗ
+  url: https://security.microsoft.com
+  host: security.microsoft.com
+  desc: Incidents, Advanced Hunting, Sentinel
+  color: "#f87171"
+- short: Purview
+  name: Microsoft Purview
+  domain: ΔΕΔΟΜΕΝΑ
+  url: https://purview.microsoft.com
+  host: purview.microsoft.com
+  desc: DLP, labels, Audit, retention
+  color: "#34d399"
+- short: Azure
+  name: Microsoft Azure
+  domain: CLOUD
+  url: https://portal.azure.com
+  host: portal.azure.com
+  desc: Defender for Cloud, subscriptions
+  color: "#a3e635"

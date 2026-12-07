@@ -1,0 +1,179 @@
+{{ define "main" }}
+{{- /*
+  Σελίδα «Cheat Sheets» (/cheat-sheets/), content/cheat-sheets.md.
+  Ίδιο πλάτος και ίδια tiles με τη σελίδα «Εργαλεία» (layouts/_default/ergaleia.html).
+  Κάθε tile πηγαίνει στο cheat sheet του πιο κάτω στην ίδια σελίδα.
+  Δεδομένα: data/admin_portals.yaml (κοινά με τη μπάρα «Admin Quick Access» της αρχικής) και data/secops_links.yaml.
+  Κουμπιά κάτω από κάθε cheat sheet: «Λήψη PNG» (html2canvas από cdnjs, φορτώνεται μόνο όταν πατηθεί) και «Αντιγραφή links».
+  Νέο cheat sheet: πρόσθεσε tile στο $sheets και section με το ίδιο id.
+*/ -}}
+{{- $sheets := slice
+  (dict "id" "portals" "emoji" "🧭" "title" "Τα 8 portals του Microsoft 365" "blurb" "Ένα portal για κάθε γραμμή άμυνας: ταυτότητα, συσκευές, email, δεδομένα, ανίχνευση και απόκριση.")
+  (dict "id" "secops" "emoji" "⌨️" "title" "Daily SecOps links" "blurb" "Τα 8 direct links που ανοίγει κάθε πρωί ένας admin: incidents, hunting, Secure Score, ευπάθειες, quarantine.")
+-}}
+
+<main class="flex-grow max-w-[1400px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-6">
+
+    <header>
+        <p class="text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-2">Δωρεάν · Στα Ελληνικά · Έτοιμα για bookmarks</p>
+        <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-slate-100 mb-3 leading-tight">{{ .Title }}</h1>
+        {{ with .Description }}<p class="text-sm text-slate-400 max-w-3xl leading-relaxed">{{ . }}</p>{{ end }}
+    </header>
+
+    <div class="glass-card p-6 rounded-xl text-sm text-slate-300 leading-relaxed">
+        <p class="m-0 mb-2 font-semibold text-slate-100">Πώς τα χρησιμοποιείς</p>
+        <ol class="list-decimal pl-5 m-0 flex flex-col gap-1">
+            <li>Πάτησε ένα tile για να πας στο cheat sheet που θέλεις.</li>
+            <li>Πάτησε οποιαδήποτε κάρτα ή γραμμή του cheat sheet για να ανοίξει το portal σε νέο tab. Θα σου ζητήσει σύνδεση με τον λογαριασμό admin του tenant σου.</li>
+            <li>Για να τα έχεις πάντα διαθέσιμα, πάτησε «Αντιγραφή links» και επικόλλησέ τα σε έναν φάκελο bookmarks του browser σου. Στον Edge και στον Chrome: πάτησε <span class="font-mono text-xs">Ctrl+Shift+O</span>, φτιάξε φάκελο, και πρόσθεσε κάθε link με «Add new favorite» ή «Add new bookmark».</li>
+            <li>Για να το κρατήσεις ως εικόνα ή να το μοιραστείς, πάτησε «Λήψη PNG». Το αρχείο αποθηκεύεται στον φάκελο Downloads.</li>
+        </ol>
+    </div>
+
+    <section aria-label="Cheat sheets">
+        <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 list-none p-0 m-0">
+            {{ range $sheets }}
+            <li>
+                <a href="#{{ .id }}" class="tool-card group glass-card rounded-xl p-6 h-full flex flex-col gap-4 no-underline">
+                    <div class="flex items-start justify-between gap-3">
+                        <span class="tool-emoji" aria-hidden="true">{{ .emoji }}</span>
+                    </div>
+                    <div class="flex flex-col gap-2 flex-grow">
+                        <h2 class="text-base font-semibold text-slate-100 leading-snug m-0 group-hover:text-white">{{ .title }}</h2>
+                        <p class="text-sm text-slate-400 leading-relaxed m-0">{{ .blurb }}</p>
+                    </div>
+                    <div class="flex items-center mt-auto pt-2">
+                        <span class="ml-auto text-xs font-mono text-blue-400 group-hover:text-blue-300 whitespace-nowrap">Άνοιγμα →</span>
+                    </div>
+                </a>
+            </li>
+            {{ end }}
+        </ul>
+    </section>
+
+    <!-- Cheat sheet 1: Τα 8 portals -->
+    <section id="portals" class="cs-section scroll-mt-24 flex flex-col gap-3" aria-label="Τα 8 portals του Microsoft 365">
+        <div class="cs-sheet max-w-4xl w-full rounded-xl p-6 md:p-8" style="background:#0B1220;border:1px solid #1e293b">
+            <div class="flex justify-between items-center gap-3 mb-2">
+                <span class="text-[11px] font-mono tracking-wider px-2 py-1 rounded" style="color:#34d399;border:1px solid #065f46">THECYBERSEC.GR · CHEAT SHEET</span>
+                <span class="text-[11px] font-mono text-slate-500">Έκδοση {{ index (slice "Ιαν" "Φεβ" "Μαρ" "Απρ" "Μαΐ" "Ιουν" "Ιουλ" "Αυγ" "Σεπ" "Οκτ" "Νοε" "Δεκ") (sub (int .Lastmod.Month) 1) }} {{ .Lastmod.Year }}</span>
+            </div>
+            <h2 class="text-2xl md:text-3xl font-bold text-slate-100 leading-tight mt-3 mb-1">Microsoft 365 Security:<br><span style="color:#34d399">ένα portal για κάθε γραμμή άμυνας</span></h2>
+            <p class="text-sm text-slate-400 mb-5">Ξέρεις πού να πας πριν χρειαστεί να πας.</p>
+            <ul class="grid gap-3 sm:grid-cols-2 list-none p-0 m-0">
+                {{ range hugo.Data.admin_portals }}
+                <li>
+                    <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="cs-link block h-full p-3 no-underline" style="background:#101A2C;border:1px solid #1E2A3D;border-left:3px solid {{ .color | safeCSS }}">
+                        <span class="block text-[11px] font-mono tracking-wider" style="color: {{ .color | safeCSS }}">{{ .domain }}</span>
+                        <span class="block text-base font-semibold text-slate-100">{{ .name }}</span>
+                        <span class="block text-xs font-mono" style="color: {{ .color | safeCSS }}">{{ .host }}</span>
+                        <span class="block text-xs text-slate-400 mt-0.5">{{ .desc }}</span>
+                    </a>
+                </li>
+                {{ end }}
+            </ul>
+            <div class="flex justify-between mt-5 text-xs text-slate-500 font-mono"><span>{{ site.Params.author }} · CISO</span><span>thecybersec.gr</span></div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+            <button type="button" class="cs-png px-3 py-1.5 rounded border border-slate-700 bg-slate-900 hover:border-blue-500 text-xs font-mono text-slate-300" data-file="thecybersec-m365-portals.png">⬇ Λήψη PNG</button>
+            <button type="button" class="cs-copy px-3 py-1.5 rounded border border-slate-700 bg-slate-900 hover:border-blue-500 text-xs font-mono text-slate-300">⧉ Αντιγραφή links</button>
+            <span class="cs-msg text-xs font-mono text-emerald-400 self-center" aria-live="polite"></span>
+        </div>
+    </section>
+
+    <!-- Cheat sheet 2: Daily SecOps links -->
+    <section id="secops" class="cs-section scroll-mt-24 flex flex-col gap-3" aria-label="Daily SecOps links">
+        <div class="cs-sheet max-w-4xl w-full rounded-xl overflow-hidden font-mono" style="background:#0D0F12;border:1px solid #1e293b">
+            <div class="flex items-center gap-1.5 px-3 py-2" style="background:#1A1D22">
+                <span class="w-2.5 h-2.5 rounded-full" style="background:#ef4444"></span><span class="w-2.5 h-2.5 rounded-full" style="background:#f59e0b"></span><span class="w-2.5 h-2.5 rounded-full" style="background:#84cc16"></span>
+                <span class="text-[11px] text-slate-500 ml-2">thecybersec.gr ~ /bookmarks</span>
+            </div>
+            <div class="p-6 md:p-8">
+                <p class="text-sm m-0" style="color:#a3e635">$ cat daily-secops-links.txt</p>
+                <h2 class="font-sans text-2xl md:text-3xl font-bold text-slate-100 mt-3 mb-1">Τα 8 links που ανοίγω κάθε πρωί</h2>
+                <p class="font-sans text-sm text-slate-500 mb-4">Όχι απλώς portals. Κατευθείαν στη σελίδα που χρειάζεσαι.</p>
+                <ol class="list-none p-0 m-0 text-sm leading-8">
+                    {{ range $i, $l := hugo.Data.secops_links }}
+                    <li class="flex flex-wrap gap-x-2">
+                        <span class="text-slate-600">{{ printf "%02d" (add $i 1) }}</span>
+                        <span class="w-24 shrink-0" style="color: {{ $l.color | safeCSS }}">{{ $l.label }}</span>
+                        <span class="text-slate-600">→</span>
+                        <a href="https://{{ $l.path }}" target="_blank" rel="noopener noreferrer" class="cs-link text-slate-300 hover:text-white no-underline break-all">{{ $l.path }}</a>
+                        {{ with $l.note }}<span class="text-slate-600"># {{ . }}</span>{{ end }}
+                    </li>
+                    {{ end }}
+                </ol>
+                <p class="text-sm mt-4 mb-0" style="color:#a3e635">$ <span class="text-slate-300">bookmark --all --folder "SecOps"</span><span class="cs-cursor">_</span></p>
+                <div class="flex justify-between mt-5 pt-3 font-sans text-xs text-slate-500" style="border-top:1px solid #27272a"><span>Microsoft 365 Security Insights</span><span>thecybersec.gr</span></div>
+            </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+            <button type="button" class="cs-png px-3 py-1.5 rounded border border-slate-700 bg-slate-900 hover:border-blue-500 text-xs font-mono text-slate-300" data-file="thecybersec-secops-links.png">⬇ Λήψη PNG</button>
+            <button type="button" class="cs-copy px-3 py-1.5 rounded border border-slate-700 bg-slate-900 hover:border-blue-500 text-xs font-mono text-slate-300">⧉ Αντιγραφή links</button>
+            <span class="cs-msg text-xs font-mono text-emerald-400 self-center" aria-live="polite"></span>
+        </div>
+    </section>
+
+    {{ with .Params.tags }}
+    <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-mono text-slate-500 mr-2 uppercase">Tags:</span>
+        {{ range . }}
+        <a href="{{ "tags/" | relLangURL }}{{ . | urlize }}" class="px-2 py-1 bg-slate-900 border border-slate-700 text-slate-300 hover:text-white hover:border-blue-500 text-[10px] font-mono rounded transition-colors">{{ . }}</a>
+        {{ end }}
+    </div>
+    {{ end }}
+</main>
+
+<style>
+.tool-card { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.tool-card:hover, .tool-card:focus-visible { transform: translateY(-3px); border-color: rgba(59,130,246,.6); box-shadow: 0 12px 32px -12px rgba(59,130,246,.35); outline: none; }
+.tool-emoji { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; font-size: 1.6rem; line-height: 1; border-radius: .75rem; background: rgba(30,41,59,.7); border: 1px solid #1e293b; }
+.cs-sheet a.cs-link { transition: border-color .2s ease, background-color .2s ease; }
+.cs-sheet a.cs-link:hover { background-color: #15213a !important; }
+.cs-cursor { color: #a3e635; animation: cs-blink 1s step-end infinite; }
+@keyframes cs-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tool-card { transition: none; } .tool-card:hover { transform: none; } .cs-cursor { animation: none; } }
+</style>
+
+<script>
+(function () {
+    function say(sec, txt) { var m = sec.querySelector(".cs-msg"); m.textContent = txt; setTimeout(function () { m.textContent = ""; }, 3000); }
+    // Αντιγραφή links: μία γραμμή ανά link, «Όνομα: URL»
+    document.querySelectorAll(".cs-copy").forEach(function (b) {
+        b.addEventListener("click", function () {
+            var sec = b.closest(".cs-section");
+            var lines = Array.prototype.map.call(sec.querySelectorAll(".cs-sheet a.cs-link"), function (a) {
+                var n = a.querySelector(".font-semibold");
+                return (n ? n.textContent.trim() + ": " : "") + a.href;
+            });
+            navigator.clipboard.writeText(lines.join("\n")).then(function () { say(sec, "Τα links αντιγράφηκαν"); },
+                function () { say(sec, "Δεν έγινε αντιγραφή. Επίλεξε τα links με το ποντίκι."); });
+        });
+    });
+    // Λήψη PNG: το html2canvas φορτώνεται μόνο την πρώτη φορά που πατιέται το κουμπί
+    var lib = null;
+    function loadLib() {
+        if (lib) return lib;
+        lib = new Promise(function (ok, fail) {
+            var s = document.createElement("script");
+            s.src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
+            s.onload = ok; s.onerror = fail; document.head.appendChild(s);
+        });
+        return lib;
+    }
+    document.querySelectorAll(".cs-png").forEach(function (b) {
+        b.addEventListener("click", function () {
+            var sec = b.closest(".cs-section"), el = sec.querySelector(".cs-sheet");
+            say(sec, "Ετοιμάζεται η εικόνα…");
+            loadLib().then(function () {
+                return window.html2canvas(el, { backgroundColor: null, scale: 2 });
+            }).then(function (c) {
+                var a = document.createElement("a");
+                a.download = b.dataset.file; a.href = c.toDataURL("image/png"); a.click();
+                say(sec, "Η εικόνα αποθηκεύτηκε");
+            }).catch(function () { say(sec, "Δεν έγινε λήψη. Δοκίμασε ξανά."); });
+        });
+    });
+})();
+</script>
+{{ end }}

@@ -1,0 +1,29 @@
+# data/secops_links.yaml
+# Cheat sheet «Daily SecOps links» στη σελίδα /cheat-sheets/ (layouts/_default/cheatsheets.html).
+# label: η «εντολή» αριστερά, path: το link χωρίς https://, note: προαιρετικό σχόλιο.
+- label: incidents
+  path: security.microsoft.com/incidents
+  color: "#f87171"
+- label: hunting
+  path: security.microsoft.com/advanced-hunting
+  color: "#f87171"
+- label: score
+  path: security.microsoft.com/securescore
+  color: "#fbbf24"
+- label: vulns
+  path: security.microsoft.com/tvm_dashboard
+  color: "#fbbf24"
+- label: quarantine
+  path: security.microsoft.com/quarantine
+  color: "#60a5fa"
+- label: identity
+  path: entra.microsoft.com
+  note: sign-in logs, CA
+  color: "#60a5fa"
+- label: devices
+  path: intune.microsoft.com
+  note: compliance
+  color: "#a78bfa"
+- label: health
+  path: admin.microsoft.com/#/servicehealth
+  color: "#34d399"

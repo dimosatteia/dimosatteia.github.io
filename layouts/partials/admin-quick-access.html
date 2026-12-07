@@ -1,0 +1,24 @@
+{{- /*
+  layouts/partials/admin-quick-access.html
+  Μπάρα «Admin Quick Access» στην κάρτα «Προφίλ» της αρχικής, ακριβώς κάτω από την κατάσταση υπηρεσιών Microsoft.
+  Τα 8 portals έρχονται από το data/admin_portals.yaml (τα ίδια με το cheat sheet στο /cheat-sheets/).
+  Κάθε chip ανοίγει το portal σε νέο tab. Χωρίς JavaScript.
+  Κλήση: partial "admin-quick-access.html" .
+*/ -}}
+{{ with hugo.Data.admin_portals }}
+<div class="rounded-lg p-3 bg-slate-950/50 border border-slate-800">
+  <div class="flex items-center justify-between gap-2 mb-2">
+    <h3 class="text-[11px] font-mono uppercase tracking-wider text-slate-500 m-0">⚡ Admin Quick Access</h3>
+    <a href="{{ "cheat-sheets/" | relURL }}" class="text-[11px] font-mono text-blue-400 hover:text-blue-300 whitespace-nowrap">Cheat sheets →</a>
+  </div>
+  <ul class="flex flex-wrap gap-1.5 list-none p-0 m-0">
+    {{ range . }}
+    <li>
+      <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" title="{{ .name }}: {{ .host }}" class="inline-flex items-center gap-1.5 px-2 py-1 rounded border border-slate-700 bg-slate-900 hover:border-slate-500 text-[11px] font-mono text-slate-300 hover:text-white transition-colors">
+        <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background: {{ .color | safeCSS }}" aria-hidden="true"></span>{{ .short }}
+      </a>
+    </li>
+    {{ end }}
+  </ul>
+</div>
+{{ end }}

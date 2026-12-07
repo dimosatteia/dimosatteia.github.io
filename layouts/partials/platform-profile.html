@@ -58,6 +58,9 @@
     {{ partial "service-status-row.html" (dict "name" "Microsoft Azure" "data" site.Data.azurestatus "url" "https://azure.status.microsoft/status") }}
   </div>
 
+  <!-- Admin Quick Access: τα 8 portals του Microsoft 365 (data/admin_portals.yaml), κάτω από την κατάσταση υπηρεσιών -->
+  {{ partial "admin-quick-access.html" . }}
+
   <!-- Community Spotlight -->
   {{ with site.Data.community }}
   <div class="border-t border-slate-800 pt-3">
