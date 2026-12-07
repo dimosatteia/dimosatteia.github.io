@@ -1,7 +1,7 @@
 ---
 title: "Εκδόσεις Microsoft 365 Security: τι νέο βγήκε και τι πρέπει να ενημερώσεις"
 date: 2026-11-12T08:00:00+02:00
-lastmod: 2026-11-12T08:30:00+02:00
+lastmod: 2026-12-07T08:00:00+02:00
 draft: false
 url: "/ekdoseis/"
 slug: "ekdoseis"
@@ -47,57 +47,57 @@ verification:
     status: "Ενημερώνεται σε κάθε έκδοση"
     license: "Microsoft Entra Private Access ή Microsoft Entra application proxy"
     source: "https://learn.microsoft.com/en-us/entra/global-secure-access/reference-version-history"
-    verified: 2026-11-12
+    verified: 2026-12-07
   - feature: "Global Secure Access client για Windows: release history"
     status: "Ενημερώνεται σε κάθε έκδοση"
     license: "Microsoft Entra Suite, Internet Access ή Private Access"
     source: "https://learn.microsoft.com/en-us/entra/global-secure-access/reference-windows-client-release-history"
-    verified: 2026-11-12
+    verified: 2026-12-07
   - feature: "Microsoft Entra Connect Sync: version release history"
     status: "Ενημερώνεται σε κάθε έκδοση"
     license: "Microsoft Entra ID"
     source: "https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/reference-connect-version-history"
-    verified: 2026-11-12
+    verified: 2026-12-07
   - feature: "Microsoft Entra Cloud Sync: provisioning agent version history"
     status: "Ενημερώνεται σε κάθε έκδοση"
     license: "Microsoft Entra ID"
     source: "https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/reference-version-history"
-    verified: 2026-11-12
+    verified: 2026-12-07
   - feature: "What's new in Microsoft Defender for Identity: εκδόσεις του sensor"
     status: "Ενημερώνεται μηνιαία"
     license: "Microsoft Defender for Identity"
     source: "https://learn.microsoft.com/en-us/defender-for-identity/whats-new"
-    verified: 2026-11-12
+    verified: 2026-12-07
   - feature: "Microsoft Defender for Endpoint release notes: Microsoft Defender Antivirus platform και engine"
     status: "Ενημερώνεται μηνιαία"
     license: "Microsoft Defender Antivirus"
     source: "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-releases#microsoft-defender-antivirus-releases"
-    verified: 2026-11-12
+    verified: 2026-12-07
   - feature: "Windows 11 update history (24H2, 25H2, 26H2): μηνιαία security updates"
     status: "Ενημερώνεται κάθε Patch Tuesday"
     license: "Windows 11"
     source: "https://support.microsoft.com/en-us/servicing/os/windows-11/2026/09/windows-11-version-26h2-update-history"
-    verified: 2026-11-12
+    verified: 2026-12-07
   - feature: "Windows 11 hotpatch calendar: baseline με restart κάθε τρίμηνο, hotpatch χωρίς restart τους υπόλοιπους μήνες"
     status: "GA"
     license: "Windows 11 Enterprise E3/E5, Microsoft 365 F3, Education A3/A5, Microsoft 365 Business Premium ή Windows 365 Enterprise, με Microsoft Intune (Windows Autopatch) και VBS"
     source: "https://learn.microsoft.com/windows/release-health/windows11-release-information#windows-11-hotpatch-calendar"
-    verified: 2026-11-12
+    verified: 2026-12-07
   - feature: "Intune security baselines: διαθέσιμες εκδόσεις"
     status: "Ενημερώνεται σε κάθε νέα έκδοση baseline"
     license: "Microsoft Intune"
     source: "https://learn.microsoft.com/intune/device-security/security-baselines/overview"
-    verified: 2026-11-12
+    verified: 2026-12-07
   - feature: "PowerShell Gallery: Microsoft.Graph, Microsoft.Entra, ExchangeOnlineManagement"
     status: "Ενημερώνεται σε κάθε έκδοση"
     license: "Δωρεάν"
     source: "https://www.powershellgallery.com/"
-    verified: 2026-11-12
+    verified: 2026-12-07
   - feature: "ΚΥΑ 1689/2025 (ΦΕΚ Β΄ 2186/06.05.2025), άρθρο 17: Διαχείριση και γνωστοποίηση ευπαθειών"
     status: "Ισχύει"
     license: "Άρθρο 17"
     source: "https://cyber.gov.gr/wp-content/uploads/2025/05/20250202186.pdf"
-    verified: 2026-11-12
+    verified: 2026-12-07
 categories: ["GRC & Compliance"]
 tags:
   - Patch Management

@@ -3,7 +3,7 @@
 # date: yyyy-mm-dd (για ταξινόμηση). Κενό όταν η Microsoft δεν δίνει ημερομηνία.
 # delivery: auto (αυτόματη ενημέρωση) | wu-restart (Windows Update, με restart) | hotpatch (Windows Update, χωρίς restart) | manual (μόνο χειροκίνητη λήψη) | mixed (λήψη, auto-upgrade μόνο σε επιλεγμένες εκδόσεις) | gallery (PowerShell Gallery) | portal (νέα έκδοση στο admin center)
 # date: πλήρης (yyyy-mm-dd), μόνο μήνας (yyyy-mm) ή κενό
-# Last verified: 12/11/2026
+# Last verified: 07/12/2026
 
 categories:
   - id: agents
@@ -82,6 +82,13 @@ products:
     name: "Microsoft Entra Cloud Sync (provisioning agent)"
     source: "https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/reference-version-history"
     releases:
+      - version: "1.1.2509.0"
+        date: "2026-11-23"
+        delivery: mixed
+        summary: >-
+          Πρόσθετο security hardening στο ECMA2Host και στο Password Hash Sync (PHS). Το
+          κατεβάζεις από το Microsoft Entra admin center. Μόνο συγκεκριμένες εκδόσεις έρχονται
+          με auto upgrade.
       - version: "1.1.2507.0"
         date: "2026-10-08"
         delivery: mixed
@@ -101,12 +108,12 @@ products:
     source: "https://learn.microsoft.com/en-us/entra/global-secure-access/reference-windows-client-release-history"
     releases:
       - version: "2.34.222"
-        date: ""                 # η Microsoft δεν δίνει ημερομηνία
+        date: "2026-10-19"
         delivery: manual
         summary: >-
           Web sign-in για Windows, sign-in frequency του Conditional Access για εφαρμογές
           Private Access (σταδιακή διάθεση) και το «Prefer local network» περιορίζεται σε
-          ιδιωτικές περιοχές IP. Από τον Νοέμβριο 2026 ο client αναβαθμίζεται και μέσω
+          ιδιωτικές περιοχές IP. Από τον Ιανουάριο 2027 ο client αναβαθμίζεται και μέσω
           Windows Update (από 2.31.125 για x64, 2.32.294 για Arm).
       - version: "2.32.294"
         date: "2026-08-26"
@@ -138,6 +145,12 @@ products:
     name: "Microsoft Graph PowerShell SDK"
     source: "https://www.powershellgallery.com/packages/Microsoft.Graph"
     releases:
+      - version: "2.42.0"
+        date: "2026-12-02"
+        delivery: gallery
+        summary: >-
+          Ενημερώνεις με Update-Module Microsoft.Graph. Οι αλλαγές της έκδοσης είναι στις
+          release notes (aka.ms/GraphPowerShell-Release).
       - version: "2.41.2"
         date: "2026-10-14"
         delivery: gallery
