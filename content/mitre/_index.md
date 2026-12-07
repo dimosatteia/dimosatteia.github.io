@@ -23,4 +23,8 @@ keywords:
   - MITRE ATT&CK v20
   - Stealth Defense Impairment
 categories: ["Security Operations & XDR"]
+# Εικόνα για og:image (LinkedIn, X) και για την κάρτα της αρχικής (partials/home-mitre-promo.html)
+cover:
+  image: "/images/MitreAttack/mitre-attack-microsoft.webp"
+  alt: "MITRE ATT&CK® με Microsoft Security: όλο το Enterprise matrix με τα Microsoft controls"
 ---

@@ -1,0 +1,24 @@
+{{- /* Κάρτα «MITRE ATT&CK® με Microsoft» στην αρχική, κάτω από το Welcome και το Platform Profile.
+       Η εικόνα είναι η ίδια με το og:image του /mitre/ (content/images/MitreAttack/). Τα νούμερα βγαίνουν από τα data files,
+       ώστε να ενημερώνονται μόνα τους σε κάθε νέα έκδοση του ATT&CK. */ -}}
+{{- $mx := hugo.Data.mitre_matrix -}}
+{{- $nT := 0 }}{{ $nS := 0 }}{{ range $mx.tactics }}{{ range index . 2 }}{{ $nT = add $nT 1 }}{{ $nS = add $nS (len (index . 2)) }}{{ end }}{{ end -}}
+{{- $nP := len hugo.Data.mitre_microsoft.products -}}
+{{- $u := "mitre/" | relLangURL -}}
+<section class="glass-card rounded-xl overflow-hidden border border-slate-800 hover:border-blue-500/50 transition-colors" aria-labelledby="homeMitreTitle">
+  <div class="grid grid-cols-1 lg:grid-cols-12">
+    <a href="{{ $u }}" class="lg:col-span-5 block bg-[#0b1220]" tabindex="-1" aria-hidden="true">
+      <img src="{{ "images/MitreAttack/mitre-attack-microsoft.webp" | relURL }}" alt="" width="1200" height="630" loading="lazy" decoding="async" class="w-full h-full object-cover">
+    </a>
+    <div class="lg:col-span-7 p-6 flex flex-col justify-center gap-3">
+      <p class="text-xs font-mono uppercase tracking-wider text-blue-400">🆕 Νέο εργαλείο</p>
+      <h2 id="homeMitreTitle" class="text-2xl font-bold text-slate-100 leading-tight"><a href="{{ $u }}" class="hover:text-blue-400 transition-colors">MITRE ATT&amp;CK® με Microsoft</a></h2>
+      <p class="text-sm text-slate-400 leading-relaxed max-w-2xl">Όλο το Enterprise matrix σε μία σελίδα. Πάτησε μια τεχνική και δες ποια Microsoft controls την ανιχνεύουν, ποια μειώνουν την έκθεσή σου και πού η Microsoft δεν βλέπει τίποτα.</p>
+      <p class="text-xs font-mono text-slate-500">{{ len $mx.tactics }} tactics · {{ $nT }} techniques · {{ $nS }} sub-techniques · {{ $nP }} Microsoft controls</p>
+      <div class="flex flex-wrap gap-3 mt-1">
+        <a href="{{ $u }}" class="inline-flex items-center px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition-colors">Άνοιξε το matrix →</a>
+        <a href="{{ $u }}#T1566.002" class="inline-flex items-center px-4 py-2 rounded-lg border border-slate-700 hover:border-blue-500 text-slate-200 text-sm transition-colors">Δες ένα παράδειγμα: <span class="font-mono ml-1">T1566.002</span></a>
+      </div>
+    </div>
+  </div>
+</section>
