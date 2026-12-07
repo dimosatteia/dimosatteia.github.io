@@ -1,7 +1,7 @@
 {{- /* Επιθέσεις Layer 3/4 (DDoS) προς την Ελλάδα, τελευταίες 24 ώρες. Δεδομένα: data/radar_gr.json, που ενημερώνει
        το .github/workflows/radar-gr.yml από το Cloudflare Radar API (CC BY-NC 4.0). Ο browser του επισκέπτη δεν καλεί
        καμία εξωτερική υπηρεσία: όλα τα δεδομένα είναι μέσα στη σελίδα. Χρήση: {{< cloudflare-radar >}} */ -}}
-{{- $d := site.Data.radar_gr -}}
+{{- $d := hugo.Data.radar_gr -}}
 {{- if not $d -}}
 <p>Τα δεδομένα του Cloudflare Radar δεν είναι διαθέσιμα αυτή τη στιγμή.</p>
 {{- else -}}

@@ -5,7 +5,7 @@
   Χωρίς JavaScript η σελίδα δουλεύει (details/summary), το script προσθέτει φίλτρα, αντιγραφή,
   φόρτωση της εικόνας μόνο όταν ανοίγει το query, και άνοιγμα του σωστού query από το #id του URL.
 */ -}}
-{{- $d := site.Data.kql -}}
+{{- $d := hugo.Data.kql -}}
 {{- /* Queries με draft: true δεν εμφανίζονται πουθενά μέχρι να δοκιμαστούν. */ -}}
 {{- $queries := slice -}}
 {{- range $d.queries }}{{ if not .draft }}{{ $queries = $queries | append . }}{{ end }}{{ end -}}

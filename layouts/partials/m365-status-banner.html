@@ -12,7 +12,7 @@
     {{ partial "m365-status-banner.html" . }}
   ΠΡΙΝ το {{ partial "community-spotlight.html" . }}
 */}}
-{{ $rawStatus := .Site.Data.m365status.status }}
+{{ $rawStatus := hugo.Data.m365status.status }}
 {{ $displayStatus := $rawStatus }}
 {{ if eq $rawStatus "Available" }}
   {{ $displayStatus = "Operational" }}
@@ -26,7 +26,7 @@
    class="m365-status-widget status-{{ lower $rawStatus }}">
   <span class="dot"></span>
    <span class="ms-text">Admin Center portal: <strong>{{ $displayStatus }}</strong></span>
-  {{ if .Site.Data.m365status.updated }}
-  <span class="ms-updated">({{ .Site.Data.m365status.updated }})</span>
+  {{ if hugo.Data.m365status.updated }}
+  <span class="ms-updated">({{ hugo.Data.m365status.updated }})</span>
   {{ end }}
 </a>

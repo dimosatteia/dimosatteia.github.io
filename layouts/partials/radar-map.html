@@ -2,7 +2,7 @@
        Πάχος τόξου ανάλογο με το ποσοστό. Περιγράμματα χωρών: Natural Earth (public domain), μέσω world-atlas 2.0.2,
        προβολή Lambert conformal conic. Σημεία εκκίνησης στο data/radar_map.json (οι χώρες εκτός χάρτη
        ξεκινούν από την άκρη, στη σωστή κατεύθυνση). Χρήση: {{ partial "radar-map.html" $d }} */ -}}
-{{- $m := site.Data.radar_map -}}
+{{- $m := hugo.Data.radar_map -}}
 {{- $tx := index $m.target 0 -}}{{- $ty := index $m.target 1 -}}
 <figure class="radar-map relative overflow-hidden rounded-lg border border-slate-700 bg-[#0b1220]" data-rg>
 {{- /* 3D υδρόγειος (static/js/radar-globe/globe.js). Εμφανίζεται μόνο αν ο browser έχει WebGL και φορτωθεί σωστά.

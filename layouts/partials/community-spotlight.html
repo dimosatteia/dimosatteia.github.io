@@ -11,7 +11,7 @@
     {{ partial "community-spotlight.html" . }}
 */}}
 
-{{ $community := .Site.Data.community }}
+{{ $community := hugo.Data.community }}
 {{ $len := len $community }}
 
 {{ if gt $len 0 }}
