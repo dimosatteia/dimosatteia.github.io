@@ -1,0 +1,6 @@
+{{- /* Τα attributes ενός link σε MITRE ATT&CK® ID: href από το mitre-link.html, και target="_blank" μόνο όταν βγαίνει εκτός blog (attack.mitre.org).
+  Χρήση: <a {{ partial "mitre-attrs.html" "T1557" }} class="…"> */ -}}
+{{- $h := print (partial "mitre-link.html" .) -}}
+{{- $s := printf "href=%q" $h -}}
+{{- if hasPrefix $h "http" }}{{ $s = printf "%s target=%q rel=%q" $s "_blank" "noopener" }}{{ end -}}
+{{- return ($s | safeHTMLAttr) -}}

@@ -24,8 +24,12 @@
     {{- range $i, $st := .steps }}{{ range $st.mitre }}{{ $chain = $chain | append (dict "id" . "s" $s.tab "n" (add $i 1) "t" $st.title "u" (printf "%s#%s" $u $st.id)) }}{{ end }}{{ end -}}
   {{- end -}}
 {{- end -}}
+{{- /* Έτοιμα εργαλεία του blog ανά ID, για την ενότητα «Έτοιμο στο blog»: KQL queries (data/kql.yaml) και πολιτικές Conditional Access (data/ca_baseline.yaml) */ -}}
+{{- $tools := slice -}}
+{{- with site.GetPage "/kql" -}}{{ $u := .RelPermalink }}{{ range hugo.Data.kql.queries }}{{ $q := . }}{{ range .mitre }}{{ $tools = $tools | append (dict "id" . "k" "KQL query" "t" $q.title "u" (printf "%s#%s" $u $q.id)) }}{{ end }}{{ end }}{{ end -}}
+{{- with site.GetPage "/politikes-conditional-access" -}}{{ $u := .RelPermalink }}{{ range hugo.Data.ca_baseline.policies }}{{ $c := . }}{{ range .mitre }}{{ $tools = $tools | append (dict "id" . "k" "ca" "c" $c.code "t" $c.title "u" $u) }}{{ end }}{{ end }}{{ end -}}
 {{- $ms := hugo.Data.mitre_microsoft -}}
-{{- $data := dict "matrix" hugo.Data.mitre_matrix "products" $ms.products "map" $ms.map "done" $ms.tactics "verified" $ms.verified "blog" $blog "chain" $chain -}}
+{{- $data := dict "matrix" hugo.Data.mitre_matrix "products" $ms.products "map" $ms.map "done" $ms.tactics "verified" $ms.verified "blog" $blog "chain" $chain "tools" $tools -}}
 <style>
 .amx{--card:#111a2e;--card2:#0f172a;--line:#1e293b;--line2:#334155;--ink:#e2e8f0;--mut:#94a3b8;--dim:#64748b;--acc:#60a5fa;color:var(--ink)}
 .amx .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -90,6 +94,11 @@
 .amx-pc a{color:#e2e8f0}.amx-pc a:hover{color:var(--acc)}
 .amx-back{display:inline-block;margin:12px 0 0;padding:6px 12px;border-radius:8px;border:1px solid #3b82f680;background:#3b82f61a;color:#93c5fd;font-size:13px;font-weight:600;text-decoration:none}
 .amx-back:hover{border-color:#60a5fa;background:#3b82f633;color:#bfdbfe}
+.amx-tl{display:block;margin:8px 0 0;padding:10px 12px;border-radius:10px;border:1px solid #22c55e59;background:#22c55e12;color:var(--ink);text-decoration:none}
+.amx-tl:hover{border-color:#4ade80;background:#22c55e24}
+.amx-tl .mono{display:block;font-size:12px;color:#4ade80}
+.amx-tl b{display:block;font-size:14px;margin-top:2px}
+.amx-tl .go{display:block;font-size:12px;color:#4ade80;margin-top:4px}
 .amx-ch{display:block;margin:10px 0 0;padding:12px 14px;border-radius:10px;border:1px solid #f59e0b80;background:#f59e0b14;color:var(--ink);text-decoration:none}
 .amx-ch:hover{border-color:#fbbf24;background:#f59e0b24}
 .amx-ch .mono{display:block;font-size:12px;color:#fbbf24}
@@ -120,6 +129,8 @@
     <input id="amxQ" type="search" placeholder="Αναζήτηση: T1566, phishing, credential" autocomplete="off">
     <label for="amxProd" class="text-xs text-slate-500">Προϊόν</label>
     <select id="amxProd"><option value="">Όλα τα προϊόντα</option></select>
+    <label for="amxSc" class="text-xs text-slate-500">Σενάριο</label>
+    <select id="amxSc" title="Οι τεχνικές ενός σεναρίου της «Αλυσίδας επίθεσης σε 3D»"><option value="">Όλες οι τεχνικές</option></select>
     <button type="button" class="amx-btn" id="amxBlog" aria-pressed="false">Μόνο όσα έχουν άρθρο στο blog</button>
     <button type="button" class="amx-btn" id="amxSubs" aria-pressed="false">Άνοιγμα όλων των sub-techniques</button>
   </div>
@@ -134,6 +145,7 @@ const D=JSON.parse(document.getElementById('amxData').textContent);
 const MX=D.matrix.tactics,P=D.products||{},M=D.map||{},DONE=D.done||{};
 const B={};(D.blog||[]).forEach(r=>{B[r.id]={u:r.u,p:r.p||[]}});
 const CH={};(D.chain||[]).forEach(r=>{(CH[r.id]=CH[r.id]||[]).push(r)});
+const TL={};(D.tools||[]).forEach(r=>{(TL[r.id]=TL[r.id]||[]).push(r)});
 const C={det:['Ανίχνευση','#10b981'],mit:['Μείωση έκθεσης','#3b82f6'],vis:['Ορατότητα στην έκθεσή σου','#f59e0b'],out:['Εκτός ορατότητας Microsoft','#64748b'],pen:['Σε αναμονή αντιστοίχισης','#1e293b']};
 const OUT='Η ενέργεια γίνεται έξω από το δικό σου περιβάλλον, οπότε κανένα Microsoft control δεν τη βλέπει. Ό,τι μπορείς να κάνεις είναι εκτός τεχνολογίας: λιγότερη δημόσια πληροφορία και ενημερωμένοι χρήστες.';
 const PEN='Νέα technique από νεότερη έκδοση του ATT&CK, που δεν έχει αντιστοιχιστεί ακόμα. Συμπληρώνεται στην επόμενη ενημέρωση.';
@@ -141,7 +153,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cov=id=>M[id]?M[id].c:'pen',prods=id=>M[id]&&M[id].p?M[id].p:[],nb=id=>B[id]?B[id].p.length:0;
 const keys=['det','mit','vis','out','pen'];
-let open=new Set(),allOpen=false,q='',pf='',onlyBlog=false;
+let open=new Set(),allOpen=false,q='',pf='',onlyBlog=false,sc='';
 let nT=0,nS=0;const cnt={det:0,mit:0,vis:0,out:0,pen:0};
 MX.forEach(t=>t[2].forEach(p=>{nT++;cnt[cov(p[0])]++;p[2].forEach(s=>{nS++;cnt[cov(p[0]+'.'+s[0])]++})}));
 const tot=nT+nS;
@@ -151,8 +163,9 @@ $('amxLeg').innerHTML=keys.map(k=>`<span><span class="sw" style="background:${C[
 const used=[...new Set(Object.values(M).flatMap(v=>v.p||[]))].filter(k=>P[k]).sort((a,b)=>P[a].name.localeCompare(P[b].name));
 $('amxProd').innerHTML+=used.map(k=>`<option value="${esc(k)}">${esc(P[k].name)}</option>`).join('');
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-const act=()=>q||pf||onlyBlog;
-function match(id,name){return(!q||norm(id+' '+name).includes(q))&&(!pf||prods(id).includes(pf))&&(!onlyBlog||nb(id)>0)}
+const SC={};(D.chain||[]).forEach(r=>{(SC[r.s]=SC[r.s]||new Set()).add(r.id)});
+const act=()=>q||pf||onlyBlog||sc;
+function match(id,name){return(!q||norm(id+' '+name).includes(q))&&(!pf||prods(id).includes(pf))&&(!onlyBlog||nb(id)>0)&&(!sc||SC[sc].has(id))}
 function cell(id,name,n){const c=cov(id),ok=match(id,name),a=act(),b=nb(id);
  return `<div class="amx-cl${c==='pen'?' pend':''}${a&&!ok?' fade':''}${a&&ok?' hit':''}"${c==='pen'?'':` style="background:${C[c][1]}26;border-color:${C[c][1]}59"`} data-id="${id}" role="button" tabindex="0" aria-label="${id} ${esc(name)}: ${C[c][0]}"><span class="bar" style="background:${C[c][1]}"></span><span class="in"><span class="top"><span>${id}${b?` <span class="bl" title="${b} ${b===1?'άρθρο':'άρθρα'} στο blog">📄${b}</span>`:''}</span>${n?`<button type="button" class="tg" data-op="${id}" aria-label="${n} sub-techniques" aria-expanded="${open.has(id)}">${open.has(id)?'−':'+'+n}</button>`:''}</span><span lang="en">${esc(name)}</span></span></div>`}
 function draw(){
@@ -170,6 +183,7 @@ function detail(id){const f=find(id);if(!f)return;const[t,p,s]=f;const c=cov(id)
  h+='<h3>Microsoft controls</h3>';
  h+=c==='pen'?`<div class="amx-pc"><p>${PEN}</p></div>`:ps.length?ps.filter(k=>P[k]).map(k=>`<div class="amx-pc"><b>${esc(P[k].name)} <span class="mono" style="font-size:12px;color:var(--dim);font-weight:400">${esc(P[k].area)}</span></b><p>${esc(P[k].what)}</p><span class="wh">${esc(P[k].where)}</span></div>`).join(''):`<div class="amx-pc" style="border-style:dashed"><p>${OUT}</p></div>`;
  if(!s&&p[2].length)h+=`<p style="color:var(--mut);font-size:14px;margin:12px 0 0">Έχει ${p[2].length} sub-techniques. Άνοιξέ τες στο matrix για πιο ακριβή αντιστοίχιση.</p>`;
+ if(TL[id]){const kq=TL[id].filter(r=>r.k!=='ca'),ca=TL[id].filter(r=>r.k==='ca');h+=`<h3>Έτοιμο στο blog</h3>`+kq.map(r=>`<a class="amx-tl" href="${esc(r.u)}"><span class="mono">${esc(r.k)}</span><b>${esc(r.t)}</b></a>`).join('')+(ca.length?`<a class="amx-tl" href="${esc(ca[0].u)}"><span class="mono">Conditional Access · ${ca.length===1?'1 πολιτική':ca.length+' πολιτικές'}</span><b>${ca.length<=2?ca.map(r=>esc(r.c+' '+r.t)).join('<br>'):esc(ca.map(r=>r.c).join(', '))}</b><span class="go">Φτιάξε τες για το tenant σου →</span></a>`:'')}
  if(!back)h+=chain;
  const bl=B[id];
  h+=`<h3>Στο blog</h3>`+(bl&&bl.p.length?bl.p.map(a=>`<div class="amx-pc"><a href="${esc(a.u)}">${esc(a.t)}</a></div>`).join('')+`<div class="amx-src"><a href="${esc(bl.u)}">Όλες οι σελίδες για το ${id} →</a></div>`:`<p style="color:var(--mut);font-size:14px;margin:4px 0 0">Δεν υπάρχει ακόμα άρθρο για αυτή την technique.</p>`);
@@ -184,11 +198,14 @@ $('amxGrid').addEventListener('click',e=>{const op=e.target.closest('[data-op]')
 $('amxGrid').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.amx-cl[data-id]')){e.preventDefault();detail(e.target.dataset.id)}});
 $('amxQ').addEventListener('input',e=>{q=norm(e.target.value.trim());draw()});
 $('amxProd').addEventListener('change',e=>{pf=e.target.value;draw()});
+$('amxSc').innerHTML+=Object.keys(SC).map(k=>`<option value="${esc(k)}">${esc(k)} (${SC[k].size})</option>`).join('');
+$('amxSc').addEventListener('change',e=>{sc=e.target.value;draw()});
 $('amxBlog').addEventListener('click',e=>{onlyBlog=!onlyBlog;e.currentTarget.setAttribute('aria-pressed',onlyBlog);draw()});
 $('amxSubs').addEventListener('click',e=>{allOpen=!allOpen;open.clear();const b=e.currentTarget;b.setAttribute('aria-pressed',allOpen);b.textContent=allOpen?'Κλείσιμο όλων των sub-techniques':'Άνοιγμα όλων των sub-techniques';draw()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('amxDr').classList.contains('on'))close()});
 draw();
-const h=decodeURIComponent(location.hash.slice(1)).toUpperCase();
-if(/^T\d{4}(\.\d{3})?$/.test(h)&&find(h)){open.add(h.split('.')[0]);draw();detail(h);const el=document.querySelector(`.amx-cl[data-id="${h}"]`);if(el){el.scrollIntoView({block:'center'});el.classList.add('amx-glow')}}
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1)).toUpperCase();
+if(/^T\d{4}(\.\d{3})?$/.test(h)&&find(h)){document.querySelectorAll('.amx-glow').forEach(x=>x.classList.remove('amx-glow'));open.add(h.split('.')[0]);draw();detail(h);const el=document.querySelector(`.amx-cl[data-id="${h}"]`);if(el){el.scrollIntoView({block:'center'});el.classList.add('amx-glow')}}}
+fromHash();window.addEventListener('hashchange',fromHash);
 }
 </script>

@@ -65,7 +65,7 @@
             {{- with $st.mitre }}
             <p class="ac-meta"><span class="ac-k">ATT&amp;CK®</span>
               {{- range . }}{{ $item := index hugo.Data.mitre.items . }}
-              <a href="{{ partial "mitre-url.html" . }}" target="_blank" rel="noopener" class="ac-mitre" title="MITRE ATT&CK® {{ . }}{{ with $item }}: {{ .name }}{{ end }}">{{ . }}</a>
+              <a {{ partial "mitre-attrs.html" . }} class="ac-mitre" title="MITRE ATT&CK® {{ . }}{{ with $item }}: {{ .name }}{{ end }} · τι κάνει η Microsoft">{{ . }}</a>
               {{- end }}
             </p>
             {{- end }}
