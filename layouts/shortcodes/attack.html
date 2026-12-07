@@ -1,7 +1,11 @@
 {{- /* Χρήση: {{< attack "T1566.002" >}} ή {{< attack id="T1566.002" name=true >}}
-       Link στη σελίδα του ID στο attack.mitre.org, με το όνομα από το data/mitre.yaml (στο title, ή ορατό με name=true). */ -}}
+       Enterprise technique ή sub-technique: ανοίγει την τεχνική μέσα στο /mitre/ (Microsoft controls, άρθρα του blog, link προς attack.mitre.org).
+       Mitigation ή ID άλλου matrix (Mobile, ICS): η σελίδα του ID στο blog, αλλιώς το attack.mitre.org σε νέα καρτέλα.
+       Ο προορισμός βγαίνει από το layouts/partials/mitre-link.html, το όνομα από το data/mitre.yaml (στο title, ή ορατό με name=true). */ -}}
 {{- $id := upper (.Get "id" | default (.Get 0)) -}}
 {{- $name := "" -}}
 {{- with index hugo.Data.mitre.items $id }}{{ $name = .name }}{{ else }}{{ warnf "attack shortcode: το %q δεν υπάρχει στο data/mitre.yaml (%s)" $id $.Position }}{{ end -}}
-<a href="{{ partial "mitre-url.html" $id }}" target="_blank" rel="noopener" class="mitre-ref" title="MITRE ATT&CK® {{ $id }}{{ with $name }}: {{ . }}{{ end }}"><code>{{ $id }}</code>{{ if and (.Get "name") $name }} {{ $name }}{{ end }}</a>
+{{- $href := partial "mitre-link.html" $id -}}
+{{- $mx := strings.Contains $href "/mitre/#" -}}
+<a href="{{ $href }}"{{ if hasPrefix $href "http" }} target="_blank" rel="noopener"{{ end }} class="mitre-ref{{ if $mx }} mitre-mx{{ end }}" title="MITRE ATT&CK® {{ $id }}{{ with $name }}: {{ . }}{{ end }}{{ if $mx }} · τι κάνει η Microsoft{{ end }}"><code>{{ $id }}</code>{{ if and (.Get "name") $name }} {{ $name }}{{ end }}</a>
 {{- /**/ -}}

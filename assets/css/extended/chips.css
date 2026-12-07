@@ -9,3 +9,5 @@ details.chips .chips-n { font-family: ui-monospace, SFMono-Regular, Menlo, Conso
 details.chips .chips-list { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .5rem; }
 details.chips .chips-more { font-size: .7rem; color: #60a5fa; text-decoration: underline; }
 details.chips .chips-more:hover { color: #93c5fd; }
+/* {{< attack >}} μέσα στο κείμενο: το βελάκι δείχνει ότι ανοίγει την τεχνική στο /mitre/ (layouts/shortcodes/attack.html) */
+a.mitre-ref.mitre-mx::after { content: " →"; opacity: .6; text-decoration: none; display: inline-block; margin-left: .15em; }
