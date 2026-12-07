@@ -1,0 +1,14 @@
+{{- /*
+  layouts/partials/mitre-ids.html
+  Όλα τα IDs (techniques και sub-techniques) του ATT&CK Matrix for Enterprise, από το data/mitre_matrix.json, ως dict ID → true.
+  Καλείται με partialCached, άρα υπολογίζεται μία φορά ανά build. Το χρησιμοποιεί το partials/mitre-link.html.
+*/ -}}
+{{- $ids := dict -}}
+{{- range hugo.Data.mitre_matrix.tactics -}}
+  {{- range index . 2 -}}
+    {{- $p := index . 0 -}}
+    {{- $ids = merge $ids (dict $p true) -}}
+    {{- range index . 2 }}{{ $ids = merge $ids (dict (printf "%s.%s" $p (index . 0)) true) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $ids -}}

@@ -9,6 +9,33 @@
     <h1 class="text-2xl md:text-3xl font-bold text-slate-100 mt-1"><span class="font-mono text-red-300">{{ $id }}</span>{{ with $item }} {{ .name }}{{ end }}</h1>
     <p class="text-sm text-slate-400 mt-2 max-w-3xl">Οι σελίδες του blog που {{ if hasPrefix $id "M" }}εφαρμόζουν αυτό το mitigation{{ else }}αντιμετωπίζουν αυτή την τεχνική{{ end }}. Την επίσημη περιγραφή τη βρίσκεις στο <a href="{{ partial "mitre-url.html" $id }}" target="_blank" rel="noopener" class="text-blue-400 hover:text-blue-300">attack.mitre.org ↗</a>.</p>
   </header>
+  {{- /* Κουτί «Microsoft controls» από το data/mitre_microsoft.yaml (ίδια δεδομένα με το matrix της σελίδας /mitre/) */ -}}
+  {{- $ms := hugo.Data.mitre_microsoft -}}
+  {{- with index $ms.map $id }}
+  {{- $cov := dict "det" (slice "Ανίχνευση" "#10b981") "mit" (slice "Μείωση έκθεσης" "#3b82f6") "vis" (slice "Ορατότητα στην έκθεσή σου" "#f59e0b") "out" (slice "Εκτός ορατότητας Microsoft" "#64748b") -}}
+  {{- $c := index $cov .c -}}
+  <section class="glass-card rounded-xl p-5 flex flex-col gap-3">
+    <div class="flex flex-wrap items-center gap-3">
+      <h2 class="text-sm font-bold text-slate-200 uppercase tracking-wider m-0">Microsoft controls</h2>
+      <span class="inline-flex items-center gap-2 text-xs px-2.5 py-1 rounded-full border" style="color: {{ index $c 1 | safeCSS }}; border-color: {{ index $c 1 | safeCSS }}66"><span class="w-2 h-2 rounded-sm" style="background: {{ index $c 1 | safeCSS }}"></span>{{ index $c 0 }}</span>
+      <a href="{{ "mitre/" | relLangURL }}#{{ $id }}" class="ml-auto text-xs font-mono text-blue-400 hover:text-blue-300">Δες το στο matrix →</a>
+    </div>
+    {{- if .p }}
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      {{- range .p }}{{ with index $ms.products . }}
+      <div class="rounded-lg p-3 bg-slate-950/50 border border-slate-800">
+        <p class="text-sm font-semibold text-slate-100 m-0">{{ .name }} <span class="text-[11px] font-mono font-normal text-slate-500">{{ .area }}</span></p>
+        <p class="text-sm text-slate-400 m-0 mt-1">{{ .what }}</p>
+        <p class="text-xs text-slate-500 m-0 mt-1">{{ .where }}</p>
+      </div>
+      {{- end }}{{ end }}
+    </div>
+    {{- else }}
+    <p class="text-sm text-slate-400 m-0">Η ενέργεια γίνεται έξω από το δικό σου περιβάλλον, οπότε κανένα Microsoft control δεν τη βλέπει. Ό,τι μπορείς να κάνεις είναι εκτός τεχνολογίας: λιγότερη δημόσια πληροφορία και ενημερωμένοι χρήστες.</p>
+    {{- end }}
+    <p class="text-[11px] font-mono text-slate-500 m-0">Last verified: {{ $ms.verified }}</p>
+  </section>
+  {{- end }}
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
     {{- range .Pages.ByDate.Reverse }}
     <a href="{{ .RelPermalink }}" class="glass-card rounded-xl p-5 flex flex-col gap-2 hover:border-blue-500 transition-colors">

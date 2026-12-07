@@ -1,0 +1,803 @@
+# data/mitre_microsoft.yaml
+# Αντιστοίχιση MITRE ATT&CK® techniques και sub-techniques με Microsoft controls.
+# Τη διαβάζουν: το matrix της σελίδας /mitre/ (layouts/mitre/taxonomy.html) και το κουτί «Microsoft controls»
+# στις σελίδες /mitre/<id>/ (layouts/mitre/term.html).
+#
+# products: τα Microsoft controls. name, area, what (τι κάνει), where (πού το βρίσκεις στο portal).
+# map: ανά ID, c = κάλυψη και p = λίστα με keys του products.
+#   det = Ανίχνευση, mit = Μείωση έκθεσης, vis = Ορατότητα στην έκθεσή σου, out = Εκτός ορατότητας Microsoft (p: [])
+#   ID που δεν υπάρχει εδώ = «Σε αναμονή αντιστοίχισης».
+# tactics: όσες tactics έχουν ολοκληρωθεί (με ημερομηνία ελέγχου). Η σειρά προχωράει μία tactic τη φορά.
+#
+# Νέα έκδοση ATT&CK: τρέξε python .github/scripts/mitre_matrix.py. Σταματά αν κάποιο ID από εδώ δεν υπάρχει πια.
+verified: "7 Δεκ 2026"
+tactics:
+  TA0043: "7 Δεκ 2026"
+  TA0042: "7 Δεκ 2026"
+  TA0001: "7 Δεκ 2026"
+  TA0002: "7 Δεκ 2026"
+  TA0003: "7 Δεκ 2026"
+  TA0004: "7 Δεκ 2026"
+  TA0005: "7 Δεκ 2026"
+  TA0112: "7 Δεκ 2026"
+  TA0006: "7 Δεκ 2026"
+  TA0007: "7 Δεκ 2026"
+  TA0008: "7 Δεκ 2026"
+  TA0009: "7 Δεκ 2026"
+  TA0011: "7 Δεκ 2026"
+  TA0010: "7 Δεκ 2026"
+  TA0040: "7 Δεκ 2026"
+products:
+  easm: { name: "Defender EASM", area: "Exposure Management", what: "Βλέπεις τα domains, IPs, certificates και τις υπηρεσίες σου όπως τα βλέπει ο επιτιθέμενος από το Internet.", where: "Defender portal › Exposure management › Initiatives › External Attack Surface Protection" }
+  waf: { name: "Azure WAF / Front Door", area: "Azure", what: "Bot protection και rate limiting κόβουν scanners και wordlist requests στις δημόσιες εφαρμογές σου.", where: "Azure portal › Web Application Firewall policies › Managed rules" }
+  mdvm: { name: "Defender Vulnerability Management", area: "Defender XDR", what: "Κλείνεις τις ευπάθειες που θα έβρισκε ένα vulnerability scan, πριν τις βρει εκείνος.", where: "Defender portal › Exposure management › Recommendations" }
+  mdo: { name: "Defender for Office 365", area: "Defender XDR", what: "Anti-phishing με impersonation protection για χρήστες και domains που στοχεύονται.", where: "Defender portal › Email & collaboration › Policies & rules › Threat policies › Anti-phishing" }
+  mdoT: { name: "Defender for Office 365 στο Teams", area: "Defender XDR", what: "Έλεγχος κακόβουλων links και αρχείων σε μηνύματα Teams, και από εξωτερικούς χρήστες.", where: "Defender portal › Settings › Email & collaboration › Microsoft Teams protection" }
+  sl: { name: "Safe Links", area: "Defender XDR", what: "Έλεγχος του URL τη στιγμή του κλικ, σε email, Teams και Office apps.", where: "Defender portal › Email & collaboration › Policies & rules › Threat policies › Safe Links" }
+  sa: { name: "Safe Attachments", area: "Defender XDR", what: "Τα συνημμένα ανοίγουν σε sandbox πριν φτάσουν στον χρήστη.", where: "Defender portal › Email & collaboration › Policies & rules › Threat policies › Safe Attachments" }
+  ast: { name: "Attack Simulation Training", area: "Defender XDR", what: "Εκπαιδεύει τους χρήστες σε phishing και vishing. Δεν ανιχνεύει, μειώνει την πιθανότητα επιτυχίας.", where: "Defender portal › Email & collaboration › Attack simulation training" }
+  idp: { name: "Entra ID Protection", area: "Entra", what: "Leaked credentials: high risk όταν ένας έγκυρος κωδικός βρεθεί σε διαρροή. Για hybrid χρήστες θέλει password hash sync.", where: "Entra admin center › ID Protection › Risk detections" }
+  idpW: { name: "Entra ID Protection, workload identities", area: "Entra", what: "Leaked credentials για app secrets που ανέβηκαν σε δημόσιο GitHub repository.", where: "Entra admin center › ID Protection › Risk detections › Workload identity detections" }
+  ghas: { name: "GitHub Advanced Security", area: "DevOps", what: "Secret scanning, code scanning και dependency review στα repositories σου: εντοπίζεις secrets πριν γίνουν δημόσια και ευάλωτα ή κακόβουλα packages πριν μπουν στον κώδικα.", where: "GitHub › Settings του repository › Advanced Security › Secret Protection" }
+  mdoImp: { name: "Defender for Office 365: impersonation protection", area: "Defender XDR", what: "Δεν βλέπει την αγορά ενός lookalike domain. Το πιάνει τη στιγμή που χρησιμοποιείται σε email προς τους χρήστες σου, π.χ. kepen0u.gr αντί για kepenou.gr.", where: "Defender portal › Email & collaboration › Policies & rules › Threat policies › Anti-phishing › Impersonation" }
+  mdeNP: { name: "Defender for Endpoint: Network Protection και SmartScreen", area: "Defender XDR", what: "Μπλοκάρει τη σύνδεση σε domains και sites που η Microsoft γνωρίζει ως κακόβουλα, από οποιαδήποτε εφαρμογή στη συσκευή. Δεν βλέπει πότε στήθηκαν, κόβει τη χρήση τους.", where: "Intune › Endpoint security › Antivirus › Microsoft Defender Antivirus › Enable Network Protection" }
+  idpRisk: { name: "Entra ID Protection: sign-in risk", area: "Entra", what: "Detections «Malicious IP address», «Verified threat actor IP» και «Password spray» για συνδέσεις από υποδομές που χρησιμοποιούν επιτιθέμενοι. Θέλει Entra ID P2.", where: "Entra admin center › ID Protection › Risky sign-ins" }
+  mdca: { name: "Defender for Cloud Apps", area: "Defender XDR", what: "Βλέπεις ποιες web υπηρεσίες χρησιμοποιούνται από τον οργανισμό και μπλοκάρεις όσες δεν έχεις εγκρίνει.", where: "Defender portal › Cloud apps › Cloud app catalog" }
+  mdcApp: { name: "Defender for Cloud: Defender for App Service", area: "Azure", what: "Alert για dangling DNS: όταν διαγράφεις ένα App Service και το custom domain του μένει στον DNS, που επιτρέπει subdomain takeover.", where: "Azure portal › Microsoft Defender for Cloud › Environment settings › Defender plans › App Service" }
+  mdvmNet: { name: "Defender Vulnerability Management: network devices", area: "Defender XDR", what: "Authenticated network scans (SNMP) σε switches, routers, firewalls και VPN gateways, με ευπάθειες και recommendations.", where: "Defender portal › System › Settings › Device discovery › Authenticated scans" }
+  xta: { name: "Cross-tenant access και Teams external access", area: "Entra", what: "Περιορίζεις ποιοι εξωτερικοί tenants μπορούν να επικοινωνούν με τους χρήστες σου, ώστε ένας tenant που έστησε ο επιτιθέμενος να μη φτάνει μέχρι αυτούς.", where: "Entra admin center › Entra ID › External Identities › Cross-tenant access settings · Teams admin center › Users › External access" }
+  mde: { name: "Defender for Endpoint: EDR και Antivirus", area: "Defender XDR", what: "Ανιχνεύει και σταματά κακόβουλη συμπεριφορά στη συσκευή, ακόμα και από υπογεγραμμένο ή «αξιόπιστο» λογισμικό, π.χ. ένα trojanized update.", where: "Intune › Endpoint security › Endpoint detection and response · Defender portal › Incidents & alerts" }
+  mdcSrv: { name: "Defender for Cloud: Defender for Servers", area: "Azure", what: "Alerts για απόπειρες exploitation σε servers και VMs που βλέπουν στο Internet, μαζί με vulnerability assessment.", where: "Azure portal › Microsoft Defender for Cloud › Environment settings › Defender plans › Servers" }
+  ca: { name: "Conditional Access", area: "Entra", what: "Απαιτείς MFA, compliant συσκευή ή γνωστή τοποθεσία πριν από την πρόσβαση, ώστε ένας έγκυρος κωδικός να μη φτάνει από μόνος του.", where: "Entra admin center › Entra ID › Conditional Access › Policies" }
+  gsaPA: { name: "Microsoft Entra Private Access", area: "Global Secure Access", what: "Αντικαθιστά το κλασικό VPN με ZTNA: κάθε σύνδεση σε εσωτερική εφαρμογή περνά από Conditional Access, αντί για ανοιχτή θύρα στο Internet.", where: "Entra admin center › Global Secure Access › Connect › Traffic forwarding › Private access profile" }
+  mdeDC: { name: "Defender for Endpoint: device control", area: "Defender XDR", what: "Επιτρέπεις ή μπλοκάρεις USB, εκτυπωτές και Bluetooth συσκευές ανά τύπο, ID ή ομάδα χρηστών, με καταγραφή κάθε σύνδεσης.", where: "Intune › Endpoint security › Attack surface reduction › Device control" }
+  mdeDisc: { name: "Defender for Endpoint: device discovery", area: "Defender XDR", what: "Βρίσκει συσκευές στο δίκτυό σου που δεν είναι onboarded, ώστε μια άγνωστη συσκευή να μη μένει αόρατη.", where: "Defender portal › System › Settings › Device discovery" }
+  asrUsb: { name: "ASR rule: Block untrusted and unsigned processes that run from USB", area: "Defender XDR", what: "Μπλοκάρει την εκτέλεση unsigned ή untrusted αρχείων (.exe, .dll, .scr) από USB και κάρτες SD.", where: "Intune › Endpoint security › Attack surface reduction › Attack Surface Reduction Rules" }
+  mdeMob: { name: "Defender for Endpoint σε Android και iOS: network protection", area: "Defender XDR", what: "Εντοπίζει rogue και ανοιχτά Wi-Fi και ύποπτα certificates στο κινητό. Για πλήρη προστασία ο χρήστης δίνει άδεια τοποθεσίας «Allow all the time».", where: "Intune › Apps › App configuration policies › Microsoft Defender (Android/iOS)" }
+  mdi: { name: "Defender for Identity", area: "Defender XDR", what: "Ανιχνεύει ύποπτη χρήση λογαριασμών του on-premises Active Directory: password spray, brute force, συνδέσεις από ασυνήθιστες συσκευές.", where: "Defender portal › Incidents & alerts (detection source: Defender for Identity)" }
+  laps: { name: "Windows LAPS", area: "Intune", what: "Μοναδικός, τυχαίος κωδικός τοπικού admin σε κάθε συσκευή, με αυτόματη αλλαγή, ώστε ένας κλεμμένος κωδικός να μη δουλεύει παντού.", where: "Intune › Endpoint security › Account protection › Local admin password solution (Windows LAPS)" }
+  asr: { name: "Attack Surface Reduction rules", area: "Defender XDR", what: "Μπλοκάρουν τις συνηθισμένες τεχνικές εκτέλεσης: child processes από Office, obfuscated scripts, process creation από PsExec και WMI, web shells σε servers.", where: "Intune › Endpoint security › Attack surface reduction › Attack Surface Reduction Rules" }
+  mdcCont: { name: "Defender for Cloud: Defender for Containers", area: "Azure", what: "Runtime alerts σε Kubernetes και containers, και vulnerability scanning των images πριν τρέξουν.", where: "Azure portal › Microsoft Defender for Cloud › Environment settings › Defender plans › Containers" }
+  mdcArm: { name: "Defender for Cloud: Defender for Resource Manager", area: "Azure", what: "Alerts για ύποπτες ενέργειες διαχείρισης στο Azure, π.χ. Run Command σε VMs ή μαζικές αλλαγές από ασυνήθιστη τοποθεσία.", where: "Azure portal › Microsoft Defender for Cloud › Environment settings › Defender plans › Resource Manager" }
+  mdcSql: { name: "Defender for Cloud: Defender for SQL", area: "Azure", what: "Alerts για ύποπτη δραστηριότητα σε SQL servers και βάσεις, π.χ. SQL injection ή ασυνήθιστη πρόσβαση.", where: "Azure portal › Microsoft Defender for Cloud › Environment settings › Defender plans › Databases" }
+  aiTP: { name: "Defender for Cloud: Defender for AI Services", area: "Azure", what: "Alerts για prompt injection και jailbreak απόπειρες στις εφαρμογές σου που χρησιμοποιούν Azure AI, με τα signals του Prompt Shields.", where: "Azure portal › Microsoft Defender for Cloud › Environment settings › Defender plans › AI services" }
+  mai: { name: "Intune Multi Admin Approval", area: "Intune", what: "Κρίσιμες ενέργειες, π.χ. νέο script ή app προς όλες τις συσκευές, θέλουν έγκριση από δεύτερο admin. Ένας παραβιασμένος admin λογαριασμός δεν φτάνει.", where: "Intune › Tenant administration › Multi Admin Approval › Access policies" }
+  appgov: { name: "Defender for Cloud Apps: app governance", area: "Defender XDR", what: "Παρακολουθεί τις OAuth εφαρμογές στο tenant σου: νέα credentials, υπερβολικά permissions και ασυνήθιστη πρόσβαση σε δεδομένα.", where: "Defender portal › Cloud apps › App governance" }
+  pim: { name: "Entra Privileged Identity Management", area: "Entra", what: "Οι ρόλοι admin δίνονται just-in-time και με έγκριση, ώστε η προσθήκη ρόλου να αφήνει ίχνος και να μη μένει μόνιμη.", where: "Entra admin center › ID Governance › Privileged Identity Management" }
+  purAud: { name: "Microsoft Purview: Audit και retention", area: "Purview", what: "Το audit log και οι retention policies κρατούν αντίγραφο ακόμα κι αν ο επιτιθέμενος σβήσει emails ή ίχνη από το mailbox.", where: "Purview portal › Solutions › Audit · Data lifecycle management › Retention policies" }
+  azpol: { name: "Azure Policy: allowed locations", area: "Azure", what: "Επιτρέπεις τη δημιουργία πόρων μόνο στις regions που χρησιμοποιείς, ώστε μια «ξεχασμένη» region να μη γίνει κρυψώνα.", where: "Azure portal › Policy › Definitions › Allowed locations" }
+  tamper: { name: "Defender for Endpoint: tamper protection", area: "Defender XDR", what: "Εμποδίζει την απενεργοποίηση του Defender Antivirus, του real-time protection και των ρυθμίσεών του, ακόμα και από τοπικό admin.", where: "Defender portal › System › Settings › Endpoints › General › Advanced features › Tamper protection" }
+  pwp: { name: "Entra Password Protection και smart lockout", area: "Entra", what: "Απορρίπτει αδύναμους και συνηθισμένους κωδικούς, και κλειδώνει τον επιτιθέμενο μετά από αποτυχημένες προσπάθειες χωρίς να κλειδώνει τον χρήστη.", where: "Entra admin center › Entra ID › Authentication methods › Password protection" }
+  mdcKv: { name: "Defender for Cloud: Defender for Key Vault", area: "Azure", what: "Alerts για ασυνήθιστη πρόσβαση σε secrets, keys και certificates του Azure Key Vault.", where: "Azure portal › Microsoft Defender for Cloud › Environment settings › Defender plans › Key Vault" }
+  phr: { name: "Phishing-resistant MFA (authentication strengths)", area: "Entra", what: "Passkeys, Windows Hello for Business ή FIDO2: δεν υποκλέπτονται από AiTM proxy και δεν εγκρίνονται «κατά λάθος» από κόπωση MFA.", where: "Entra admin center › Entra ID › Authentication methods › Authentication strengths" }
+  purDlp: { name: "Microsoft Purview: Data Loss Prevention", area: "Purview", what: "Εντοπίζει κωδικούς, keys και secrets σε αρχεία, emails και μηνύματα Teams, και μπορεί να τα μπλοκάρει.", where: "Purview portal › Solutions › Data loss prevention › Policies" }
+  hunt: { name: "Defender XDR: Advanced Hunting", area: "Defender XDR", what: "Η ενέργεια καταγράφεται στους πίνακες του Advanced Hunting, π.χ. DeviceProcessEvents. Μόνη της σπάνια βγάζει alert, γιατί μοιάζει με κανονική δουλειά admin. Τη βρίσκεις με KQL ή με custom detection rule.", where: "Defender portal › Investigation & response › Hunting › Advanced hunting" }
+  mdcStor: { name: "Defender for Cloud: Defender for Storage", area: "Azure", what: "Alerts για ασυνήθιστη πρόσβαση και μαζικές λήψεις σε Azure Storage, και malware scanning στα αρχεία που ανεβαίνουν.", where: "Azure portal › Microsoft Defender for Cloud › Environment settings › Defender plans › Storage" }
+  mdcDns: { name: "Defender for Cloud: DNS protection", area: "Azure", what: "Alerts για DNS tunneling, Domain Generation Algorithms και επικοινωνία με κακόβουλα domains από Azure VMs. Περιλαμβάνεται στο Defender for Servers.", where: "Azure portal › Microsoft Defender for Cloud › Environment settings › Defender plans › Servers" }
+  disrupt: { name: "Defender XDR: automatic attack disruption", area: "Defender XDR", what: "Όταν η Microsoft βλέπει ransomware, BEC ή AiTM σε εξέλιξη, απομονώνει αυτόματα συσκευές και απενεργοποιεί λογαριασμούς, χωρίς να περιμένει τον analyst.", where: "Defender portal › Incidents & alerts (tag «Attack Disruption») · Settings › Microsoft Defender XDR › Automated response" }
+  bkp: { name: "Azure Backup: immutable vault και soft delete", area: "Azure", what: "Τα backups δεν σβήνονται ούτε αλλάζουν πριν λήξουν, ακόμα κι αν ο επιτιθέμενος αποκτήσει δικαιώματα admin. Είναι το τελευταίο δίχτυ απέναντι στο ransomware.", where: "Azure portal › Recovery Services vaults › Properties › Immutable vault · Soft delete" }
+  ddos: { name: "Azure DDoS Protection", area: "Azure", what: "Απορροφά και φιλτράρει επιθέσεις DDoS στις δημόσιες IPs σου στο Azure.", where: "Azure portal › DDoS protection plans" }
+  mdoPI: { name: "Defender for Office 365: prompt injection protection", area: "Defender XDR", what: "Εντοπίζει κρυμμένες οδηγίες προς AI assistants, π.χ. Copilot, μέσα σε εισερχόμενα emails, πριν φτάσουν στον χρήστη ή στο AI. Ενεργό αυτόματα στο Plan 2.", where: "Defender portal › Email & collaboration › Explorer (Detection technology: Prompt injection protection)" }
+  sen: { name: "Microsoft Sentinel", area: "SIEM", what: "Analytics rules πάνω σε Entra audit logs, WAF και firewall logs: βλέπεις μοτίβα που δεν φαίνονται σε ένα μεμονωμένο alert, π.χ. αλλαγή σε Conditional Access policy ή scanning στο χρόνο.", where: "Defender portal › Investigation & response › Detection › Analytics" }
+map:
+  # TA0043 Reconnaissance
+  "T1595": { c: mit, p: [easm, waf, sen] }
+  "T1595.001": { c: vis, p: [easm] }
+  "T1595.002": { c: mit, p: [easm, mdvm] }
+  "T1595.003": { c: mit, p: [waf] }
+  "T1592": { c: vis, p: [easm, mdvm] }
+  "T1592.001": { c: out, p: [] }
+  "T1592.002": { c: vis, p: [easm] }
+  "T1592.003": { c: out, p: [] }
+  "T1592.004": { c: out, p: [] }
+  "T1589": { c: vis, p: [idp] }
+  "T1589.001": { c: vis, p: [idp] }
+  "T1589.002": { c: out, p: [] }
+  "T1589.003": { c: out, p: [] }
+  "T1590": { c: vis, p: [easm] }
+  "T1590.001": { c: vis, p: [easm] }
+  "T1590.002": { c: vis, p: [easm] }
+  "T1590.003": { c: out, p: [] }
+  "T1590.004": { c: out, p: [] }
+  "T1590.005": { c: vis, p: [easm] }
+  "T1590.006": { c: vis, p: [easm] }
+  "T1591": { c: out, p: [] }
+  "T1591.001": { c: out, p: [] }
+  "T1591.002": { c: out, p: [] }
+  "T1591.003": { c: out, p: [] }
+  "T1591.004": { c: out, p: [] }
+  "T1598": { c: det, p: [mdo, sl, sa, ast] }
+  "T1598.001": { c: det, p: [mdoT] }
+  "T1598.002": { c: det, p: [sa] }
+  "T1598.003": { c: det, p: [sl] }
+  "T1598.004": { c: mit, p: [ast] }
+  "T1682": { c: out, p: [] }
+  "T1597": { c: out, p: [] }
+  "T1597.001": { c: out, p: [] }
+  "T1597.002": { c: out, p: [] }
+  "T1596": { c: vis, p: [easm] }
+  "T1596.001": { c: vis, p: [easm] }
+  "T1596.002": { c: vis, p: [easm] }
+  "T1596.003": { c: vis, p: [easm] }
+  "T1596.004": { c: out, p: [] }
+  "T1596.005": { c: vis, p: [easm] }
+  "T1593": { c: vis, p: [ghas, idpW] }
+  "T1593.001": { c: out, p: [] }
+  "T1593.002": { c: out, p: [] }
+  "T1593.003": { c: vis, p: [ghas, idpW] }
+  "T1681": { c: out, p: [] }
+  "T1594": { c: mit, p: [waf, sen] }
+  # TA0042 Resource Development
+  "T1650": { c: vis, p: [idp] }
+  "T1583": { c: mit, p: [mdoImp, mdeNP, idpRisk] }
+  "T1583.001": { c: mit, p: [mdoImp, sl, mdeNP] }
+  "T1583.002": { c: out, p: [] }
+  "T1583.003": { c: mit, p: [idpRisk] }
+  "T1583.004": { c: mit, p: [mdeNP] }
+  "T1583.005": { c: mit, p: [idpRisk] }
+  "T1583.006": { c: mit, p: [sl, mdca] }
+  "T1583.007": { c: out, p: [] }
+  "T1583.008": { c: mit, p: [mdeNP] }
+  "T1586": { c: det, p: [mdo, idp, idpRisk] }
+  "T1586.001": { c: out, p: [] }
+  "T1586.002": { c: mit, p: [mdo] }
+  "T1586.003": { c: det, p: [idp, idpRisk] }
+  "T1584": { c: mit, p: [mdcApp, easm, mdvmNet] }
+  "T1584.001": { c: mit, p: [mdcApp, easm] }
+  "T1584.002": { c: out, p: [] }
+  "T1584.003": { c: out, p: [] }
+  "T1584.004": { c: out, p: [] }
+  "T1584.005": { c: out, p: [] }
+  "T1584.006": { c: out, p: [] }
+  "T1584.007": { c: out, p: [] }
+  "T1584.008": { c: mit, p: [mdvmNet] }
+  "T1587": { c: out, p: [] }
+  "T1587.001": { c: out, p: [] }
+  "T1587.002": { c: out, p: [] }
+  "T1587.003": { c: out, p: [] }
+  "T1587.004": { c: out, p: [] }
+  "T1585": { c: mit, p: [mdoImp, xta] }
+  "T1585.001": { c: out, p: [] }
+  "T1585.002": { c: mit, p: [mdoImp] }
+  "T1585.003": { c: mit, p: [xta, mdoT] }
+  "T1683": { c: mit, p: [mdo, ast] }
+  "T1683.001": { c: mit, p: [mdo] }
+  "T1683.002": { c: mit, p: [ast] }
+  "T1588": { c: mit, p: [mdvm] }
+  "T1588.001": { c: out, p: [] }
+  "T1588.002": { c: out, p: [] }
+  "T1588.003": { c: out, p: [] }
+  "T1588.004": { c: out, p: [] }
+  "T1588.005": { c: mit, p: [mdvm] }
+  "T1588.006": { c: mit, p: [mdvm, easm] }
+  "T1588.007": { c: out, p: [] }
+  "T1608": { c: mit, p: [sl, mdeNP] }
+  "T1608.001": { c: mit, p: [sa, mdeNP] }
+  "T1608.002": { c: out, p: [] }
+  "T1608.003": { c: out, p: [] }
+  "T1608.004": { c: mit, p: [mdeNP] }
+  "T1608.005": { c: mit, p: [sl, mdeNP] }
+  "T1608.006": { c: mit, p: [mdeNP] }
+  "T1608.007": { c: out, p: [] }
+  # TA0001 Initial Access
+  "T1659": { c: out, p: [] }
+  "T1189": { c: det, p: [mde, mdeNP] }
+  "T1190": { c: det, p: [mdcSrv, waf, mdvm, easm] }
+  "T1133": { c: det, p: [idpRisk, ca, gsaPA, easm] }
+  "T1200": { c: mit, p: [mdeDC, mdeDisc] }
+  "T1566": { c: det, p: [mdo, sl, sa, mdoT, ast] }
+  "T1566.001": { c: det, p: [sa, mdo] }
+  "T1566.002": { c: det, p: [sl, mdo] }
+  "T1566.003": { c: det, p: [mdoT] }
+  "T1566.004": { c: mit, p: [ast, xta] }
+  "T1091": { c: det, p: [mde, asrUsb, mdeDC] }
+  "T1195": { c: det, p: [mde, ghas, mdvm] }
+  "T1195.001": { c: mit, p: [ghas] }
+  "T1195.002": { c: det, p: [mde] }
+  "T1195.003": { c: out, p: [] }
+  "T1199": { c: mit, p: [xta, ca, mdca] }
+  "T1078": { c: det, p: [idpRisk, idp, ca, mdi] }
+  "T1078.001": { c: mit, p: [laps, mdvm] }
+  "T1078.002": { c: det, p: [mdi, idpRisk] }
+  "T1078.003": { c: det, p: [mde, laps] }
+  "T1078.004": { c: det, p: [idpRisk, idp, ca] }
+  "T1669": { c: mit, p: [mdeMob] }
+  # TA0002 Execution
+  "T1197": { c: det, p: [mde] }
+  "T1651": { c: det, p: [mdcArm, mdcSrv] }
+  "T1059": { c: det, p: [mde, asr] }
+  "T1059.001": { c: det, p: [mde, asr] }
+  "T1059.002": { c: det, p: [mde] }
+  "T1059.003": { c: det, p: [mde] }
+  "T1059.004": { c: det, p: [mde] }
+  "T1059.005": { c: det, p: [mde, asr] }
+  "T1059.006": { c: det, p: [mde] }
+  "T1059.007": { c: det, p: [mde, asr] }
+  "T1059.008": { c: out, p: [] }
+  "T1059.009": { c: det, p: [mdca, mdcArm] }
+  "T1059.010": { c: det, p: [mde] }
+  "T1059.011": { c: det, p: [mde] }
+  "T1059.012": { c: out, p: [] }
+  "T1059.013": { c: det, p: [mdcCont] }
+  "T1609": { c: det, p: [mdcCont] }
+  "T1610": { c: det, p: [mdcCont] }
+  "T1699": { c: det, p: [aiTP] }
+  "T1675": { c: out, p: [] }
+  "T1203": { c: det, p: [mde, asr, mdvm] }
+  "T1574": { c: det, p: [mde] }
+  "T1574.001": { c: det, p: [mde] }
+  "T1574.004": { c: det, p: [mde] }
+  "T1574.005": { c: det, p: [mde, mdvm] }
+  "T1574.006": { c: det, p: [mde] }
+  "T1574.007": { c: det, p: [mde] }
+  "T1574.008": { c: det, p: [mde] }
+  "T1574.009": { c: det, p: [mde, mdvm] }
+  "T1574.010": { c: det, p: [mde, mdvm] }
+  "T1574.011": { c: det, p: [mde, mdvm] }
+  "T1574.012": { c: det, p: [mde] }
+  "T1574.013": { c: det, p: [mde] }
+  "T1574.014": { c: det, p: [mde] }
+  "T1698": { c: det, p: [aiTP, mdoPI] }
+  "T1674": { c: out, p: [] }
+  "T1559": { c: det, p: [mde] }
+  "T1559.001": { c: det, p: [mde] }
+  "T1559.002": { c: det, p: [mde, asr] }
+  "T1559.003": { c: det, p: [mde] }
+  "T1106": { c: det, p: [mde] }
+  "T1677": { c: mit, p: [ghas] }
+  "T1053": { c: det, p: [mde] }
+  "T1053.002": { c: det, p: [mde] }
+  "T1053.003": { c: det, p: [mde] }
+  "T1053.005": { c: det, p: [mde] }
+  "T1053.006": { c: det, p: [mde] }
+  "T1053.007": { c: det, p: [mdcCont] }
+  "T1648": { c: out, p: [] }
+  "T1129": { c: det, p: [mde] }
+  "T1072": { c: det, p: [mde, mai] }
+  "T1569": { c: det, p: [mde] }
+  "T1569.001": { c: det, p: [mde] }
+  "T1569.002": { c: det, p: [mde, mdi] }
+  "T1569.003": { c: det, p: [mde] }
+  "T1127": { c: det, p: [mde] }
+  "T1127.001": { c: det, p: [mde] }
+  "T1127.002": { c: det, p: [mde] }
+  "T1127.003": { c: det, p: [mde] }
+  "T1204": { c: det, p: [mde, asr, sa] }
+  "T1204.001": { c: det, p: [sl, mdeNP] }
+  "T1204.002": { c: det, p: [sa, mde, asr] }
+  "T1204.003": { c: mit, p: [mdcCont] }
+  "T1204.004": { c: det, p: [mde] }
+  "T1204.005": { c: mit, p: [ghas] }
+  "T1047": { c: det, p: [mde, asr] }
+  # TA0003 Persistence
+  "T1098": { c: det, p: [mdca, mdi, pim] }
+  "T1098.001": { c: det, p: [appgov, idpW] }
+  "T1098.002": { c: det, p: [mdca] }
+  "T1098.003": { c: det, p: [mdca, pim] }
+  "T1098.004": { c: det, p: [mde] }
+  "T1098.005": { c: mit, p: [ca] }
+  "T1098.006": { c: det, p: [mdcCont] }
+  "T1098.007": { c: det, p: [mdi, mde] }
+  "T1547": { c: det, p: [mde] }
+  "T1547.001": { c: det, p: [mde] }
+  "T1547.002": { c: det, p: [mde] }
+  "T1547.003": { c: det, p: [mde] }
+  "T1547.004": { c: det, p: [mde] }
+  "T1547.005": { c: det, p: [mde] }
+  "T1547.006": { c: det, p: [mde] }
+  "T1547.007": { c: det, p: [mde] }
+  "T1547.008": { c: det, p: [mde] }
+  "T1547.009": { c: det, p: [mde] }
+  "T1547.010": { c: det, p: [mde] }
+  "T1547.012": { c: det, p: [mde] }
+  "T1547.013": { c: det, p: [mde] }
+  "T1547.014": { c: det, p: [mde] }
+  "T1547.015": { c: det, p: [mde] }
+  "T1037": { c: det, p: [mde] }
+  "T1037.001": { c: det, p: [mde] }
+  "T1037.002": { c: det, p: [mde] }
+  "T1037.003": { c: det, p: [mde] }
+  "T1037.004": { c: det, p: [mde] }
+  "T1037.005": { c: det, p: [mde] }
+  "T1671": { c: det, p: [appgov, mdca] }
+  "T1554": { c: det, p: [mde] }
+  "T1136": { c: det, p: [mdi, mdca] }
+  "T1136.001": { c: det, p: [mde] }
+  "T1136.002": { c: det, p: [mdi] }
+  "T1136.003": { c: det, p: [mdca, sen] }
+  "T1543": { c: det, p: [mde] }
+  "T1543.001": { c: det, p: [mde] }
+  "T1543.002": { c: det, p: [mde] }
+  "T1543.003": { c: det, p: [mde] }
+  "T1543.004": { c: det, p: [mde] }
+  "T1543.005": { c: det, p: [mdcCont] }
+  "T1546": { c: det, p: [mde] }
+  "T1546.001": { c: det, p: [mde] }
+  "T1546.002": { c: det, p: [mde] }
+  "T1546.003": { c: det, p: [mde] }
+  "T1546.004": { c: det, p: [mde] }
+  "T1546.005": { c: det, p: [mde] }
+  "T1546.006": { c: det, p: [mde] }
+  "T1546.007": { c: det, p: [mde] }
+  "T1546.008": { c: det, p: [mde] }
+  "T1546.009": { c: det, p: [mde] }
+  "T1546.010": { c: det, p: [mde] }
+  "T1546.011": { c: det, p: [mde] }
+  "T1546.012": { c: det, p: [mde] }
+  "T1546.013": { c: det, p: [mde] }
+  "T1546.014": { c: det, p: [mde] }
+  "T1546.015": { c: det, p: [mde] }
+  "T1546.016": { c: det, p: [mde] }
+  "T1546.017": { c: det, p: [mde] }
+  "T1546.018": { c: det, p: [mde] }
+  "T1668": { c: out, p: [] }
+  "T1525": { c: mit, p: [mdcCont] }
+  "T1556": { c: det, p: [mdi, mde] }
+  "T1556.001": { c: det, p: [mdi] }
+  "T1556.002": { c: det, p: [mde, mdi] }
+  "T1556.003": { c: det, p: [mde] }
+  "T1556.004": { c: out, p: [] }
+  "T1556.005": { c: mit, p: [mdi] }
+  "T1556.006": { c: det, p: [mdca, sen] }
+  "T1556.007": { c: det, p: [mdi] }
+  "T1556.008": { c: det, p: [mde] }
+  "T1556.009": { c: det, p: [sen, pim] }
+  "T1112": { c: det, p: [mde] }
+  "T1137": { c: det, p: [mde, asr] }
+  "T1137.001": { c: det, p: [mde, asr] }
+  "T1137.002": { c: det, p: [mde] }
+  "T1137.003": { c: det, p: [mde] }
+  "T1137.004": { c: det, p: [mde] }
+  "T1137.005": { c: det, p: [mdo, mdca] }
+  "T1137.006": { c: det, p: [mde] }
+  "T1653": { c: det, p: [mde] }
+  "T1542": { c: det, p: [mde, mdvm] }
+  "T1542.001": { c: det, p: [mde, mdvm] }
+  "T1542.002": { c: mit, p: [mdvm] }
+  "T1542.003": { c: det, p: [mde] }
+  "T1542.004": { c: out, p: [] }
+  "T1542.005": { c: out, p: [] }
+  "T1505": { c: det, p: [mde, asr] }
+  "T1505.001": { c: det, p: [mdcSql] }
+  "T1505.002": { c: det, p: [mde] }
+  "T1505.003": { c: det, p: [mde, asr] }
+  "T1505.004": { c: det, p: [mde] }
+  "T1505.005": { c: det, p: [mde] }
+  "T1505.006": { c: out, p: [] }
+  "T1176": { c: vis, p: [mdvm] }
+  "T1176.001": { c: vis, p: [mdvm] }
+  "T1176.002": { c: out, p: [] }
+  "T1205": { c: out, p: [] }
+  "T1205.001": { c: out, p: [] }
+  "T1205.002": { c: out, p: [] }
+  # TA0004 Privilege Escalation
+  "T1548": { c: det, p: [mde] }
+  "T1548.001": { c: det, p: [mde] }
+  "T1548.002": { c: det, p: [mde] }
+  "T1548.003": { c: det, p: [mde] }
+  "T1548.004": { c: det, p: [mde] }
+  "T1548.005": { c: det, p: [pim, sen] }
+  "T1548.006": { c: det, p: [mde] }
+  "T1134": { c: det, p: [mde] }
+  "T1134.001": { c: det, p: [mde] }
+  "T1134.002": { c: det, p: [mde] }
+  "T1134.003": { c: det, p: [mde] }
+  "T1134.004": { c: det, p: [mde] }
+  "T1134.005": { c: det, p: [mdi] }
+  "T1484": { c: det, p: [mdi, sen] }
+  "T1484.001": { c: det, p: [mdi] }
+  "T1484.002": { c: det, p: [sen, mdi] }
+  "T1611": { c: det, p: [mdcCont] }
+  "T1068": { c: det, p: [mde, mdvm] }
+  "T1055": { c: det, p: [mde] }
+  "T1055.001": { c: det, p: [mde] }
+  "T1055.002": { c: det, p: [mde] }
+  "T1055.003": { c: det, p: [mde] }
+  "T1055.004": { c: det, p: [mde] }
+  "T1055.005": { c: det, p: [mde] }
+  "T1055.008": { c: det, p: [mde] }
+  "T1055.009": { c: det, p: [mde] }
+  "T1055.011": { c: det, p: [mde] }
+  "T1055.012": { c: det, p: [mde] }
+  "T1055.013": { c: det, p: [mde] }
+  "T1055.014": { c: det, p: [mde] }
+  "T1055.015": { c: det, p: [mde] }
+  # TA0005 Stealth
+  "T1696": { c: out, p: [] }
+  "T1696.001": { c: out, p: [] }
+  "T1696.002": { c: out, p: [] }
+  "T1612": { c: det, p: [mdcCont] }
+  "T1622": { c: out, p: [] }
+  "T1678": { c: out, p: [] }
+  "T1140": { c: det, p: [mde] }
+  "T1006": { c: det, p: [mde] }
+  "T1480": { c: out, p: [] }
+  "T1480.001": { c: out, p: [] }
+  "T1480.002": { c: out, p: [] }
+  "T1211": { c: det, p: [mde, mdvm] }
+  "T1564": { c: det, p: [mde] }
+  "T1564.001": { c: det, p: [mde] }
+  "T1564.002": { c: det, p: [mde] }
+  "T1564.003": { c: det, p: [mde] }
+  "T1564.004": { c: det, p: [mde] }
+  "T1564.005": { c: det, p: [mde] }
+  "T1564.006": { c: det, p: [mde] }
+  "T1564.007": { c: det, p: [mde, asr] }
+  "T1564.008": { c: det, p: [mdo, mdca] }
+  "T1564.009": { c: det, p: [mde] }
+  "T1564.010": { c: det, p: [mde] }
+  "T1564.011": { c: det, p: [mde] }
+  "T1564.012": { c: det, p: [mde] }
+  "T1564.013": { c: det, p: [mde] }
+  "T1564.014": { c: det, p: [mde] }
+  "T1070": { c: det, p: [mde] }
+  "T1070.003": { c: det, p: [mde] }
+  "T1070.004": { c: det, p: [mde] }
+  "T1070.005": { c: det, p: [mde] }
+  "T1070.006": { c: det, p: [mde] }
+  "T1070.007": { c: det, p: [mde] }
+  "T1070.008": { c: mit, p: [purAud] }
+  "T1070.009": { c: det, p: [mde] }
+  "T1070.010": { c: det, p: [mde] }
+  "T1202": { c: det, p: [mde] }
+  "T1036": { c: det, p: [mde] }
+  "T1036.001": { c: det, p: [mde] }
+  "T1036.002": { c: det, p: [mde, mdo] }
+  "T1036.003": { c: det, p: [mde] }
+  "T1036.004": { c: det, p: [mde] }
+  "T1036.005": { c: det, p: [mde] }
+  "T1036.006": { c: det, p: [mde] }
+  "T1036.007": { c: det, p: [mde, sa] }
+  "T1036.008": { c: det, p: [mde, sa] }
+  "T1036.009": { c: det, p: [mde] }
+  "T1036.010": { c: det, p: [mdi] }
+  "T1036.011": { c: det, p: [mde] }
+  "T1036.012": { c: det, p: [idpRisk] }
+  "T1027": { c: det, p: [mde] }
+  "T1027.001": { c: det, p: [mde] }
+  "T1027.002": { c: det, p: [mde] }
+  "T1027.003": { c: out, p: [] }
+  "T1027.004": { c: det, p: [mde] }
+  "T1027.005": { c: det, p: [mde] }
+  "T1027.006": { c: det, p: [sa, mde] }
+  "T1027.007": { c: det, p: [mde] }
+  "T1027.008": { c: det, p: [mde] }
+  "T1027.009": { c: det, p: [mde] }
+  "T1027.010": { c: det, p: [mde, asr] }
+  "T1027.011": { c: det, p: [mde] }
+  "T1027.012": { c: det, p: [mde] }
+  "T1027.013": { c: det, p: [mde] }
+  "T1027.014": { c: det, p: [mde] }
+  "T1027.015": { c: det, p: [mde, sa] }
+  "T1027.016": { c: det, p: [mde] }
+  "T1027.017": { c: det, p: [sa, mde] }
+  "T1027.018": { c: out, p: [] }
+  "T1620": { c: det, p: [mde] }
+  "T1014": { c: det, p: [mde] }
+  "T1679": { c: out, p: [] }
+  "T1684": { c: det, p: [mdo, ast] }
+  "T1684.001": { c: det, p: [mdoImp] }
+  "T1684.002": { c: det, p: [mdo] }
+  "T1218": { c: det, p: [mde, asr] }
+  "T1218.001": { c: det, p: [mde] }
+  "T1218.002": { c: det, p: [mde] }
+  "T1218.003": { c: det, p: [mde] }
+  "T1218.004": { c: det, p: [mde] }
+  "T1218.005": { c: det, p: [mde, asr] }
+  "T1218.007": { c: det, p: [mde] }
+  "T1218.008": { c: det, p: [mde] }
+  "T1218.009": { c: det, p: [mde] }
+  "T1218.010": { c: det, p: [mde] }
+  "T1218.011": { c: det, p: [mde] }
+  "T1218.012": { c: det, p: [mde] }
+  "T1218.013": { c: det, p: [mde] }
+  "T1218.014": { c: det, p: [mde] }
+  "T1218.015": { c: det, p: [mde] }
+  "T1216": { c: det, p: [mde] }
+  "T1216.001": { c: det, p: [mde] }
+  "T1216.002": { c: det, p: [mde] }
+  "T1221": { c: det, p: [mde, asr, sa] }
+  "T1535": { c: mit, p: [azpol, mdcArm] }
+  "T1497": { c: out, p: [] }
+  "T1497.001": { c: out, p: [] }
+  "T1497.002": { c: out, p: [] }
+  "T1497.003": { c: out, p: [] }
+  "T1220": { c: det, p: [mde] }
+  # TA0112 Defense Impairment
+  "T1686": { c: det, p: [mde] }
+  "T1686.001": { c: det, p: [mdcArm, sen] }
+  "T1686.002": { c: out, p: [] }
+  "T1686.003": { c: det, p: [mde] }
+  "T1685": { c: det, p: [mde, tamper] }
+  "T1685.001": { c: det, p: [mde] }
+  "T1685.002": { c: det, p: [sen, mdcArm] }
+  "T1685.003": { c: det, p: [mde] }
+  "T1685.004": { c: det, p: [mde] }
+  "T1685.005": { c: det, p: [mde, mdi] }
+  "T1685.006": { c: det, p: [mde] }
+  "T1685.007": { c: mit, p: [tamper] }
+  "T1689": { c: mit, p: [mdvm, mdi] }
+  "T1687": { c: det, p: [mde, mdvm] }
+  "T1222": { c: det, p: [mde] }
+  "T1222.001": { c: det, p: [mde] }
+  "T1222.002": { c: det, p: [mde] }
+  "T1578": { c: det, p: [mdcArm, sen] }
+  "T1578.001": { c: det, p: [mdcArm] }
+  "T1578.002": { c: det, p: [mdcArm] }
+  "T1578.003": { c: det, p: [mdcArm] }
+  "T1578.004": { c: det, p: [mdcArm] }
+  "T1578.005": { c: det, p: [mdcArm] }
+  "T1666": { c: det, p: [sen, mdcArm] }
+  "T1601": { c: out, p: [] }
+  "T1601.001": { c: out, p: [] }
+  "T1601.002": { c: out, p: [] }
+  "T1599": { c: out, p: [] }
+  "T1599.001": { c: out, p: [] }
+  "T1647": { c: det, p: [mde] }
+  "T1690": { c: det, p: [mde] }
+  "T1207": { c: det, p: [mdi] }
+  "T1688": { c: det, p: [mde, asr] }
+  "T1553": { c: det, p: [mde] }
+  "T1553.001": { c: det, p: [mde] }
+  "T1553.002": { c: det, p: [mde] }
+  "T1553.003": { c: det, p: [mde] }
+  "T1553.004": { c: det, p: [mde, mdeMob] }
+  "T1553.005": { c: det, p: [mde, sa] }
+  "T1553.006": { c: det, p: [mde] }
+  "T1600": { c: out, p: [] }
+  "T1600.001": { c: out, p: [] }
+  "T1600.002": { c: out, p: [] }
+  # TA0006 Credential Access
+  "T1557": { c: det, p: [idpRisk, mde, mdi] }
+  "T1557.001": { c: det, p: [mdi, mde] }
+  "T1557.002": { c: out, p: [] }
+  "T1557.003": { c: out, p: [] }
+  "T1557.004": { c: mit, p: [mdeMob] }
+  "T1110": { c: det, p: [idpRisk, mdi, pwp] }
+  "T1110.001": { c: det, p: [mdi, idpRisk, pwp] }
+  "T1110.002": { c: mit, p: [pwp] }
+  "T1110.003": { c: det, p: [idpRisk, mdi] }
+  "T1110.004": { c: det, p: [idp, idpRisk] }
+  "T1555": { c: det, p: [mde] }
+  "T1555.001": { c: det, p: [mde] }
+  "T1555.002": { c: det, p: [mde] }
+  "T1555.003": { c: det, p: [mde] }
+  "T1555.004": { c: det, p: [mde] }
+  "T1555.005": { c: det, p: [mde] }
+  "T1555.006": { c: det, p: [mdcKv] }
+  "T1212": { c: det, p: [mde, mdvm] }
+  "T1187": { c: det, p: [mde] }
+  "T1606": { c: det, p: [idpRisk] }
+  "T1606.001": { c: det, p: [idpRisk] }
+  "T1606.002": { c: det, p: [mdi, idpRisk] }
+  "T1056": { c: det, p: [mde] }
+  "T1056.001": { c: det, p: [mde] }
+  "T1056.002": { c: det, p: [mde] }
+  "T1056.003": { c: out, p: [] }
+  "T1056.004": { c: det, p: [mde] }
+  "T1111": { c: mit, p: [phr] }
+  "T1621": { c: det, p: [idpRisk, phr] }
+  "T1040": { c: det, p: [mde] }
+  "T1003": { c: det, p: [mde, mdi] }
+  "T1003.001": { c: det, p: [mde, asr] }
+  "T1003.002": { c: det, p: [mde] }
+  "T1003.003": { c: det, p: [mde, mdi] }
+  "T1003.004": { c: det, p: [mde] }
+  "T1003.005": { c: det, p: [mde] }
+  "T1003.006": { c: det, p: [mdi] }
+  "T1003.007": { c: det, p: [mde] }
+  "T1003.008": { c: det, p: [mde] }
+  "T1528": { c: det, p: [appgov, mdca] }
+  "T1697": { c: mit, p: [ca] }
+  "T1539": { c: det, p: [idpRisk, mde] }
+  "T1649": { c: det, p: [mdi] }
+  "T1558": { c: det, p: [mdi] }
+  "T1558.001": { c: det, p: [mdi] }
+  "T1558.002": { c: det, p: [mdi] }
+  "T1558.003": { c: det, p: [mdi] }
+  "T1558.004": { c: det, p: [mdi] }
+  "T1558.005": { c: det, p: [mde] }
+  "T1552": { c: det, p: [mde, purDlp] }
+  "T1552.001": { c: vis, p: [purDlp] }
+  "T1552.002": { c: det, p: [mde] }
+  "T1552.003": { c: det, p: [mde] }
+  "T1552.004": { c: det, p: [mde] }
+  "T1552.005": { c: det, p: [mdcSrv, mdcCont] }
+  "T1552.006": { c: det, p: [mde] }
+  "T1552.007": { c: det, p: [mdcCont] }
+  "T1552.008": { c: vis, p: [purDlp] }
+  # TA0007 Discovery
+  "T1087": { c: det, p: [mdi, hunt] }
+  "T1087.001": { c: det, p: [hunt] }
+  "T1087.002": { c: det, p: [mdi] }
+  "T1087.003": { c: det, p: [mdca, sen] }
+  "T1087.004": { c: det, p: [mdca, sen] }
+  "T1010": { c: det, p: [hunt] }
+  "T1217": { c: det, p: [hunt] }
+  "T1580": { c: det, p: [mdcArm, sen] }
+  "T1538": { c: det, p: [mdca, sen] }
+  "T1526": { c: det, p: [mdcArm, mdca] }
+  "T1619": { c: det, p: [mdcStor] }
+  "T1613": { c: det, p: [mdcCont] }
+  "T1652": { c: det, p: [hunt] }
+  "T1482": { c: det, p: [mde, mdi] }
+  "T1083": { c: det, p: [hunt] }
+  "T1615": { c: det, p: [mdi, hunt] }
+  "T1680": { c: det, p: [hunt] }
+  "T1654": { c: det, p: [hunt, sen] }
+  "T1046": { c: det, p: [mde, mdi] }
+  "T1135": { c: det, p: [mdi, mde] }
+  "T1201": { c: det, p: [hunt] }
+  "T1120": { c: det, p: [hunt] }
+  "T1069": { c: det, p: [mdi, hunt] }
+  "T1069.001": { c: det, p: [hunt] }
+  "T1069.002": { c: det, p: [mdi] }
+  "T1069.003": { c: det, p: [mdca, sen] }
+  "T1057": { c: det, p: [hunt] }
+  "T1012": { c: det, p: [hunt] }
+  "T1018": { c: det, p: [mdi, mde] }
+  "T1518": { c: det, p: [hunt] }
+  "T1518.001": { c: det, p: [mde] }
+  "T1518.002": { c: det, p: [hunt] }
+  "T1082": { c: det, p: [hunt] }
+  "T1614": { c: det, p: [hunt] }
+  "T1614.001": { c: det, p: [hunt] }
+  "T1016": { c: det, p: [hunt] }
+  "T1016.001": { c: det, p: [hunt] }
+  "T1016.002": { c: det, p: [hunt] }
+  "T1049": { c: det, p: [hunt] }
+  "T1033": { c: det, p: [hunt] }
+  "T1007": { c: det, p: [hunt] }
+  "T1124": { c: det, p: [hunt] }
+  "T1673": { c: out, p: [] }
+  # TA0008 Lateral Movement
+  "T1210": { c: det, p: [mde, mdi, mdvm] }
+  "T1534": { c: det, p: [mdo, sl, mdoT] }
+  "T1570": { c: det, p: [mde, mdi] }
+  "T1563": { c: det, p: [mde] }
+  "T1563.001": { c: det, p: [mde] }
+  "T1563.002": { c: det, p: [mde] }
+  "T1021": { c: det, p: [mde, mdi] }
+  "T1021.001": { c: det, p: [mde, mdi] }
+  "T1021.002": { c: det, p: [mde, mdi, asr] }
+  "T1021.003": { c: det, p: [mde] }
+  "T1021.004": { c: det, p: [mde] }
+  "T1021.005": { c: det, p: [mde] }
+  "T1021.006": { c: det, p: [mde, mdi] }
+  "T1021.007": { c: det, p: [idpRisk, ca] }
+  "T1021.008": { c: det, p: [mdcArm, mdcSrv] }
+  "T1080": { c: det, p: [mde, asr] }
+  "T1550": { c: det, p: [mdi, idpRisk] }
+  "T1550.001": { c: det, p: [idpRisk, appgov] }
+  "T1550.002": { c: det, p: [mdi, mde] }
+  "T1550.003": { c: det, p: [mdi] }
+  "T1550.004": { c: det, p: [idpRisk] }
+  # TA0009 Collection
+  "T1560": { c: det, p: [hunt] }
+  "T1560.001": { c: det, p: [hunt] }
+  "T1560.002": { c: det, p: [hunt] }
+  "T1560.003": { c: out, p: [] }
+  "T1123": { c: det, p: [hunt] }
+  "T1119": { c: det, p: [mde, mdca] }
+  "T1185": { c: det, p: [mde] }
+  "T1115": { c: det, p: [hunt] }
+  "T1074": { c: det, p: [hunt] }
+  "T1074.001": { c: det, p: [hunt] }
+  "T1074.002": { c: det, p: [hunt] }
+  "T1530": { c: det, p: [mdcStor, mdca] }
+  "T1602": { c: out, p: [] }
+  "T1602.001": { c: out, p: [] }
+  "T1602.002": { c: out, p: [] }
+  "T1213": { c: det, p: [mdca] }
+  "T1213.001": { c: det, p: [mdca] }
+  "T1213.002": { c: det, p: [mdca, purDlp] }
+  "T1213.003": { c: det, p: [mdca] }
+  "T1213.004": { c: det, p: [mdca] }
+  "T1213.005": { c: det, p: [mdca, purDlp] }
+  "T1213.006": { c: det, p: [mdcSql] }
+  "T1005": { c: det, p: [hunt, purDlp] }
+  "T1039": { c: det, p: [hunt, purDlp] }
+  "T1025": { c: det, p: [mdeDC] }
+  "T1114": { c: det, p: [mdca, mdo] }
+  "T1114.001": { c: det, p: [mde] }
+  "T1114.002": { c: det, p: [mdca, purAud] }
+  "T1114.003": { c: det, p: [mdo, mdca] }
+  "T1113": { c: det, p: [hunt] }
+  "T1125": { c: det, p: [hunt] }
+  # TA0011 Command and Control
+  "T1071": { c: det, p: [mde, mdeNP] }
+  "T1071.001": { c: det, p: [mdeNP, mde] }
+  "T1071.002": { c: det, p: [hunt] }
+  "T1071.003": { c: det, p: [hunt] }
+  "T1071.004": { c: det, p: [mdcDns, mde, mdi] }
+  "T1071.005": { c: det, p: [hunt] }
+  "T1092": { c: mit, p: [mdeDC] }
+  "T1132": { c: det, p: [hunt] }
+  "T1132.001": { c: det, p: [hunt] }
+  "T1132.002": { c: det, p: [hunt] }
+  "T1001": { c: det, p: [hunt] }
+  "T1001.001": { c: det, p: [hunt] }
+  "T1001.002": { c: out, p: [] }
+  "T1001.003": { c: det, p: [hunt] }
+  "T1568": { c: det, p: [mdeNP, mdcDns] }
+  "T1568.001": { c: det, p: [mdcDns] }
+  "T1568.002": { c: det, p: [mdcDns, mde] }
+  "T1568.003": { c: det, p: [hunt] }
+  "T1573": { c: det, p: [mde, hunt] }
+  "T1573.001": { c: det, p: [hunt] }
+  "T1573.002": { c: det, p: [hunt] }
+  "T1008": { c: det, p: [hunt] }
+  "T1665": { c: out, p: [] }
+  "T1105": { c: det, p: [mde] }
+  "T1104": { c: det, p: [hunt] }
+  "T1095": { c: det, p: [hunt] }
+  "T1571": { c: det, p: [hunt] }
+  "T1572": { c: det, p: [mde, hunt] }
+  "T1090": { c: det, p: [mde, idpRisk] }
+  "T1090.001": { c: det, p: [hunt] }
+  "T1090.002": { c: det, p: [idpRisk] }
+  "T1090.003": { c: det, p: [idpRisk, mdeNP] }
+  "T1090.004": { c: out, p: [] }
+  "T1219": { c: det, p: [mde, mdca] }
+  "T1219.001": { c: det, p: [mde] }
+  "T1219.002": { c: det, p: [mde, mdca] }
+  "T1219.003": { c: out, p: [] }
+  "T1102": { c: det, p: [mdca, mdeNP] }
+  "T1102.001": { c: det, p: [mdca] }
+  "T1102.002": { c: det, p: [mdca] }
+  "T1102.003": { c: det, p: [mdca] }
+  # TA0010 Exfiltration
+  "T1700": { c: det, p: [purDlp, mdca] }
+  "T1020": { c: det, p: [purDlp, mdca] }
+  "T1020.001": { c: out, p: [] }
+  "T1030": { c: det, p: [hunt] }
+  "T1048": { c: det, p: [purDlp, hunt] }
+  "T1048.001": { c: det, p: [hunt] }
+  "T1048.002": { c: det, p: [hunt] }
+  "T1048.003": { c: det, p: [mdi, hunt] }
+  "T1041": { c: det, p: [mde, purDlp] }
+  "T1011": { c: mit, p: [mdeDC] }
+  "T1011.001": { c: mit, p: [mdeDC] }
+  "T1052": { c: det, p: [mdeDC, purDlp] }
+  "T1052.001": { c: det, p: [mdeDC, purDlp] }
+  "T1567": { c: det, p: [mdca, purDlp] }
+  "T1567.001": { c: det, p: [mdca, purDlp] }
+  "T1567.002": { c: det, p: [mdca, purDlp] }
+  "T1567.003": { c: det, p: [mdeNP, purDlp] }
+  "T1567.004": { c: det, p: [purDlp, mdca] }
+  "T1029": { c: det, p: [hunt] }
+  "T1537": { c: det, p: [mdcStor, mdca, xta] }
+  # TA0040 Impact
+  "T1531": { c: det, p: [mdi, sen] }
+  "T1485": { c: det, p: [mde, mdcStor, bkp] }
+  "T1485.001": { c: det, p: [mdcArm, bkp] }
+  "T1486": { c: det, p: [mde, asr, disrupt, bkp] }
+  "T1565": { c: det, p: [hunt] }
+  "T1565.001": { c: det, p: [hunt] }
+  "T1565.002": { c: out, p: [] }
+  "T1565.003": { c: out, p: [] }
+  "T1491": { c: det, p: [mde] }
+  "T1491.001": { c: det, p: [mde] }
+  "T1491.002": { c: mit, p: [waf] }
+  "T1561": { c: det, p: [mde] }
+  "T1561.001": { c: det, p: [mde] }
+  "T1561.002": { c: det, p: [mde] }
+  "T1667": { c: det, p: [mdo] }
+  "T1499": { c: mit, p: [waf, ddos] }
+  "T1499.001": { c: mit, p: [ddos] }
+  "T1499.002": { c: mit, p: [waf, ddos] }
+  "T1499.003": { c: mit, p: [waf] }
+  "T1499.004": { c: det, p: [mde, mdvm] }
+  "T1657": { c: det, p: [mdo, mdoImp, idpRisk, disrupt] }
+  "T1495": { c: mit, p: [mdvm] }
+  "T1490": { c: det, p: [mde, bkp] }
+  "T1498": { c: mit, p: [ddos] }
+  "T1498.001": { c: mit, p: [ddos] }
+  "T1498.002": { c: mit, p: [ddos] }
+  "T1496": { c: det, p: [mde, mdcSrv] }
+  "T1496.001": { c: det, p: [mde, mdcSrv, mdcCont] }
+  "T1496.002": { c: det, p: [hunt] }
+  "T1496.003": { c: out, p: [] }
+  "T1496.004": { c: det, p: [aiTP, mdcArm] }
+  "T1489": { c: det, p: [mde] }
+  "T1529": { c: det, p: [mde] }

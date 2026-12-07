@@ -1,9 +1,17 @@
 {{ define "main" }}
-{{- /* /mitre/: όλα τα MITRE ATT&CK® IDs του blog, ομαδοποιημένα ανά tactic, με τις σελίδες που τα καλύπτουν. */ -}}
+{{- /* /mitre/: στην κορυφή το ATT&CK Matrix for Enterprise με τα Microsoft controls (partials/mitre-matrix.html),
+       από κάτω όλα τα MITRE ATT&CK® IDs του blog, ομαδοποιημένα ανά tactic, με τις σελίδες που τα καλύπτουν. */ -}}
 {{- $m := hugo.Data.mitre -}}
-<main class="flex-grow max-w-[1400px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-6">
+{{- $mm := hugo.Data.mitre_matrix -}}
+<main class="flex-grow w-full px-2 sm:px-4 lg:px-6 py-8 flex flex-col gap-6">
   <header class="pb-4 border-b border-slate-800">
-    <h1 class="text-2xl md:text-3xl font-bold text-slate-100">MITRE ATT&amp;CK® στο thecybersec.gr</h1>
+    <h1 class="text-2xl md:text-3xl font-bold text-slate-100">MITRE ATT&amp;CK® με Microsoft</h1>
+    <p class="text-sm text-slate-400 mt-2 max-w-3xl">Ολόκληρο το ATT&amp;CK Matrix for Enterprise, με κάθε technique και sub-technique συνδεδεμένη με τα Microsoft controls που την αντιμετωπίζουν και με τα άρθρα του blog που την καλύπτουν. Το χρώμα κάθε κελιού δείχνει τι κάνει η Microsoft γι' αυτήν: την ανιχνεύει, μειώνει την έκθεσή σου, σου δείχνει την έκθεσή σου ή δεν τη βλέπει καθόλου. Η αντιστοίχιση καλύπτει και τις 15 tactics και ενημερώνεται με κάθε νέα έκδοση του ATT&amp;CK.</p>
+    <p class="text-xs font-mono text-slate-500 mt-3">ATT&amp;CK Enterprise v{{ $mm.version }} · Microsoft controls: Last verified {{ hugo.Data.mitre_microsoft.verified }}</p>
+  </header>
+  {{ partial "mitre-matrix.html" (dict "terms" .Data.Terms) }}
+  <header class="pt-6 border-t border-slate-800 max-w-[1400px]">
+    <h2 class="text-xl font-bold text-slate-100">Τα IDs στα άρθρα του blog</h2>
     <p class="text-sm text-slate-400 mt-2 max-w-3xl">Κάθε άρθρο και εργαλείο του blog δείχνει ποιες τεχνικές επιτιθέμενου αντιμετωπίζει και ποια mitigations εφαρμόζει. Διάλεξε μια τεχνική για να δεις τις σελίδες που την καλύπτουν, ή άνοιξε την επίσημη περιγραφή της στο attack.mitre.org.</p>
     <p class="text-xs font-mono text-slate-500 mt-3">{{ len .Data.Terms }} IDs · ATT&amp;CK {{ $m.version }} · Τελευταίος έλεγχος {{ $m.verified }}</p>
   </header>
@@ -13,7 +21,7 @@
   {{- $rows := slice -}}
   {{- range $terms.Alphabetical }}{{ $t := . }}{{ $id := upper .Page.Title }}{{ with index $m.items $id }}{{ if eq .tactic $tactic }}{{ $rows = $rows | append (dict "id" $id "name" .name "page" $t.Page "count" $t.Count) }}{{ end }}{{ end }}{{ end -}}
   {{- if $rows }}
-  <section class="glass-card rounded-xl p-5">
+  <section class="glass-card rounded-xl p-5 max-w-[1400px] w-full">
     <h2 class="text-sm font-bold text-slate-200 uppercase tracking-wider mb-4">{{ $tactic }}</h2>
     <div class="flex flex-col divide-y divide-slate-800">
       {{- range $rows }}
