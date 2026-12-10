@@ -2,17 +2,17 @@
  "source": "https://github.com/cisagov/kev-data",
  "catalog": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?f%5B0%5D=vendor_project%3A822",
  "license": "CC0 1.0",
- "catalogVersion": "2026.12.08",
- "dateReleased": "2026-12-08T17:37:16.9325Z",
- "generated": "2026-12-09T20:53:24Z",
- "totalAll": 1815,
- "totalMicrosoft": 393,
+ "catalogVersion": "2026.12.09",
+ "dateReleased": "2026-12-09T20:16:27.4496Z",
+ "generated": "2026-12-10T22:37:09Z",
+ "totalAll": 1821,
+ "totalMicrosoft": 394,
  "ransomwareKnown": 117,
- "added30": 3,
- "added90": 5,
- "addedThisYear": 43,
+ "added30": 4,
+ "added90": 6,
+ "addedThisYear": 44,
  "cvssSource": "https://github.com/CVEProject/cvelistV5",
- "withCvss": 393,
+ "withCvss": 394,
  "products": [
   {
    "name": "Windows",
@@ -47,16 +47,16 @@
    "count": 5
   },
   {
+   "name": ".NET Framework",
+   "count": 4
+  },
+  {
    "name": "Word",
    "count": 4
   },
   {
    "name": "Open Management Infrastructure (OMI)",
    "count": 4
-  },
-  {
-   "name": ".NET Framework",
-   "count": 3
   },
   {
    "name": "Active Directory",
@@ -304,6 +304,26 @@
   }
  ],
  "items": [
+  {
+   "cve": "CVE-2026-142748",
+   "product": ".NET Framework",
+   "name": "Microsoft .NET Framework Code Injection Vulnerability",
+   "added": "2026-12-09",
+   "due": "2026-12-12",
+   "ransomware": false,
+   "desc": "Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.",
+   "cwes": [
+    "CWE-94"
+   ],
+   "msrc": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
+   "cvss": {
+    "v": "3.1",
+    "score": 9.8,
+    "sev": "CRITICAL",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "by": "CNA"
+   }
+  },
   {
    "cve": "CVE-2026-145693",
    "product": "Exchange Server",
