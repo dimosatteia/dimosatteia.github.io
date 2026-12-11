@@ -2,21 +2,21 @@
  "source": "https://github.com/cisagov/kev-data",
  "catalog": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?f%5B0%5D=vendor_project%3A822",
  "license": "CC0 1.0",
- "catalogVersion": "2026.12.09",
- "dateReleased": "2026-12-09T20:16:27.4496Z",
- "generated": "2026-12-10T22:37:09Z",
- "totalAll": 1821,
- "totalMicrosoft": 394,
- "ransomwareKnown": 117,
+ "catalogVersion": "2026.12.10",
+ "dateReleased": "2026-12-10T20:48:33.5411Z",
+ "generated": "2026-12-11T23:25:52Z",
+ "totalAll": 1825,
+ "totalMicrosoft": 395,
+ "ransomwareKnown": 118,
  "added30": 4,
- "added90": 6,
- "addedThisYear": 44,
+ "added90": 7,
+ "addedThisYear": 45,
  "cvssSource": "https://github.com/CVEProject/cvelistV5",
- "withCvss": 394,
+ "withCvss": 395,
  "products": [
   {
    "name": "Windows",
-   "count": 175
+   "count": 176
   },
   {
    "name": "Internet Explorer",
@@ -305,12 +305,32 @@
  ],
  "items": [
   {
+   "cve": "CVE-2026-105519",
+   "product": "Windows",
+   "name": "Microsoft Windows Improper Resolution of Path Equivalence Vulnerability",
+   "added": "2026-12-10",
+   "due": "2026-12-13",
+   "ransomware": false,
+   "desc": "Microsoft Windows Internet Information Services (IIS) contains an improper resolution of path equivalence vulnerability that allows an unauthenticated attacker to execute code over a network. Successful exploitation requires an affected application to use ASP.NET Forms authentication and configuration-based access restrictions on a protected endpoint.",
+   "cwes": [
+    "CWE-41"
+   ],
+   "msrc": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519",
+   "cvss": {
+    "v": "3.1",
+    "score": 8.1,
+    "sev": "HIGH",
+    "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "by": "CNA"
+   }
+  },
+  {
    "cve": "CVE-2026-142748",
    "product": ".NET Framework",
    "name": "Microsoft .NET Framework Code Injection Vulnerability",
    "added": "2026-12-09",
    "due": "2026-12-12",
-   "ransomware": false,
+   "ransomware": true,
    "desc": "Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.",
    "cwes": [
     "CWE-94"
