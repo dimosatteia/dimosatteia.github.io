@@ -28,7 +28,7 @@ series: ["12 Days of Microsoft 365 Hardening"]
 ShowToc: true
 TocOpen: false
 cover:
-  image: "/images/Hardening-12-Days/imera-04-cover.webp"
+  image: "/images/Hardening-12-Days/hardening-04-purview-audit-portal.webp"
   alt: "Η σελίδα Audit στο Microsoft Purview portal"
   caption: "12 ημέρες Microsoft 365 hardening πριν τα Χριστούγεννα · Ημέρα 4"
   relative: false
@@ -70,7 +70,7 @@ mitre: ["M1047", "T1078.004", "T1070.008", "T1114.003"]
 
 Τρέξε την εντολή στο **Exchange Online PowerShell**. Στο Security & Compliance PowerShell η ίδια ιδιότητα δείχνει πάντα `False`, ακόμα και όταν το auditing είναι ενεργό.
 
-[![Η έξοδος του Get-AdminAuditLogConfig με UnifiedAuditLogIngestionEnabled True](/images/Hardening-12-Days/imera-04-1.webp)](/images/Hardening-12-Days/imera-04-1.webp)
+[![Η έξοδος του Get-AdminAuditLogConfig με UnifiedAuditLogIngestionEnabled True](/images/Hardening-12-Days/hardening-04-powershell-unified-audit-log-ingestion-enabled.webp)](/images/Hardening-12-Days/hardening-04-powershell-unified-audit-log-ingestion-enabled.webp)
 > 📷 **Εικόνα 1:** Η έξοδος του `Get-AdminAuditLogConfig` με `UnifiedAuditLogIngestionEnabled : True`.
 
 ## Βήμα 2: Ενεργοποίησε το auditing, αν χρειάζεται
@@ -104,7 +104,7 @@ Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true
 
 Στο Purview, άνοιξε το **Audit → Search**, βάλε το τελευταίο 24ωρο και τον λογαριασμό σου στο **Users**, και πάτα **Search**. Πρέπει να δεις τις ενέργειές σου, π.χ. τα sign-ins ή τις αλλαγές πολιτικών των προηγούμενων ημερών.
 
-[![Τα αποτελέσματα μιας αναζήτησης στο Audit του Microsoft Purview](/images/Hardening-12-Days/imera-04-2.webp)](/images/Hardening-12-Days/imera-04-2.webp)
+[![Τα αποτελέσματα μιας αναζήτησης στο Audit του Microsoft Purview](/images/Hardening-12-Days/hardening-04-purview-audit-search-results.webp)](/images/Hardening-12-Days/hardening-04-purview-audit-search-results.webp)
 > 📷 **Εικόνα 2:** Μια αναζήτηση στο **Audit** με αποτελέσματα από το τελευταίο 24ωρο.
 
 ## Σύνδεση με ΚΥΑ 1689/2025, NIS2, ISO 27001 και GDPR

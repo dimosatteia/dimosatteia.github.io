@@ -28,7 +28,7 @@ series: ["12 Days of Microsoft 365 Hardening"]
 ShowToc: true
 TocOpen: false
 cover:
-  image: "/images/Hardening-12-Days/imera-02-cover.webp"
+  image: "/images/Hardening-12-Days/hardening-02-conditional-access-phishing-resistant-mfa-strength.webp"
   alt: "Το grant control Require authentication strength με το Phishing-resistant MFA strength στο Conditional Access"
   caption: "12 ημέρες Microsoft 365 hardening πριν τα Χριστούγεννα · Ημέρα 2"
   relative: false
@@ -59,7 +59,7 @@ mitre: ["T1557", "T1539", "T1566.002", "T1078.004", "M1032", "M1026"]
 2. Κάθε admin καταχωρίζει passkey από το [My Security Info](https://mysignins.microsoft.com/security-info). Αν δεν έχει άλλη ισχυρή μέθοδο, του δίνεις ένα **Temporary Access Pass** για να το κάνει.
 3. Έλεγξε στο **Entra ID → Authentication methods → User registration details** ότι κάθε admin έχει καταχωρισμένη μέθοδο τύπου passkey, Windows Hello for Business ή certificate.
 
-[![Η λίστα User registration details με φίλτρο στους admins](/images/Hardening-12-Days/imera-02-1.webp)](/images/Hardening-12-Days/imera-02-1.webp)
+[![Η λίστα User registration details με φίλτρο στους admins](/images/Hardening-12-Days/hardening-02-entra-user-registration-details-admins.webp)](/images/Hardening-12-Days/hardening-02-entra-user-registration-details-admins.webp)
 > 📷 **Εικόνα 1:** Το **User registration details** με τις καταχωρισμένες μεθόδους των admins.
 
 ## Βήμα 2: Φτιάξε την πολιτική σε report-only
@@ -82,7 +82,7 @@ mitre: ["T1557", "T1539", "T1566.002", "T1078.004", "M1032", "M1026"]
 
 Ζήτα από έναν admin να συνδεθεί σε ιδιωτικό παράθυρο. Η σύνδεση πρέπει να ζητήσει passkey ή Windows Hello. Αν προσπαθήσει με push notification, θα δει μήνυμα ότι χρειάζεται ισχυρότερη μέθοδος.
 
-[![Το sign-in ενός admin με authentication strength satisfied](/images/Hardening-12-Days/imera-02-2.webp)](/images/Hardening-12-Days/imera-02-2.webp)
+[![Το sign-in ενός admin με authentication strength satisfied](/images/Hardening-12-Days/hardening-02-entra-sign-in-admin-phishing-resistant-mfa.webp)](/images/Hardening-12-Days/hardening-02-entra-sign-in-admin-phishing-resistant-mfa.webp)
 > 📷 **Εικόνα 2:** Ένα sign-in admin όπου η πολιτική καλύφθηκε με phishing-resistant μέθοδο.
 
 > 📖 **Θέλεις όλη την εικόνα;** Authentication strengths, token protection και risk-based πολιτικές: **[Conditional Access Μέρος 4: Advanced Identity Security](/posts/conditional-access-series/conditional-access-meros-4-advanced-identity-security/)**.

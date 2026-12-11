@@ -28,8 +28,8 @@ series: ["12 Days of Microsoft 365 Hardening"]
 ShowToc: true
 TocOpen: false
 cover:
-  image: "/images/Hardening-12-Days/imera-11-cover.webp"
-  alt: "Η σελίδα Device discovery στις ρυθμίσεις του Microsoft Defender portal"
+  image: "/images/Hardening-12-Days/hardening-11-defender-device-discovery-exclusions.webp"
+  alt: "Η καρτέλα Exclusions της σελίδας Device discovery στο Microsoft Defender portal"
   caption: "12 ημέρες Microsoft 365 hardening πριν τα Χριστούγεννα · Ημέρα 11"
   relative: false
 verification:
@@ -63,7 +63,7 @@ mitre: ["M1016", "M1047", "T1133"]
 3. Αν διάλεξες standard, όρισε ποιες συσκευές σαρώνουν: **All devices (recommended)** ή **Select tags**, αν θέλεις σαρωτές μόνο σε συγκεκριμένα τμήματα του δικτύου.
 4. Πάτα **Save**.
 
-[![Η σελίδα Device discovery με επιλεγμένο το Standard discovery](/images/Hardening-12-Days/imera-11-1.webp)](/images/Hardening-12-Days/imera-11-1.webp)
+[![Η σελίδα Device discovery με επιλεγμένο το Standard discovery](/images/Hardening-12-Days/hardening-11-defender-device-discovery-standard-mode.webp)](/images/Hardening-12-Days/hardening-11-defender-device-discovery-standard-mode.webp)
 > 📷 **Εικόνα 1:** Το **Discovery mode** σε **Standard discovery (recommended)**.
 
 ## Βήμα 2: Εξαίρεσε ό,τι δεν πρέπει να σαρωθεί
@@ -83,7 +83,7 @@ mitre: ["M1016", "M1047", "T1133"]
 3. Κοίτα και τα **Unsupported** και **Insufficient info**. Είναι οι εκτυπωτές, τα switches και ό,τι άλλο δεν παίρνει agent.
 4. Για κάθε συσκευή αποφασίζεις: onboard, απόσυρση από το δίκτυο, ή καταγραφή στον κατάλογο αγαθών με τον υπεύθυνό της και τα αντισταθμιστικά μέτρα.
 
-[![Το Device inventory με φίλτρο Onboarding status Can be onboarded](/images/Hardening-12-Days/imera-11-2.webp)](/images/Hardening-12-Days/imera-11-2.webp)
+[![Το Device inventory με φίλτρο Onboarding status Can be onboarded](/images/Hardening-12-Days/hardening-11-defender-device-inventory-can-be-onboarded.webp)](/images/Hardening-12-Days/hardening-11-defender-device-inventory-can-be-onboarded.webp)
 > 📷 **Εικόνα 2:** Το **Device inventory** με φίλτρο **Onboarding status: Can be onboarded**. Κρύψε ονόματα συσκευών και διευθύνσεις IP πριν το δημοσιεύσεις.
 
 ## Πώς ελέγχεις ότι δουλεύει

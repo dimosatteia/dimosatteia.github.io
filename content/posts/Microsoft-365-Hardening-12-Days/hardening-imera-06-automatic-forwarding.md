@@ -28,8 +28,8 @@ series: ["12 Days of Microsoft 365 Hardening"]
 ShowToc: true
 TocOpen: false
 cover:
-  image: "/images/Hardening-12-Days/imera-06-cover.webp"
-  alt: "Η ρύθμιση Automatic forwarding rules στην outbound spam policy του Microsoft Defender portal"
+  image: "/images/Hardening-12-Days/hardening-06-defender-anti-spam-outbound-policy.webp"
+  alt: "Η λίστα Anti-spam policies με την outbound policy στο Microsoft Defender portal"
   caption: "12 ημέρες Microsoft 365 hardening πριν τα Χριστούγεννα · Ημέρα 6"
   relative: false
 verification:
@@ -69,7 +69,7 @@ mitre: ["T1114.003", "T1564.008", "T1586.002", "M1054"]
 4. Στην ενότητα **Forwarding rules**, στο **Automatic forwarding rules**, διάλεξε **Off - Forwarding is disabled**.
 5. Πάτα **Save**.
 
-[![Η ρύθμιση Automatic forwarding rules σε Off - Forwarding is disabled](/images/Hardening-12-Days/imera-06-1.webp)](/images/Hardening-12-Days/imera-06-1.webp)
+[![Η ρύθμιση Automatic forwarding rules σε Off - Forwarding is disabled](/images/Hardening-12-Days/hardening-06-outbound-spam-policy-automatic-forwarding-off.webp)](/images/Hardening-12-Days/hardening-06-outbound-spam-policy-automatic-forwarding-off.webp)
 > 📷 **Εικόνα 1:** Η ενότητα **Forwarding rules** της προεπιλεγμένης outbound policy με **Off - Forwarding is disabled**.
 
 Η ρύθμιση κλείνει και τα inbox rules των χρηστών και το mailbox forwarding (SMTP forwarding) που ορίζουν οι διαχειριστές. Το forwarding μεταξύ εσωτερικών χρηστών δεν επηρεάζεται.
@@ -87,7 +87,7 @@ mitre: ["T1114.003", "T1564.008", "T1586.002", "M1054"]
 
 Με λογαριασμό δοκιμής, φτιάξε στο Outlook ένα inbox rule που προωθεί σε προσωπικό σου email. Στείλε ένα μήνυμα στον λογαριασμό δοκιμής. Το forwarding πρέπει να αποτύχει, με μήνυμα επιστροφής (NDR) που γράφει `5.7.520 Access denied, Your organization does not allow external forwarding`.
 
-[![Το NDR 5.7.520 για αυτόματο forwarding που μπλοκαρίστηκε](/images/Hardening-12-Days/imera-06-2.webp)](/images/Hardening-12-Days/imera-06-2.webp)
+[![Το NDR 5.7.520 για αυτόματο forwarding που μπλοκαρίστηκε](/images/Hardening-12-Days/hardening-06-ndr-5-7-520-external-forwarding-blocked.webp)](/images/Hardening-12-Days/hardening-06-ndr-5-7-520-external-forwarding-blocked.webp)
 > 📷 **Εικόνα 2:** Το μήνυμα επιστροφής (NDR) `5.7.520` όταν ένα αυτόματο forwarding μπλοκάρεται.
 
 ## Σύνδεση με ΚΥΑ 1689/2025, NIS2, ISO 27001 και GDPR

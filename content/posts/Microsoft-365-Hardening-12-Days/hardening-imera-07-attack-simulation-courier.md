@@ -28,7 +28,7 @@ series: ["12 Days of Microsoft 365 Hardening"]
 ShowToc: true
 TocOpen: false
 cover:
-  image: "/images/Hardening-12-Days/imera-07-cover.webp"
+  image: "/images/Hardening-12-Days/hardening-07-attack-simulation-training-credential-harvest.webp"
   alt: "Ο οδηγός δημιουργίας προσομοίωσης στο Attack simulation training του Microsoft Defender portal"
   caption: "12 ημέρες Microsoft 365 hardening πριν τα Χριστούγεννα · Ημέρα 7"
   relative: false
@@ -66,7 +66,7 @@ mitre: ["T1566.002", "T1598.003", "T1204.001", "M1017"]
 2. Κοίτα τη στήλη **Predicted compromise rate**. Για πρώτη προσομοίωση, προτίμησε ένα payload μέσης δυσκολίας και όχι το πιο δύσκολο.
 3. Αν θέλεις μήνυμα στα Ελληνικά με τα στοιχεία μιας εταιρείας courier που χρησιμοποιείτε, φτιάξε δικό σου στην καρτέλα **Tenant payloads**. Μη χρησιμοποιήσεις λογότυπο ή όνομα πραγματικής εταιρείας χωρίς να το εγκρίνει το νομικό τμήμα.
 
-[![Η επιλογή payload με το Predicted compromise rate στο Attack simulation training](/images/Hardening-12-Days/imera-07-1.webp)](/images/Hardening-12-Days/imera-07-1.webp)
+[![Η επιλογή payload με το Predicted compromise rate στο Attack simulation training](/images/Hardening-12-Days/hardening-07-attack-simulation-training-predicted-compromise-rate.webp)](/images/Hardening-12-Days/hardening-07-attack-simulation-training-predicted-compromise-rate.webp)
 > 📷 **Εικόνα 1:** Η σελίδα **Select payload and login page** με τη στήλη **Predicted compromise rate**.
 
 ## Βήμα 3: Στόχοι, εκπαίδευση και χρόνος
@@ -80,7 +80,7 @@ mitre: ["T1566.002", "T1598.003", "T1204.001", "M1017"]
 
 Μετά από δύο-τρεις ημέρες, άνοιξε την προσομοίωση στην καρτέλα **Simulations** και δες το report. Τα νούμερα που μετράνε είναι τρία: πόσοι πάτησαν το link, πόσοι έδωσαν κωδικό, και πόσοι το ανέφεραν με το κουμπί **Report**. Ο στόχος για την επόμενη φορά είναι λιγότεροι στα δύο πρώτα και περισσότεροι στο τρίτο.
 
-[![Το report μιας προσομοίωσης με clicked, compromised και reported](/images/Hardening-12-Days/imera-07-2.webp)](/images/Hardening-12-Days/imera-07-2.webp)
+[![Το report μιας προσομοίωσης με clicked, compromised και reported](/images/Hardening-12-Days/hardening-07-attack-simulation-training-simulation-report.webp)](/images/Hardening-12-Days/hardening-07-attack-simulation-training-simulation-report.webp)
 > 📷 **Εικόνα 2:** Το report της προσομοίωσης. Κρύψε ονόματα χρηστών πριν το δημοσιεύσεις ή το στείλεις.
 
 > 📖 **Θέλεις όλη την εικόνα;** Δοκίμασε τον εαυτό σου στο **[Κουίζ phishing](/kouiz-phishing/)** και τεκμηρίωσε την εκπαίδευση με το εργαλείο **[Τεκμηρίωση εκπαίδευσης](/tekmiriosi-ekpaideysis/)**.

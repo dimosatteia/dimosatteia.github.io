@@ -28,8 +28,8 @@ series: ["12 Days of Microsoft 365 Hardening"]
 ShowToc: true
 TocOpen: false
 cover:
-  image: "/images/Hardening-12-Days/imera-03-cover.webp"
-  alt: "Η σελίδα User consent settings στο Microsoft Entra admin center"
+  image: "/images/Hardening-12-Days/hardening-03-entra-admin-consent-settings-reviewers.webp"
+  alt: "Η σελίδα Admin consent settings με τους reviewers στο Microsoft Entra admin center"
   caption: "12 ημέρες Microsoft 365 hardening πριν τα Χριστούγεννα · Ημέρα 3"
   relative: false
 verification:
@@ -79,7 +79,7 @@ mitre: ["T1528", "T1550.001", "T1566.002", "M1054"]
 
 Με αυτή τη ρύθμιση, οι χρήστες εγκρίνουν μόνο εφαρμογές από verified publishers ή εφαρμογές καταχωρισμένες στον tenant σου, και μόνο για τα permissions του Βήματος 2.
 
-[![Η σελίδα User consent settings με την επιλογή verified publishers](/images/Hardening-12-Days/imera-03-1.webp)](/images/Hardening-12-Days/imera-03-1.webp)
+[![Η σελίδα User consent settings με την επιλογή verified publishers](/images/Hardening-12-Days/hardening-03-entra-user-consent-settings-verified-publishers.webp)](/images/Hardening-12-Days/hardening-03-entra-user-consent-settings-verified-publishers.webp)
 > 📷 **Εικόνα 1:** Το **User consent settings** με επιλεγμένο το **Allow user consent for apps from verified publishers, for selected permissions**.
 
 ## Βήμα 4: Άνοιξε το admin consent workflow
@@ -95,7 +95,7 @@ mitre: ["T1528", "T1550.001", "T1566.002", "M1054"]
 
 Με έναν λογαριασμό δοκιμής, προσπάθησε να συνδεθείς σε μια εφαρμογή τρίτου που ζητά πρόσβαση στο mailbox. Αντί για **Accept**, πρέπει να δεις μήνυμα ότι χρειάζεται έγκριση διαχειριστή και κουμπί για να στείλεις αίτημα. Το αίτημα εμφανίζεται στο **Entra ID → Enterprise apps → Admin consent requests**.
 
-[![Το αίτημα admin consent στη λίστα Admin consent requests](/images/Hardening-12-Days/imera-03-2.webp)](/images/Hardening-12-Days/imera-03-2.webp)
+[![Το αίτημα admin consent στη λίστα Admin consent requests](/images/Hardening-12-Days/hardening-03-entra-admin-consent-requests.webp)](/images/Hardening-12-Days/hardening-03-entra-admin-consent-requests.webp)
 > 📷 **Εικόνα 2:** Ένα αίτημα στη λίστα **Admin consent requests**, έτοιμο για έγκριση ή απόρριψη.
 
 ## Σύνδεση με ΚΥΑ 1689/2025, NIS2, ISO 27001 και GDPR
