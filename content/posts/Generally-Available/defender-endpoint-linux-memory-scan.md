@@ -28,6 +28,11 @@ releases:
   - "generally-available"
 ShowToc: true
 TocOpen: false
+cover:
+  image: "https://learn.microsoft.com/en-us/defender-endpoint/media/endpoint-security-policies.png"
+  alt: "Η σελίδα Endpoint Security Policies του Microsoft Defender portal με τις καρτέλες Windows, macOS και Linux policies"
+  caption: "Πηγή εικόνας: Microsoft Learn. Στην καρτέλα Linux policies, η πολιτική Microsoft Defender Antivirus έχει τη ρύθμιση Memory scan στα Advanced Settings."
+  relative: false
 # Πλαίσιο «Last verified»: κάθε χαρακτηριστικό με τη φάση, την άδεια, την πηγή και την ημερομηνία ελέγχου
 verification:
   - feature: "Memory scan για Defender for Endpoint σε Linux"
@@ -111,6 +116,6 @@ mitre: ["M1040", "M1049"]
 
 {{< verification >}}
 
-Επιπλέον πηγές: [New features in Microsoft Defender for Endpoint](https://learn.microsoft.com/en-us/defender-endpoint/whats-new-in-microsoft-defender-endpoint) · [Prerequisites for Microsoft Defender for Endpoint on Linux](https://learn.microsoft.com/en-us/defender-endpoint/mde-linux-prerequisites) · [Microsoft Defender for Endpoint on Linux](https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-linux). Οι σελίδες του Microsoft Learn για το memory scan δεν έχουν screenshot, γι' αυτό το άρθρο δεν έχει εικόνα. Το αρχείο mc.merill.net δεν ήταν προσβάσιμο σε αυτόν τον έλεγχο, οπότε δεν αναφέρεται ανακοίνωση του Message Center. Το θέμα πρωτοεμφανίστηκε στο [Microsoft 365 Security: τι άλλαξε (εβδομάδα 50/2026)](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w50/).
+Επιπλέον πηγές: [New features in Microsoft Defender for Endpoint](https://learn.microsoft.com/en-us/defender-endpoint/whats-new-in-microsoft-defender-endpoint) · [Prerequisites for Microsoft Defender for Endpoint on Linux](https://learn.microsoft.com/en-us/defender-endpoint/mde-linux-prerequisites) · [Microsoft Defender for Endpoint on Linux](https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-linux). Οι σελίδες του Microsoft Learn για το memory scan δεν έχουν screenshot, γι' αυτό η εικόνα του άρθρου είναι η σελίδα Endpoint Security Policies, από τη σελίδα [Manage endpoint security policies in Microsoft Defender for Endpoint](https://learn.microsoft.com/en-us/defender-endpoint/endpoint-security-policies-configure). Το αρχείο mc.merill.net δεν ήταν προσβάσιμο σε αυτόν τον έλεγχο, οπότε δεν αναφέρεται ανακοίνωση του Message Center. Το θέμα πρωτοεμφανίστηκε στο [Microsoft 365 Security: τι άλλαξε (εβδομάδα 50/2026)](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w50/).
 
 Τελευταίος έλεγχος στοιχείων: 11 Δεκ 2026.
