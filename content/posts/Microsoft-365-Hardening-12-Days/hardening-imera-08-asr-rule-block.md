@@ -28,8 +28,8 @@ series: ["12 Days of Microsoft 365 Hardening"]
 ShowToc: true
 TocOpen: false
 cover:
-  image: "/images/Hardening-12-Days/imera-08-cover.webp"
-  alt: "Η πολιτική Attack Surface Reduction Rules στο Microsoft Intune admin center"
+  image: "/images/Hardening-12-Days/hardening-08-intune-attack-surface-reduction-policies.webp"
+  alt: "Οι πολιτικές Attack surface reduction στο Microsoft Intune admin center"
   caption: "12 ημέρες Microsoft 365 hardening πριν τα Χριστούγεννα · Ημέρα 8"
   relative: false
 verification:
@@ -83,7 +83,7 @@ Get-MpPreference | Select-Object AttackSurfaceReductionRules_Ids, AttackSurfaceR
 5. Στο **Assignments**, ξεκίνα από μια ομάδα δοκιμής, π.χ. τους υπολογιστές του IT. Μετά από μερικές ημέρες, άπλωσέ το σε όλους.
 6. Πάτα **Create**.
 
-[![Η πολιτική Attack Surface Reduction Rules με τα τρία standard protection rules σε Block](/images/Hardening-12-Days/imera-08-1.webp)](/images/Hardening-12-Days/imera-08-1.webp)
+[![Η πολιτική Attack Surface Reduction Rules με τα τρία standard protection rules σε Block](/images/Hardening-12-Days/hardening-08-intune-asr-standard-protection-rules-block.webp)](/images/Hardening-12-Days/hardening-08-intune-asr-standard-protection-rules-block.webp)
 > 📷 **Εικόνα 1:** Τα τρία standard protection rules στο **Configuration settings** της πολιτικής.
 
 ## Πώς ελέγχεις ότι δουλεύει
@@ -103,7 +103,7 @@ Get-MpPreference | Select-Object AttackSurfaceReductionRules_Ids, AttackSurfaceR
 
 Το rule του LSASS δεν βγάζει EDR alerts ούτε ειδοποιήσεις στον χρήστη. Τα γεγονότα του τα βλέπεις μόνο με advanced hunting. Αν έχεις ενεργό το LSA protection ή το Credential Guard, το rule δεν δίνει επιπλέον προστασία, αλλά δεν βλάπτει.
 
-[![Τα αποτελέσματα του query για ASR γεγονότα στο advanced hunting](/images/Hardening-12-Days/imera-08-2.webp)](/images/Hardening-12-Days/imera-08-2.webp)
+[![Τα αποτελέσματα του query για ASR γεγονότα στο advanced hunting](/images/Hardening-12-Days/hardening-08-defender-advanced-hunting-asr-events.webp)](/images/Hardening-12-Days/hardening-08-defender-advanced-hunting-asr-events.webp)
 > 📷 **Εικόνα 2:** Τα ASR γεγονότα της τελευταίας εβδομάδας στο **Advanced hunting**.
 
 ## Σύνδεση με ΚΥΑ 1689/2025, NIS2, ISO 27001 και GDPR

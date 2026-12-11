@@ -28,7 +28,7 @@ series: ["12 Days of Microsoft 365 Hardening"]
 ShowToc: true
 TocOpen: false
 cover:
-  image: "/images/Hardening-12-Days/imera-12-cover.webp"
+  image: "/images/Hardening-12-Days/hardening-12-entra-emergency-access-account-global-administrator.webp"
   alt: "Ένας λογαριασμός έκτακτης ανάγκης με ρόλο Global Administrator στο Microsoft Entra admin center"
   caption: "12 ημέρες Microsoft 365 hardening πριν τα Χριστούγεννα · Ημέρα 12"
   relative: false
@@ -93,10 +93,10 @@ SigninLogs
 5. Επανάλαβε με τον δεύτερο λογαριασμό.
 6. Κατέγραψε ημερομηνία, ποιος έκανε τη δοκιμή, και το αποτέλεσμα. Επέστρεψε τα keys στη θέση τους.
 
-[![Το sign-in ενός λογαριασμού έκτακτης ανάγκης στα sign-in logs, με passkey](/images/Hardening-12-Days/imera-12-1.webp)](/images/Hardening-12-Days/imera-12-1.webp)
+[![Το sign-in ενός λογαριασμού έκτακτης ανάγκης στα sign-in logs, με passkey](/images/Hardening-12-Days/hardening-12-entra-sign-in-logs-emergency-access-passkey.webp)](/images/Hardening-12-Days/hardening-12-entra-sign-in-logs-emergency-access-passkey.webp)
 > 📷 **Εικόνα 1:** Το sign-in της δοκιμής στα **Sign-in logs**, με μέθοδο passkey.
 
-[![Το alert που ήρθε για το sign-in του λογαριασμού έκτακτης ανάγκης](/images/Hardening-12-Days/imera-12-2.webp)](/images/Hardening-12-Days/imera-12-2.webp)
+[![Το alert που ήρθε για το sign-in του λογαριασμού έκτακτης ανάγκης](/images/Hardening-12-Days/hardening-12-emergency-access-sign-in-alert.webp)](/images/Hardening-12-Days/hardening-12-emergency-access-sign-in-alert.webp)
 > 📷 **Εικόνα 2:** Το alert που ήρθε μετά το sign-in. Κρύψε ονόματα λογαριασμών και διευθύνσεις email.
 
 ## Σύνδεση με ΚΥΑ 1689/2025, NIS2, ISO 27001 και GDPR

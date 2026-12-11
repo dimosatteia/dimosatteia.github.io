@@ -29,7 +29,7 @@ series: ["12 Days of Microsoft 365 Hardening"]
 ShowToc: true
 TocOpen: false
 cover:
-  image: "/images/Hardening-12-Days/imera-01-cover.webp"
+  image: "/images/Hardening-12-Days/hardening-01-conditional-access-block-legacy-authentication.webp"
   alt: "Η πολιτική Conditional Access που μπλοκάρει το legacy authentication στο Microsoft Entra admin center"
   caption: "12 ημέρες Microsoft 365 hardening πριν τα Χριστούγεννα · Ημέρα 1"
   relative: false
@@ -73,7 +73,7 @@ mitre: ["T1110.003", "T1078.004", "M1032", "M1054"]
 7. Στο **Grant**, διάλεξε **Block access** και πάτα **Select**.
 8. Στο **Enable policy**, διάλεξε **Report-only** και πάτα **Create**.
 
-[![Η πολιτική Block legacy authentication με επιλεγμένα τα Exchange ActiveSync clients και Other clients](/images/Hardening-12-Days/imera-01-1.webp)](/images/Hardening-12-Days/imera-01-1.webp)
+[![Η πολιτική Block legacy authentication με επιλεγμένα τα Exchange ActiveSync clients και Other clients](/images/Hardening-12-Days/hardening-01-conditional-access-client-apps-exchange-activesync-other-clients.webp)](/images/Hardening-12-Days/hardening-01-conditional-access-client-apps-exchange-activesync-other-clients.webp)
 > 📷 **Εικόνα 1:** Η συνθήκη **Client apps** με τσεκαρισμένα μόνο τα **Exchange ActiveSync clients** και **Other clients**.
 
 ## Βήμα 3: Βρες ποιος χρησιμοποιεί ακόμα legacy authentication
@@ -96,7 +96,7 @@ mitre: ["T1110.003", "T1078.004", "M1032", "M1054"]
 
 Την επόμενη ημέρα ξαναφτιάξε το φίλτρο του Βήματος 3. Τα legacy sign-ins πρέπει να εμφανίζονται με **Status: Failure** και, στην καρτέλα **Conditional Access**, με την πολιτική σου ως **Failure**. Αν κάποιο περνά ακόμα, δες αν ο χρήστης είναι στις εξαιρέσεις.
 
-[![Ένα legacy sign-in που μπλοκαρίστηκε από την πολιτική](/images/Hardening-12-Days/imera-01-2.webp)](/images/Hardening-12-Days/imera-01-2.webp)
+[![Ένα legacy sign-in που μπλοκαρίστηκε από την πολιτική](/images/Hardening-12-Days/hardening-01-entra-sign-in-logs-legacy-authentication-blocked.webp)](/images/Hardening-12-Days/hardening-01-entra-sign-in-logs-legacy-authentication-blocked.webp)
 > 📷 **Εικόνα 2:** Ένα sign-in με legacy client που μπλοκαρίστηκε, με την πολιτική στην καρτέλα **Conditional Access**.
 
 > 📖 **Θέλεις όλη την εικόνα;** Πώς δουλεύει το «φανάρι» που αποφασίζει σε κάθε sign-in: **[Microsoft Entra Conditional Access: ο πλήρης οδηγός](/series/microsoft-entra-conditional-access/)**.

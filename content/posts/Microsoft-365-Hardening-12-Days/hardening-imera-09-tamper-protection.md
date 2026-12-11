@@ -28,7 +28,7 @@ series: ["12 Days of Microsoft 365 Hardening"]
 ShowToc: true
 TocOpen: false
 cover:
-  image: "/images/Hardening-12-Days/imera-09-cover.webp"
+  image: "/images/Hardening-12-Days/hardening-09-defender-tamper-protection-on.webp"
   alt: "Ο διακόπτης Tamper protection στη σελίδα Advanced features του Microsoft Defender portal"
   caption: "12 ημέρες Microsoft 365 hardening πριν τα Χριστούγεννα · Ημέρα 9"
   relative: false
@@ -60,7 +60,7 @@ mitre: ["T1685", "T1486", "M1040", "M1054"]
 2. Βρες το **Tamper protection** και γύρισε τον διακόπτη σε **On**.
 3. Πάτα **Save preferences** στο κάτω μέρος της σελίδας.
 
-[![Ο διακόπτης Tamper protection σε On στη σελίδα Advanced features](/images/Hardening-12-Days/imera-09-1.webp)](/images/Hardening-12-Days/imera-09-1.webp)
+[![Ο διακόπτης Tamper protection σε On στη σελίδα Advanced features](/images/Hardening-12-Days/hardening-09-defender-advanced-features-tamper-protection.webp)](/images/Hardening-12-Days/hardening-09-defender-advanced-features-tamper-protection.webp)
 > 📷 **Εικόνα 1:** Το **Tamper protection** σε **On** στη σελίδα **Advanced features**.
 
 Αν διαχειρίζεσαι το tamper protection και με πολιτική Intune, η πολιτική έχει προτεραιότητα. Η ρύθμιση του portal δεν αλλάζει ό,τι ορίζει το Intune. Έλεγξε στο Intune ότι καμία πολιτική **Antivirus** δεν το έχει κλειστό.
@@ -108,7 +108,7 @@ DeviceEvents
 | where ActionType == "TamperingAttempt"
 ``` Αν χρειαστεί ποτέ να αλλάξεις μια προστατευμένη ρύθμιση για διάγνωση, η Microsoft προτείνει το **troubleshooting mode** και όχι το κλείσιμο του tamper protection.
 
-[![Η έξοδος του Get-MpComputerStatus με IsTamperProtected True](/images/Hardening-12-Days/imera-09-2.webp)](/images/Hardening-12-Days/imera-09-2.webp)
+[![Η έξοδος του Get-MpComputerStatus με IsTamperProtected True](/images/Hardening-12-Days/hardening-09-powershell-get-mpcomputerstatus-real-time-protection.webp)](/images/Hardening-12-Days/hardening-09-powershell-get-mpcomputerstatus-real-time-protection.webp)
 > 📷 **Εικόνα 2:** Το `Get-MpComputerStatus` μετά την προσπάθεια απενεργοποίησης: το real-time protection μένει ενεργό.
 
 ## Σύνδεση με ΚΥΑ 1689/2025, NIS2, ISO 27001 και GDPR

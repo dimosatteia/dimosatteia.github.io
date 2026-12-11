@@ -28,8 +28,8 @@ series: ["12 Days of Microsoft 365 Hardening"]
 ShowToc: true
 TocOpen: false
 cover:
-  image: "/images/Hardening-12-Days/imera-10-cover.webp"
-  alt: "Η πολιτική Local admin password solution (Windows LAPS) στο Microsoft Intune admin center"
+  image: "/images/Hardening-12-Days/hardening-10-entra-device-settings-enable-laps.webp"
+  alt: "Η ρύθμιση Enable Microsoft Entra Local Administrator Password Solution (LAPS) στο Device settings του Microsoft Entra admin center"
   caption: "12 ημέρες Microsoft 365 hardening πριν τα Χριστούγεννα · Ημέρα 10"
   relative: false
 verification:
@@ -74,7 +74,7 @@ mitre: ["T1078.003", "T1550.002", "T1021", "M1026"]
    - **Post Authentication Actions:** να αλλάζει το password και να αποσυνδέεται ο λογαριασμός μετά τη χρήση του.
 5. Στο **Assignments**, ξεκίνα από μια ομάδα δοκιμής και μετά άπλωσέ το σε όλες τις συσκευές. Πάτα **Create**.
 
-[![Η επιλογή Backup Directory στην πολιτική Windows LAPS του Intune](/images/Hardening-12-Days/imera-10-1.webp)](/images/Hardening-12-Days/imera-10-1.webp)
+[![Η επιλογή Backup Directory στην πολιτική Windows LAPS του Intune](/images/Hardening-12-Days/hardening-10-intune-windows-laps-backup-directory.webp)](/images/Hardening-12-Days/hardening-10-intune-windows-laps-backup-directory.webp)
 > 📷 **Εικόνα 1:** Το **Configuration settings** της πολιτικής Windows LAPS με το **Backup Directory**.
 
 ## Βήμα 3: Έλεγξε ποιος βλέπει τα passwords
@@ -86,7 +86,7 @@ mitre: ["T1078.003", "T1550.002", "T1021", "M1026"]
 1. Σε μια συσκευή της ομάδας δοκιμής, άνοιξε το **Event Viewer → Applications and Services Logs → Microsoft → Windows → LAPS → Operational**. Μετά τον συγχρονισμό, πρέπει να δεις γεγονός ότι το password αποθηκεύτηκε στο Entra ID.
 2. Στο Intune, άνοιξε τη συσκευή από το **Devices → All devices** και πήγαινε στο **Local admin password**. Πρέπει να βλέπεις τον λογαριασμό, την ημερομηνία της τελευταίας αλλαγής και την επόμενη. Πάτα **Show local administrator password** μόνο όταν το χρειάζεσαι. Η ενέργεια καταγράφεται.
 
-[![Η σελίδα Local admin password μιας συσκευής στο Intune](/images/Hardening-12-Days/imera-10-2.webp)](/images/Hardening-12-Days/imera-10-2.webp)
+[![Η σελίδα Local admin password μιας συσκευής στο Intune](/images/Hardening-12-Days/hardening-10-intune-local-admin-password-device.webp)](/images/Hardening-12-Days/hardening-10-intune-local-admin-password-device.webp)
 > 📷 **Εικόνα 2:** Η σελίδα **Local admin password** μιας συσκευής, με κρυμμένο το password.
 
 ## Σύνδεση με ΚΥΑ 1689/2025, NIS2, ISO 27001 και GDPR
