@@ -4,7 +4,7 @@ seoTitle: "GA: Memory scan στο Defender for Endpoint για Linux"
 slug: "defender-endpoint-linux-memory-scan"
 date: 2026-12-11T08:05:00+02:00
 lastmod: 2026-12-11T08:05:00+02:00
-draft: true
+draft: false
 keywords:
   - Microsoft Defender for Endpoint Linux
   - memory scan Linux
@@ -34,7 +34,7 @@ verification:
     status: "Generally Available"
     license: "Δεν αναφέρεται"
     source: "https://learn.microsoft.com/en-us/defender-endpoint/linux-preferences#advanced-scan-options"
-    verified: 2026-12-10
+    verified: 2026-12-11
 # MITRE ATT&CK®: ονόματα στο data/mitre.yaml
 mitre: ["M1040", "M1049"]
 ---
@@ -113,4 +113,4 @@ mitre: ["M1040", "M1049"]
 
 Επιπλέον πηγές: [New features in Microsoft Defender for Endpoint](https://learn.microsoft.com/en-us/defender-endpoint/whats-new-in-microsoft-defender-endpoint) · [Prerequisites for Microsoft Defender for Endpoint on Linux](https://learn.microsoft.com/en-us/defender-endpoint/mde-linux-prerequisites) · [Microsoft Defender for Endpoint on Linux](https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-linux). Οι σελίδες του Microsoft Learn για το memory scan δεν έχουν screenshot, γι' αυτό το άρθρο δεν έχει εικόνα. Το αρχείο mc.merill.net δεν ήταν προσβάσιμο σε αυτόν τον έλεγχο, οπότε δεν αναφέρεται ανακοίνωση του Message Center. Το θέμα πρωτοεμφανίστηκε στο [Microsoft 365 Security: τι άλλαξε (εβδομάδα 50/2026)](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w50/).
 
-Τελευταίος έλεγχος στοιχείων: 10 Δεκ 2026.
+Τελευταίος έλεγχος στοιχείων: 11 Δεκ 2026.
