@@ -64,6 +64,11 @@ markup:
   goldmark:
     renderer:
       unsafe: true   # allows raw HTML in markdown (needed for callouts, embeds)
+    renderHooks:   # Hugo 0.171+: χωρίς αυτό το link /nis2/ γίνεται /kya-1689-2025/ (λόγω του content/nis2.md)
+      link:
+        useEmbedded: never
+      image:
+        useEmbedded: never
   tableOfContents:
     startLevel: 2
     endLevel: 4

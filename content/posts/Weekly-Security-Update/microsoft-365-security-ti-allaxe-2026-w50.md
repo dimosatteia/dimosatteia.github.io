@@ -3,7 +3,7 @@ title: "Microsoft 365 Security: τι άλλαξε (εβδομάδα 50/2026)"
 slug: "microsoft-365-security-ti-allaxe-2026-w50"
 date: 2026-12-11T08:00:00+02:00
 lastmod: 2026-12-11T08:00:00+02:00
-draft: true
+draft: false
 keywords:
   - Microsoft Defender νέα
   - SSPM Defender for Cloud Apps
@@ -26,7 +26,7 @@ mitre: ["T1071.001", "T1190", "M1016", "M1040", "M1049", "M1054"]
 series: ["Microsoft 365 Security Weekly"]
 ShowToc: true
 TocOpen: false
-weight: -6
+weight: -16
 cover:
   image: "/images/WSUM365.webp"
   alt: "Weekly Security Update: εβδομαδιαία ενημέρωση για το Microsoft 365 Security"
@@ -39,17 +39,17 @@ verification:
     status: "Not stated"
     license: "Defender for Cloud Apps"
     source: "https://learn.microsoft.com/en-us/defender-cloud-apps/release-notes"
-    verified: 2026-12-10
+    verified: 2026-12-11
   - feature: "Defender for Endpoint: memory scan για Linux"
     status: "Generally Available"
     license: "Δεν αναφέρεται"
     source: "https://learn.microsoft.com/en-us/defender-endpoint/linux-preferences#advanced-scan-options"
-    verified: 2026-12-10
+    verified: 2026-12-11
   - feature: "Defender for Endpoint: domain στο RemoteUrl και ανίχνευση Magento στο Linux 101.26102.0001"
     status: "Not stated"
     license: "Δεν αναφέρεται"
     source: "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-releases#linux-releases"
-    verified: 2026-12-10
+    verified: 2026-12-11
 ---
 
 ## Με μια ματιά
@@ -120,4 +120,4 @@ verification:
 
 Τι βρέθηκε στις σελίδες «What's new»: του Defender for Cloud Apps έχει για τον Δεκέμβριο την αλλαγή 1 και το Unified RBAC στο App governance σε Preview, που καλύψαμε στο [τεύχος 47](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w47/). Του Defender for Endpoint έχει για τον Δεκέμβριο την αλλαγή 2, το build `101.26102.0009` για macOS, και τα Linux desktops και το tamper protection σε audit mode που καλύψαμε στο [τεύχος 49](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w49/). Η αλλαγή 3 βρέθηκε στα release notes του Linux. Του Defender for Office 365 έχει για τον Δεκέμβριο μόνο το Continue in Advanced Hunting, που καλύψαμε στο τεύχος 49. Του Defender XDR δεν έχει ακόμα ενότητα Δεκεμβρίου. Του Defender for Identity η νεότερη ενότητα είναι του Νοεμβρίου, για τα government clouds. Του Defender for Cloud η νεότερη καταχώριση είναι της 4ης Νοεμβρίου, και στις recommendations και alerts της 24ης Νοεμβρίου, για ένα alert του Defender for SQL σε Preview που δεν μπήκε στο τεύχος. Του Microsoft Sentinel η νεότερη ενότητα είναι του Νοεμβρίου, για την τιμολόγηση του SAP solution σε πελάτες ISOC.
 
-Τελευταίος έλεγχος αδειών και στοιχείων: 10 Δεκ 2026.
+Τελευταίος έλεγχος αδειών και στοιχείων: 11 Δεκ 2026.
