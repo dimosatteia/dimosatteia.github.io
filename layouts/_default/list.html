@@ -47,6 +47,13 @@
 
     {{ partial "home-mitre-promo.html" . }}
 
+    {{- /* Teaser για τη σειρά «12 ημέρες Microsoft 365 hardening πριν τα Χριστούγεννα»: layouts/partials/coming-soon-hardening.html.
+           Μένει στην αρχική ώσπου να δημοσιευτεί και η Ημέρα 12. */}}
+    {{- $xhLast := site.GetPage "/posts/Microsoft-365-Hardening-12-Days/hardening-imera-12-break-glass" }}
+    {{- if or (not $xhLast) $xhLast.Draft (gt $xhLast.Date now) }}
+    {{ partial "coming-soon-hardening.html" . }}
+    {{- end }}
+
     {{- /* Teaser για τη σειρά Conditional Access: layouts/partials/coming-soon-ca.html.
            Μένει στην αρχική ώσπου να δημοσιευτεί και το Μέρος 6, το τελευταίο της σειράς.
            Ελέγχει draft και ημερομηνία, ώστε να συμπεριφέρεται ίδια και στο local (hugo server -D). */}}
@@ -291,4 +298,4 @@
         </div>
     </div>
 </main>
-{{ end }}
+{{ end }}
