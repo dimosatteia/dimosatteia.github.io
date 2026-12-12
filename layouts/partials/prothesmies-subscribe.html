@@ -1,0 +1,35 @@
+{{- /*
+  Πλαίσιο συνδρομής στο ημερολόγιο προθεσμιών (/prothesmies/).
+  Μπαίνει στη θέση του <!--subscribe--> στο content/prothesmies.md (layouts/_default/prothesmies.html).
+  URL του ημερολογίου: η έξοδος «prothesmies» της αρχικής (hugo.yaml) → /prothesmies.ics
+*/ -}}
+{{- $ics := "" -}}
+{{- with site.Home.OutputFormats.Get "prothesmies" }}{{ $ics = .Permalink }}{{ end -}}
+{{- $webcal := replace (replace $ics "https://" "webcal://") "http://" "webcal://" -}}
+<div class="not-prose my-6 rounded-xl border border-blue-500/40 bg-blue-500/5 p-5 flex flex-col gap-4" aria-label="Συνδρομή στο ημερολόγιο">
+    <p class="m-0 text-sm text-slate-300 leading-relaxed"><strong class="text-slate-100">Κάνε subscribe μία φορά.</strong> Κάθε νέα προθεσμία εμφανίζεται μόνη της στο ημερολόγιό σου, με link στο άρθρο που την εξηγεί. Χωρίς εγγραφή και χωρίς email.</p>
+    <div class="flex flex-wrap gap-3">
+        <a href="{{ $webcal | safeURL }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-blue-500 bg-blue-600/80 hover:bg-blue-500 text-white text-sm font-semibold no-underline">📅 Προσθήκη στο ημερολόγιο</a>
+        <button type="button" id="icsCopy" data-url="{{ $ics }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-slate-600 bg-slate-900 hover:border-blue-500 text-slate-200 text-sm font-semibold">📋 Αντιγραφή URL</button>
+        <a href="https://calendar.google.com/calendar/r?cid={{ $webcal | urlquery }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-slate-600 bg-slate-900 hover:border-blue-500 text-slate-200 text-sm font-semibold no-underline">Google Calendar ↗</a>
+    </div>
+    <p class="m-0 text-xs text-slate-400">URL για το Outlook: <code id="icsUrl" class="break-all text-blue-300">{{ $ics }}</code> <span id="icsCopied" class="hidden text-emerald-300" role="status">✓ Αντιγράφηκε</span></p>
+</div>
+<script>
+(function () {
+    var b = document.getElementById("icsCopy"), ok = document.getElementById("icsCopied");
+    if (!b) return;
+    b.addEventListener("click", function () {
+        var u = b.dataset.url;
+        function done() { ok.classList.remove("hidden"); setTimeout(function () { ok.classList.add("hidden"); }, 2500); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(u).then(done, function () { fallback(); });
+        } else { fallback(); }
+        function fallback() {
+            var r = document.createRange(); r.selectNodeContents(document.getElementById("icsUrl"));
+            var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+            try { document.execCommand("copy"); done(); } catch (e) {}
+        }
+    });
+})();
+</script>

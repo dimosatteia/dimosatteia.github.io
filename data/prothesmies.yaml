@@ -1,0 +1,169 @@
+# -----------------------------------------------------------------------------
+# Ημερολόγιο προθεσμιών Microsoft 365 Security
+# Από εδώ χτίζονται ΚΑΙ η σελίδα /prothesmies/ ΚΑΙ το αρχείο /prothesmies.ics
+# (template: layouts/home.prothesmies.ics, layout σελίδας: layouts/_default/prothesmies.html).
+#
+# Κανόνες:
+# - Μόνο προθεσμίες με ακριβή ημερομηνία (YYYY-MM-DD). Όσες έχουν μόνο μήνα ή «αρχές/τέλη»
+#   μένουν στο εβδομαδιαίο τεύχος.
+# - Το id ΔΕΝ αλλάζει ποτέ. Είναι το UID του γεγονότος στο ημερολόγιο του αναγνώστη.
+#   Αν η Microsoft μεταθέσει την ημερομηνία, αλλάζεις ΜΟΝΟ το date (και το updated),
+#   και το γεγονός μετακινείται μόνο του, χωρίς διπλοεγγραφή.
+# - Αν μια προθεσμία ακυρωθεί, ΜΗΝ τη σβήσεις: βάλε cancelled: true, ώστε να φύγει
+#   και από τα ημερολόγια όσων την έχουν ήδη.
+# - article: το άρθρο του blog που την εξηγεί (το .ics προσθέτει μόνο του το ?utm_source=calendar).
+# - type: retirement | default-change | end-of-support | action | billing
+# - Κάθε προθεσμία ΜΕ ακριβή ημερομηνία από το εβδομαδιαίο τεύχος ή τις «Εκδόσεις» μπαίνει εδώ.
+# -----------------------------------------------------------------------------
+
+# Όνομα του ημερολογίου όπως το βλέπει ο αναγνώστης στο Outlook
+calendarName: "Προθεσμίες Microsoft 365 Security · thecybersec.gr"
+
+# Disclaimer: μπαίνει στην περιγραφή του ημερολογίου, σε κάθε γεγονός και στη σελίδα /prothesmies/
+disclaimer: "Ανεπίσημο ημερολόγιο του thecybersec.gr, προσωπικού blog. Οι ημερομηνίες προέρχονται από το Microsoft Learn και το Message Center της Microsoft. Η Microsoft μπορεί να τις αλλάξει, και μπορεί να διαφέρουν από tenant σε tenant. Επιβεβαίωσε πάντα στην πηγή κάθε προθεσμίας και στο Message Center του δικού σου tenant. Το ημερολόγιο δεν αποτελεί συμβουλή και δεν συνδέεται με τη Microsoft ή την Εθνική Αρχή Κυβερνοασφάλειας."
+
+# Ετικέτες ανά τύπο (ημερολόγιο και σελίδα)
+types:
+  retirement: { label: "Απόσυρση", emoji: "🗑️" }
+  default-change: { label: "Αλλαγή προεπιλογής", emoji: "🔀" }
+  end-of-support: { label: "Τέλος υποστήριξης", emoji: "⛔" }
+  action: { label: "Προθεσμία ενέργειας", emoji: "✍️" }
+  billing: { label: "Αλλαγή χρέωσης", emoji: "💶" }
+
+items:
+  - id: mdca-file-policies-2027-01-06
+    date: 2027-01-06
+    type: retirement
+    product: "Microsoft Defender for Cloud Apps"
+    title: "Αποσύρονται τα file policies"
+    summary: "Η προστασία αρχείων περνά στο Microsoft Purview. Ξαναφτιάξε τα file policies σου ως Purview DLP ή auto-labeling policies. Στο Cloud apps → Policies → Policy management το κουμπί Migrate ανοίγει το εργαλείο μετάβασης."
+    article: "/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w50/"
+    source: "https://learn.microsoft.com/en-us/defender-cloud-apps/migrate-file-policies-to-purview"
+    updated: 2026-12-12
+
+  - id: sentinel-azure-portal-2027-03-31
+    date: 2027-03-31
+    type: end-of-support
+    product: "Microsoft Sentinel"
+    title: "Τέλος του Sentinel στο Azure portal"
+    summary: "Μετά τις 31 Μαρτίου 2027 το Microsoft Sentinel υποστηρίζεται μόνο στο Microsoft Defender portal. Σύνδεσε τα workspaces στο Defender portal και μετάφερε εκεί τις καθημερινές ροές της βάρδιας."
+    article: "/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w43/"
+    source: "https://learn.microsoft.com/en-us/azure/sentinel/microsoft-sentinel-defender-portal"
+    updated: 2026-12-12
+
+  - id: purview-search-unifiedauditlog-2027-10-15
+    date: 2027-10-15
+    type: retirement
+    product: "Microsoft Purview Audit"
+    title: "Το Search-UnifiedAuditLog σταματά να δίνει πρόσβαση στο audit log"
+    summary: "Η αντικατάσταση είναι το AuditLogQuery API του Microsoft Graph. Βρες τα scripts και τα runbooks που καλούν το cmdlet και ξαναγράψε τα στο API."
+    article: "/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w42/"
+    source: "https://learn.microsoft.com/en-us/graph/api/resources/security-auditlogquery?view=graph-rest-1.0"
+    mc: "MC1505599"
+    updated: 2026-12-12
+
+  # --- Προθεσμίες που πέρασαν (μένουν για ιστορικό και τεκμηρίωση) ---
+
+  - id: defender-rbac-review-2026-12-02
+    date: 2026-12-02
+    type: action
+    product: "Microsoft Defender XDR"
+    title: "Έλεγχος ρόλων πριν από την αυτόματη ενεργοποίηση του Defender RBAC"
+    summary: "Τα tenants με Defender for Office 365 Plan 2 περνούν αυτόματα στο Defender RBAC. Έλεγξε στο Permissions and roles τους ρόλους που εισήχθησαν, ιδιαίτερα τις αναθέσεις σε B2B και GDAP."
+    article: "/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w45/"
+    source: "https://learn.microsoft.com/en-us/defender-xdr/manage-rbac"
+    mc: "MC1537494"
+    updated: 2026-12-12
+
+  - id: mdi-classic-alerts-2026-11-30
+    date: 2026-11-30
+    type: retirement
+    product: "Microsoft Defender for Identity"
+    title: "Αποσύρονται τα alerts Remote code execution attempt και pass-the-hash"
+    summary: "Για το remote code execution φτιάχνεις custom detection στο advanced hunting. Για το pass-the-hash η κάλυψη συνεχίζει μέσω του Defender for Endpoint στις onboarded συσκευές."
+    article: "/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w47/"
+    source: "https://learn.microsoft.com/en-us/defender-for-identity/alerts-mdi-classic"
+    mc: "MC1552387"
+    updated: 2026-12-12
+
+  - id: entra-agent-id-defaults-2026-11-04
+    date: 2026-11-04
+    type: default-change
+    product: "Microsoft Entra Agent ID"
+    title: "Αλλάζει ποιος δημιουργεί agents"
+    summary: "Οι απλοί χρήστες μπορούν να δημιουργούν agent blueprints, αν δεν βάλεις στο No τη ρύθμιση Users can create agent blueprints. Το AgentIdentity.CreateAsManager δεν δίνεται πια αυτόματα."
+    article: "/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w42/"
+    source: "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/delegate-app-roles#restrict-who-can-create-agents"
+    updated: 2026-12-12
+
+  - id: entra-memberof-2026-11-03
+    date: 2026-11-03
+    type: retirement
+    product: "Microsoft Entra ID"
+    title: "Ο τελεστής memberOf σταματά να λειτουργεί"
+    summary: "Τα dynamic groups, τα dynamic administrative units και οι auto-assignment policies με memberOf σταματούν να ενημερώνονται και μένουν στην τελευταία τους κατάσταση."
+    article: "/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w41/"
+    source: "https://learn.microsoft.com/en-us/entra/identity/users/groups-dynamic-rule-member-of"
+    updated: 2026-12-12
+
+  - id: defender-servers-billing-2026-11-01
+    date: 2026-11-01
+    type: billing
+    product: "Microsoft Defender for Cloud"
+    title: "Αλλάζει η χρέωση του Defender for Servers"
+    summary: "Τα desktops δεν χρεώνονται πια ως servers στο Plan 1, και αλλάζει ο τρόπος που αναγνωρίζονται οι billable servers και στα δύο plans."
+    article: "/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w43/"
+    source: "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-portal/plan-management-changes-defender-portal"
+    updated: 2026-12-12
+
+  - id: mde-amazon-linux2-arm64-2026-10-31
+    date: 2026-10-31
+    type: end-of-support
+    product: "Microsoft Defender for Endpoint"
+    title: "Τέλος υποστήριξης για Amazon Linux 2 σε ARM64"
+    summary: "Η τελευταία υποστηριζόμενη έκδοση είναι η 101.25122.0004. Τα μηχανήματα x86_64 και το Amazon Linux 2023 δεν επηρεάζονται."
+    article: "/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w44/"
+    source: "https://learn.microsoft.com/en-us/defender-endpoint/mde-linux-prerequisites"
+    updated: 2026-12-12
+
+  - id: m365-targeted-release-2026-10-31
+    date: 2026-10-31
+    type: action
+    product: "Microsoft 365 admin center"
+    title: "Προθεσμία ενέργειας για την απόσυρση του Targeted Release"
+    summary: "Το Targeted Release αντικαθίσταται από τα Frontier, Standard release και Deferred release. Αποφάσισε σε ποιο πάει κάθε χρήστης που είναι σήμερα στο Targeted Release."
+    article: "/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w41/"
+    source: "https://mc.merill.net/message/MC1490899"
+    mc: "MC1490899"
+    updated: 2026-12-12
+
+  - id: mdo-teams-user-reporting-2026-10-25
+    date: 2026-10-25
+    type: default-change
+    product: "Microsoft Defender for Office 365"
+    title: "Το Teams user reporting ενεργοποιείται από προεπιλογή"
+    summary: "Όπου δεν έχεις ρυθμίσει τα Teams user reported settings, οι αναφορές των χρηστών πηγαίνουν στη Microsoft και στο reporting mailbox σου."
+    article: "/posts/generally-available/defender-office-365-teams-user-reporting-default/"
+    source: "https://learn.microsoft.com/en-us/defender-office-365/submissions-teams"
+    updated: 2026-12-12
+
+  - id: mdca-identity-inventory-2026-10-15
+    date: 2026-10-15
+    type: default-change
+    product: "Microsoft Defender for Cloud Apps"
+    title: "Αυτόματη σύνδεση των SaaS accounts με το Identity inventory"
+    summary: "Ενεργοποιείται μόνη της στα tenants που δεν χρησιμοποιούν τους ρόλους User group admin ή App/instance admin. Ο αριθμός των ταυτοτήτων στο Identity inventory αλλάζει."
+    article: "/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w41/"
+    source: "https://learn.microsoft.com/en-us/defender-cloud-apps/release-notes"
+    updated: 2026-12-12
+
+  - id: exo-ews-allowedappids-2026-10-10
+    date: 2026-10-10
+    type: default-change
+    product: "Exchange Online"
+    title: "Το EWSAllowedAppIDs γίνεται υποχρεωτικό"
+    summary: "Με EWSEnabled=True, μόνο οι εφαρμογές που είναι στη λίστα EWSAllowedAppIDs μπορούν να χρησιμοποιούν το Exchange Web Services."
+    article: "/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w40/"
+    source: "https://mc.merill.net/message/MC1485116"
+    mc: "MC1485116"
+    updated: 2026-12-12

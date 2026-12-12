@@ -1,0 +1,84 @@
+{{- /*
+  Ημερολόγιο προθεσμιών Microsoft 365 Security: https://thecybersec.gr/prothesmies.ics
+  Output format «prothesmies» της αρχικής (hugo.yaml → outputFormats / outputs.home).
+  Δεδομένα: data/prothesmies.yaml (τα ίδια με τη σελίδα /prothesmies/).
+
+  RFC 5545:
+  - Γραμμές με CRLF.
+  - Γραμμές πάνω από 75 bytes «διπλώνουν» (folding) σε κομμάτια, με κενό στην αρχή κάθε συνέχειας.
+    Το κόψιμο γίνεται ανά χαρακτήρα UTF-8, ώστε να μη σπάει ποτέ ένα Ελληνικό γράμμα στη μέση.
+  - Στο κείμενο escape για \  ;  ,  και αλλαγή γραμμής.
+  - Ολοήμερα γεγονότα (VALUE=DATE), TRANSP:TRANSPARENT ώστε να μη δείχνουν τον αναγνώστη «Busy».
+  - Σταθερό UID = id@thecybersec.gr: αλλαγή ημερομηνίας στο yaml μετακινεί το γεγονός, δεν το διπλασιάζει.
+  - Τα links προς το blog παίρνουν ?utm_source=calendar για ανώνυμη μέτρηση των clicks.
+  - Μια προθεσμία μπαίνει στο ημερολόγιο μόνο όταν το άρθρο της (article) είναι δημοσιευμένο.
+*/ -}}
+{{- $d := hugo.Data.prothesmies -}}
+{{- $nl := "\r\n" -}}
+{{- $host := urls.Parse site.BaseURL -}}
+{{- $disc := $d.disclaimer -}}
+{{- $lines := slice
+    "BEGIN:VCALENDAR"
+    "VERSION:2.0"
+    "PRODID:-//thecybersec.gr//Prothesmies Microsoft 365 Security//EL"
+    "CALSCALE:GREGORIAN"
+    "METHOD:PUBLISH"
+    (printf "X-WR-CALNAME:%s" (replace (replace (replace (replace $d.calendarName "\\" "\\\\") ";" "\\;") "," "\\,") "\n" "\\n"))
+    (printf "X-WR-CALDESC:%s" (replace (replace (replace (replace (printf "Retirements, αλλαγές προεπιλογών και τέλος υποστήριξης στο Microsoft 365 Security, με link στο άρθρο που τα εξηγεί. Σελίδα: %s\n\n%s" (printf "%s?utm_source=calendar" (absURL "/prothesmies/")) $disc) "\\" "\\\\") ";" "\\;") "," "\\,") "\n" "\\n"))
+    "X-WR-TIMEZONE:Europe/Athens"
+    "REFRESH-INTERVAL;VALUE=DURATION:PT12H"
+    "X-PUBLISHED-TTL:PT12H"
+-}}
+{{- range sort $d.items "date" "asc" -}}
+  {{- /* Μόνο όταν το άρθρο είναι δημοσιευμένο: ένα draft (π.χ. το τεύχος της Πέμπτης) δεν βγάζει γεγονός με νεκρό link */ -}}
+  {{- $pg := site.GetPage (strings.TrimSuffix "/" (index (split .article "#") 0)) -}}
+  {{- if not $pg }}{{ warnf "prothesmies: το άρθρο %q της προθεσμίας %q δεν είναι δημοσιευμένο ή δεν υπάρχει, η προθεσμία παραλείπεται" .article .id }}{{ end -}}
+    {{- if $pg -}}
+  {{- $t := time .date -}}
+  {{- $upd := time (.updated | default .date) -}}
+  {{- $type := index $d.types .type -}}
+  {{- /* Link στο άρθρο με ?utm_source=calendar (πριν από το #anchor, αν υπάρχει) */ -}}
+  {{- $parts := split .article "#" -}}
+  {{- $base := index $parts 0 -}}
+  {{- $frag := cond (gt (len $parts) 1) (printf "#%s" (index $parts 1)) "" -}}
+  {{- $sep := cond (strings.Contains $base "?") "&" "?" -}}
+  {{- $url := printf "%s%sutm_source=calendar%s" (absURL $base) $sep $frag -}}
+  {{- $desc := printf "%s\n\nΤι να κάνεις και αναλυτικά: %s\nΠηγή: %s" .summary $url .source -}}
+  {{- with .mc }}{{ $desc = printf "%s\nMessage Center: %s" $desc . }}{{ end -}}
+  {{- $desc = printf "%s\n\n%s" $desc $disc -}}
+  {{- $summary := printf "%s %s: %s" ($type.emoji | default "📅") .product .title -}}
+  {{- $lines = $lines | append
+      "BEGIN:VEVENT"
+      (printf "UID:%s@%s" .id $host.Host)
+      (printf "DTSTAMP:%sT080000Z" ($upd.Format "20060102"))
+      (printf "LAST-MODIFIED:%sT080000Z" ($upd.Format "20060102"))
+      (printf "DTSTART;VALUE=DATE:%s" ($t.Format "20060102"))
+      (printf "DTEND;VALUE=DATE:%s" (($t.AddDate 0 0 1).Format "20060102"))
+      (printf "SUMMARY:%s" (replace (replace (replace (replace $summary "\\" "\\\\") ";" "\\;") "," "\\,") "\n" "\\n"))
+      (printf "DESCRIPTION:%s" (replace (replace (replace (replace $desc "\\" "\\\\") ";" "\\;") "," "\\,") "\n" "\\n"))
+      (printf "URL:%s" $url)
+      (printf "CATEGORIES:%s" (replace (replace ($type.label | default "Προθεσμία") ";" "\\;") "," "\\,"))
+      (cond (.cancelled | default false) "STATUS:CANCELLED" "STATUS:CONFIRMED")
+      "TRANSP:TRANSPARENT"
+      "END:VEVENT"
+  -}}
+  {{- end -}}
+{{- end -}}
+{{- $lines = $lines | append "END:VCALENDAR" -}}
+{{- /* Folding στα 75 bytes, ανά χαρακτήρα UTF-8 */ -}}
+{{- range $lines -}}
+  {{- if le (len .) 75 -}}
+    {{- . }}{{ $nl -}}
+  {{- else -}}
+    {{- $out := slice -}}{{- $cur := "" -}}{{- $lim := 75 -}}
+    {{- range split . "" -}}
+      {{- if gt (add (len $cur) (len .)) $lim -}}
+        {{- $out = $out | append $cur -}}{{- $cur = . -}}{{- $lim = 74 -}}
+      {{- else -}}
+        {{- $cur = printf "%s%s" $cur . -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $out = $out | append $cur -}}
+    {{- delimit $out (printf "%s " $nl) }}{{ $nl -}}
+  {{- end -}}
+{{- end -}}
