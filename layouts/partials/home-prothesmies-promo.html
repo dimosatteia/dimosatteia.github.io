@@ -26,7 +26,8 @@
 {{- $ics := "" }}{{ with site.Home.OutputFormats.Get "prothesmies" }}{{ $ics = .Permalink }}{{ end -}}
 {{- $webcal := replace (replace $ics "https://" "webcal://") "http://" "webcal://" -}}
 {{- $nc := index $colors $next.i.type | default "#f59e0b" -}}
-<section class="glass-card rounded-xl overflow-hidden border border-slate-800 hover:border-blue-500/50 transition-colors" aria-labelledby="homeDlTitle">
+{{- /* Χρωματιστή αριστερή γραμμή και απαλός τόνος στο χρώμα της πιο κοντινής προθεσμίας, όπως στα teasers της σειράς hardening και του Conditional Access */}}
+<section class="glass-card rounded-xl overflow-hidden transition-colors" style="border:1px solid {{ $nc }}59;border-left:4px solid {{ $nc }};background:radial-gradient(120% 140% at 0% 0%,{{ $nc }}29,transparent 60%),rgba(15,23,42,.55)" aria-labelledby="homeDlTitle">
   <div class="grid grid-cols-1 lg:grid-cols-12">
     <a href="{{ $u }}" class="lg:col-span-5 block bg-[#0b1220] p-6 no-underline" tabindex="-1" aria-hidden="true">
       <p class="text-[11px] font-mono uppercase tracking-wider text-slate-500 m-0">Επόμενη προθεσμία</p>
