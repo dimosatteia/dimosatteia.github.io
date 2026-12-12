@@ -80,9 +80,6 @@ mitre: ["T1566.002", "T1598.003", "T1204.001", "M1017"]
 
 Μετά από δύο-τρεις ημέρες, άνοιξε την προσομοίωση στην καρτέλα **Simulations** και δες το report. Τα νούμερα που μετράνε είναι τρία: πόσοι πάτησαν το link, πόσοι έδωσαν κωδικό, και πόσοι το ανέφεραν με το κουμπί **Report**. Ο στόχος για την επόμενη φορά είναι λιγότεροι στα δύο πρώτα και περισσότεροι στο τρίτο.
 
-[![Το report μιας προσομοίωσης με clicked, compromised και reported](/images/Hardening-12-Days/hardening-07-attack-simulation-training-simulation-report.webp)](/images/Hardening-12-Days/hardening-07-attack-simulation-training-simulation-report.webp)
-> 📷 **Εικόνα 2:** Το report της προσομοίωσης. Κρύψε ονόματα χρηστών πριν το δημοσιεύσεις ή το στείλεις.
-
 > 📖 **Θέλεις όλη την εικόνα;** Δοκίμασε τον εαυτό σου στο **[Κουίζ phishing](/kouiz-phishing/)** και τεκμηρίωσε την εκπαίδευση με το εργαλείο **[Τεκμηρίωση εκπαίδευσης](/tekmiriosi-ekpaideysis/)**.
 
 ## Σύνδεση με ΚΥΑ 1689/2025, NIS2, ISO 27001 και GDPR
