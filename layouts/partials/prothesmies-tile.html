@@ -1,0 +1,23 @@
+{{- /* Ένα tile προθεσμίας στη σελίδα /prothesmies/. Κλήση από layouts/_default/prothesmies.html */ -}}
+{{- $x := .x -}}{{- $i := $x.i -}}{{- $days := $x.days -}}
+{{- $soon := and (not .past) (le $days .soonDays) -}}
+{{- $rel := cond (gt $days 1) (printf "σε %d ημέρες" $days) (cond (eq $days 1) "αύριο" (cond (eq $days 0) "σήμερα" (cond (eq $days -1) "πριν από 1 ημέρα" (printf "πριν από %d ημέρες" (sub 0 $days))))) -}}
+<li id="{{ $i.id }}">
+    <div class="dl-card glass-card rounded-xl p-6 h-full flex flex-col gap-4{{ if .past }} opacity-80{{ end }}">
+        <div class="flex items-start justify-between gap-3">
+            <span class="dl-emoji" aria-hidden="true">{{ $x.type.emoji | default "📅" }}</span>
+            {{ if $soon }}<span class="dl-soon text-[10px] font-mono uppercase tracking-wider px-2 py-1 rounded border border-orange-500/50 text-orange-300 bg-orange-500/10">⏳ Σύντομα</span>{{ end }}
+        </div>
+        <div class="flex flex-col gap-2 flex-grow">
+            <p class="m-0 font-mono text-sm text-blue-300">{{ $x.dateStr }} · <span data-dl-date="{{ $x.t.Format "2006-01-02" }}">{{ $rel }}</span></p>
+            <p class="m-0 text-[11px] font-mono text-slate-500">{{ $i.product }}</p>
+            <h3 class="text-base font-semibold text-slate-100 leading-snug m-0">{{ $i.title }}</h3>
+            <p class="m-0"><span class="inline-block text-[10px] font-mono px-2 py-1 rounded border border-slate-600 text-slate-300 bg-slate-900">{{ $x.type.label | default "Προθεσμία" }}</span>{{ with $i.mc }} <span class="inline-block text-[10px] font-mono px-2 py-1 rounded border border-slate-700 text-slate-400">{{ . }}</span>{{ end }}</p>
+            <p class="text-sm text-slate-400 leading-relaxed m-0">{{ $i.summary }}</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 mt-auto pt-2">
+            <a href="{{ $i.article | relURL }}" class="text-xs font-mono text-blue-400 hover:text-blue-300 no-underline">Τι να κάνεις →</a>
+            <a href="{{ $i.source }}" rel="noopener" target="_blank" class="ml-auto text-xs font-mono text-blue-400 hover:text-blue-300 whitespace-nowrap no-underline">Πηγή ↗</a>
+        </div>
+    </div>
+</li>

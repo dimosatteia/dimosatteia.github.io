@@ -33,6 +33,16 @@ outputs:
     - HTML
     - RSS
     - JSON
+    - prothesmies   # Ημερολόγιο προθεσμιών → /prothesmies.ics (layouts/home.prothesmies.ics, δεδομένα data/prothesmies.yaml)
+
+# Ημερολόγιο προθεσμιών Microsoft 365 Security (.ics) για subscribe από Outlook και Google Calendar.
+# text/calendar είναι ήδη γνωστό media type του Hugo. notAlternative: να μη μπαίνει <link rel="alternate"> σε κάθε σελίδα.
+outputFormats:
+  prothesmies:
+    mediaType: text/calendar
+    baseName: prothesmies
+    isPlainText: true
+    notAlternative: true
 
 # -----------------------------------------------------------------------------
 # Taxonomies — categories, tags, and series (great for multi-part deep dives)
@@ -158,6 +168,8 @@ params:
       Γράφω τεχνικό περιεχόμενο σε βάθος, δοκιμασμένο σε production, για security architects, IT professionals και administrators που διαχειρίζονται αυτές τις πλατφόρμες καθημερινά. Περιλαμβάνει hardening guides, αναλυτικές οδηγίες παραμετροποίησης, real-world detections και τα διδάγματα που φαίνονται μόνο όταν κάτι βγει σε παραγωγή. Στόχος μου είναι να μετατρέπω όσα μαθαίνω προστατεύοντας ένα πραγματικό περιβάλλον σε πρακτική, επαναχρησιμοποιήσιμη γνώση για την ευρύτερη **Ελληνική** κοινότητα **Microsoft Security** και μέσα από αναλυτικά άρθρα, hands-on walkthroughs και ανοιχτό διάλογο με συναδέλφους που αντιμετωπίζουν τις ίδιες προκλήσεις.<br>
 
       %%HIGHLIGHTS%%
+
+      **🆕 Νέο εργαλείο:** [Ημερολόγιο προθεσμιών Microsoft 365 Security: κάθε deadline μέσα στο Outlook σου](/prothesmies/)<br>
 
       **🆕 Νέο εργαλείο:** [MITRE ATT&CK® με Microsoft: όλο το matrix της v20.1 και ποια Microsoft controls αντιμετωπίζουν κάθε technique](/mitre/)<br>
 

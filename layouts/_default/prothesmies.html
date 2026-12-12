@@ -1,0 +1,120 @@
+{{ define "main" }}
+{{- /*
+  Σελίδα «Ημερολόγιο προθεσμιών» (/prothesmies/), με το ίδιο layout και τα ίδια tiles με τις «Εκδόσεις» και τα «Εργαλεία».
+  Δεδομένα: data/prothesmies.yaml. Από τα ίδια δεδομένα χτίζεται και το /prothesmies.ics (layouts/home.prothesmies.ics).
+  Το κείμενο (content/prothesmies.md):
+    <!--subscribe-->  εκεί μπαίνει το πλαίσιο συνδρομής (partials/prothesmies-subscribe.html)
+    <!--tracker-->    ό,τι είναι πριν μπαίνει πάνω από τα tiles, ό,τι είναι μετά κάτω από αυτά
+  Tiles: πρώτα οι επόμενες προθεσμίες (η πιο κοντινή πρώτη), μετά, κλειστές, όσες πέρασαν (η πιο πρόσφατη πρώτη).
+  Το «σε Χ ημέρες» υπολογίζεται στο build (καθημερινό rebuild 09:45) και ξαναϋπολογίζεται στον browser.
+  Badge «⏳ Σύντομα» (αναβοσβήνει): όταν η προθεσμία είναι στις επόμενες soonDays ημέρες (front matter, προεπιλογή 30).
+*/ -}}
+{{- $d := hugo.Data.prothesmies -}}
+{{- $soonDays := int (.Params.soonDays | default 30) -}}
+{{- $today := time (now.Format "2006-01-02") -}}
+{{- $months := slice "Ιανουαρίου" "Φεβρουαρίου" "Μαρτίου" "Απριλίου" "Μαΐου" "Ιουνίου" "Ιουλίου" "Αυγούστου" "Σεπτεμβρίου" "Οκτωβρίου" "Νοεμβρίου" "Δεκεμβρίου" -}}
+{{- $parts := split .Content "<!--tracker-->" -}}
+{{- $before := replace (index $parts 0) "<!--subscribe-->" (partial "prothesmies-subscribe.html" .) -}}
+{{- $after := cond (gt (len $parts) 1) (index $parts 1) "" -}}
+
+{{- $upcoming := slice -}}{{- $past := slice -}}
+{{- with $d -}}
+{{- range .items -}}
+  {{- /* Μόνο όταν το άρθρο είναι δημοσιευμένο, όπως και στο .ics */ -}}
+  {{- if and (not .cancelled) (site.GetPage (strings.TrimSuffix "/" (index (split .article "#") 0))) -}}
+  {{- $t := time .date -}}
+  {{- $days := int (div ($t.Sub $today).Hours 24) -}}
+  {{- $type := index $d.types .type -}}
+  {{- $item := dict "i" . "t" $t "days" $days "type" $type "dateStr" (printf "%d %s %d" $t.Day (index $months (sub (int $t.Month) 1)) $t.Year) "sortKey" ($t.Format "2006-01-02") -}}
+  {{- if ge $days 0 }}{{ $upcoming = $upcoming | append $item }}{{ else }}{{ $past = $past | append $item }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- end -}}
+{{- $upcoming = sort $upcoming "sortKey" "asc" -}}
+{{- $past = sort $past "sortKey" "desc" -}}
+
+<main class="flex-grow max-w-[1400px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-6">
+
+    <header>
+        <p class="text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-2">Δωρεάν · Στα Ελληνικά · Χωρίς εγγραφή · Για Outlook και Google Calendar</p>
+        <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-slate-100 mb-3 leading-tight">{{ .Title }}</h1>
+        {{ with .Description }}<p class="text-sm text-slate-400 max-w-3xl leading-relaxed">{{ . }}</p>{{ end }}
+    </header>
+
+    {{- /* Cover, όπως στο single.html */}}
+    {{ with .Params.cover }}{{ if .image }}
+    <div class="glass-card rounded-xl p-2 border border-slate-800">
+        {{ $dim := partial "img-dims.html" .image }}<img src="{{ .image | absURL }}" alt="{{ .alt }}"{{ with $dim.w }} width="{{ . }}" height="{{ $dim.h }}"{{ end }} {{ with .maxWidth }}class="w-full h-auto rounded-lg mx-auto" style="max-width: {{ . }}px"{{ else }}class="w-full h-auto rounded-lg object-cover max-h-[500px]"{{ end }}>
+        {{ with .caption }}<p class="text-center text-[11px] font-mono text-slate-500 mt-2 mb-1">{{ . | markdownify }}</p>{{ end }}
+    </div>
+    {{ end }}{{ end }}
+
+    {{ with $before }}
+    <div class="glass-card p-6 rounded-xl prose prose-invert prose-slate max-w-none prose-a:text-blue-400 hover:prose-a:text-blue-300">
+        {{ partial "verification.html" (dict "page" $ "mode" "top") }}
+        {{ . | safeHTML }}
+    </div>
+    {{ end }}
+
+    {{ if not $d }}
+    <p class="text-sm text-slate-400">Οι προθεσμίες δεν είναι διαθέσιμες αυτή τη στιγμή.</p>
+    {{ else }}
+    <section aria-labelledby="dl-next">
+        <h2 id="dl-next" class="text-lg font-semibold text-slate-100 mb-4">Επόμενες προθεσμίες ({{ len $upcoming }})</h2>
+        {{ if $upcoming }}
+        <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 list-none p-0 m-0">
+            {{ range $upcoming }}{{ partial "prothesmies-tile.html" (dict "x" . "soonDays" $soonDays "past" false) }}{{ end }}
+        </ul>
+        {{ else }}
+        <p class="text-sm text-slate-400">Δεν υπάρχει ανοιχτή προθεσμία αυτή τη στιγμή.</p>
+        {{ end }}
+    </section>
+
+    {{ with $past }}
+    <section aria-labelledby="dl-past">
+        <details class="glass-card rounded-xl p-4">
+            <summary id="dl-past" class="cursor-pointer text-sm font-mono text-slate-400 hover:text-blue-300">Προθεσμίες που πέρασαν ({{ len . }}): για ιστορικό και τεκμηρίωση</summary>
+            <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 list-none p-0 m-0 mt-4">
+                {{ range . }}{{ partial "prothesmies-tile.html" (dict "x" . "soonDays" $soonDays "past" true) }}{{ end }}
+            </ul>
+        </details>
+    </section>
+    {{ end }}
+
+    <p class="text-xs text-slate-500">{{ $d.disclaimer }}</p>
+    {{ end }}
+
+    {{ with $after }}
+    <div class="glass-card p-6 rounded-xl prose prose-invert prose-slate max-w-none prose-a:text-blue-400 hover:prose-a:text-blue-300">
+        {{ . | safeHTML }}
+    </div>
+    {{ end }}
+
+    <div>
+    {{ partial "tag-chips.html" (dict "tags" .Params.tags) }}
+    {{ partial "mitre-chips.html" . }}
+    </div>
+</main>
+
+<style>
+.dl-card { transition: border-color .2s ease, box-shadow .2s ease; }
+.dl-card:hover { border-color: rgba(59,130,246,.6); box-shadow: 0 12px 32px -12px rgba(59,130,246,.35); }
+.dl-emoji { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; font-size: 1.6rem; line-height: 1; border-radius: .75rem; background: rgba(30,41,59,.7); border: 1px solid #1e293b; }
+/* «⏳ Σύντομα»: αναβοσβήνει, όπως το «🆕 Νέα» στις «Εκδόσεις» */
+.dl-soon { animation: dl-blink 1.2s ease-in-out infinite; }
+@keyframes dl-blink { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .dl-card { transition: none; } .dl-soon { animation: none; } }
+</style>
+
+<script>
+(function () {
+    // Ξαναϋπολογίζει το «σε Χ ημέρες» με τη σημερινή ημερομηνία του επισκέπτη (η σελίδα χτίζεται μία φορά τη μέρα)
+    var t = new Date(); var today = Date.UTC(t.getFullYear(), t.getMonth(), t.getDate());
+    document.querySelectorAll("[data-dl-date]").forEach(function (el) {
+        var p = el.dataset.dlDate.split("-"), d = Date.UTC(+p[0], +p[1] - 1, +p[2]);
+        var n = Math.round((d - today) / 86400000);
+        el.textContent = n > 1 ? "σε " + n + " ημέρες" : n === 1 ? "αύριο" : n === 0 ? "σήμερα" : (n === -1 ? "πριν από 1 ημέρα" : "πριν από " + (-n) + " ημέρες");
+    });
+})();
+</script>
+{{ end }}
