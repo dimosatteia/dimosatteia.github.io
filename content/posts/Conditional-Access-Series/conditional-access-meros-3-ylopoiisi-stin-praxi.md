@@ -30,6 +30,7 @@ tags:
   - Microsoft 365 Security
 author: "Dimosthenis Atteia"
 description: "Πώς σχεδιάζεις και υλοποιείς Conditional Access με ασφάλεια: στρατηγική, πρώτη πολιτική, MFA για όλους, admins, legacy authentication και named locations. Μέρος 3."
+seoDescription: "Πώς υλοποιείς Conditional Access με ασφάλεια: στρατηγική, πρώτη πολιτική, MFA για όλους, admins, legacy authentication και named locations. Μέρος 3."
 summary: "Στο τρίτο μέρος της σειράς περνάς από τη θεωρία στην πράξη. Σχεδιάζεις τη στρατηγική πριν από την πρώτη πολιτική, τη δοκιμάζεις σε report-only, επιβάλλεις MFA σε όλους, προστατεύεις τους admins με phishing-resistant MFA, καταργείς το legacy authentication και βλέπεις πού κρύβονται οι κίνδυνοι στα named locations."
 categories: ["Identity & Access"]
 series: ["Microsoft Entra Conditional Access"]
