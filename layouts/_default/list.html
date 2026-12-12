@@ -47,6 +47,9 @@
 
     {{ partial "home-mitre-promo.html" . }}
 
+    {{- /* Κάρτα «Ημερολόγιο προθεσμιών»: layouts/partials/home-prothesmies-promo.html (δεδομένα: data/prothesmies.yaml) */}}
+    {{ partial "home-prothesmies-promo.html" . }}
+
     {{- /* Teaser για τη σειρά «12 ημέρες Microsoft 365 hardening πριν τα Χριστούγεννα»: layouts/partials/coming-soon-hardening.html.
            Μένει στην αρχική ώσπου να δημοσιευτεί και η Ημέρα 12. */}}
     {{- $xhLast := site.GetPage "/posts/Microsoft-365-Hardening-12-Days/hardening-imera-12-break-glass" }}
@@ -298,4 +301,4 @@
         </div>
     </div>
 </main>
-{{ end }}
+{{ end }}

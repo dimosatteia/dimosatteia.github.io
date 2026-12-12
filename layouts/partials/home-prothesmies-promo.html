@@ -1,0 +1,82 @@
+{{- /* Κάρτα «Ημερολόγιο προθεσμιών» στην αρχική, κάτω από την κάρτα του MITRE (layouts/_default/list.html).
+       Αριστερά: αντίστροφη μέτρηση για την πιο κοντινή προθεσμία και χρονογραμμή με όλες τις επόμενες.
+       Δεξιά: κείμενο, στατιστικά και κουμπιά, στο ίδιο στήσιμο με το home-mitre-promo.html.
+       Δεδομένα: data/prothesmies.yaml. Μετρά μόνο προθεσμίες με δημοσιευμένο άρθρο και χωρίς cancelled,
+       όπως η σελίδα /prothesmies/ και το /prothesmies.ics. Αν δεν υπάρχει επόμενη προθεσμία, η κάρτα δεν εμφανίζεται.
+       Οι ημέρες υπολογίζονται στο build (καθημερινό rebuild 09:45) και ξαναϋπολογίζονται στον browser. */ -}}
+{{- $d := hugo.Data.prothesmies -}}
+{{- $today := time (now.Format "2006-01-02") -}}
+{{- $months := slice "Ιαν" "Φεβ" "Μαρ" "Απρ" "Μαΐ" "Ιουν" "Ιουλ" "Αυγ" "Σεπ" "Οκτ" "Νοε" "Δεκ" -}}
+{{- $colors := dict "retirement" "#f59e0b" "end-of-support" "#ef4444" "default-change" "#3b82f6" "action" "#a78bfa" "billing" "#10b981" -}}
+{{- $up := slice -}}{{- $total := 0 -}}
+{{- with $d -}}{{- range .items -}}
+  {{- if and (not .cancelled) (site.GetPage (strings.TrimSuffix "/" (index (split .article "#") 0))) -}}
+    {{- $total = add $total 1 -}}
+    {{- $t := time .date -}}
+    {{- $days := int (div ($t.Sub $today).Hours 24) -}}
+    {{- if ge $days 0 }}{{ $up = $up | append (dict "i" . "t" $t "days" $days "k" ($t.Format "2006-01-02")) }}{{ end -}}
+  {{- end -}}
+{{- end -}}{{- end -}}
+{{- with $up -}}
+{{- $up = sort $up "k" "asc" -}}
+{{- $next := index $up 0 -}}
+{{- $last := index $up (sub (len $up) 1) -}}
+{{- $span := math.Max 1 $last.days -}}
+{{- $u := "prothesmies/" | relLangURL -}}
+{{- $ics := "" }}{{ with site.Home.OutputFormats.Get "prothesmies" }}{{ $ics = .Permalink }}{{ end -}}
+{{- $webcal := replace (replace $ics "https://" "webcal://") "http://" "webcal://" -}}
+{{- $nc := index $colors $next.i.type | default "#f59e0b" -}}
+<section class="glass-card rounded-xl overflow-hidden border border-slate-800 hover:border-blue-500/50 transition-colors" aria-labelledby="homeDlTitle">
+  <div class="grid grid-cols-1 lg:grid-cols-12">
+    <a href="{{ $u }}" class="lg:col-span-5 block bg-[#0b1220] p-6 no-underline" tabindex="-1" aria-hidden="true">
+      <p class="text-[11px] font-mono uppercase tracking-wider text-slate-500 m-0">Επόμενη προθεσμία</p>
+      <p class="m-0 mt-2 leading-none font-bold" style="color:{{ $nc }}"><span class="text-6xl" data-dl-count="{{ $next.k }}">{{ $next.days }}</span> <span class="text-lg text-slate-300 font-semibold" data-dl-unit="{{ $next.k }}">{{ cond (eq $next.days 1) "ημέρα" "ημέρες" }}</span></p>
+      <p class="m-0 mt-3 text-sm text-slate-300 leading-snug">{{ $next.i.product }}<br><span class="text-slate-400">{{ $next.i.title }}</span></p>
+      <svg viewBox="0 0 320 64" class="w-full mt-5" role="img" aria-label="Χρονογραμμή των επόμενων προθεσμιών">
+        <line x1="12" y1="32" x2="308" y2="32" stroke="#334155" stroke-width="2"/>
+        <circle cx="12" cy="32" r="4" fill="#94a3b8"/>
+        <text x="12" y="58" font-size="11" fill="#94a3b8" text-anchor="start">σήμερα</text>
+        {{- range $n, $x := $up }}
+        {{- $cx := add 24 (div (mul $x.days 280.0) $span) -}}
+        {{- $c := index $colors $x.i.type | default "#f59e0b" -}}
+        {{- $lbl := printf "%d %s" $x.t.Day (index $months (sub (int $x.t.Month) 1)) -}}
+        {{- if ne $x.t.Year $today.Year }}{{ $lbl = printf "%s %d" $lbl (mod $x.t.Year 100) }}{{ end }}
+        <g>
+          <title>{{ $x.t.Format "02/01/2006" }} · {{ $x.i.product }}: {{ $x.i.title }}</title>
+          <circle cx="{{ $cx }}" cy="32" r="{{ cond (eq $n 0) 8 6 }}" fill="{{ $c }}"{{ if eq $n 0 }} class="dl-pulse"{{ end }}/>
+          <text x="{{ $cx }}" y="{{ cond (eq (mod $n 2) 0) 14 58 }}" font-size="11" fill="{{ $c }}" text-anchor="{{ cond (gt $cx 280) "end" "middle" }}">{{ $lbl }}</text>
+        </g>
+        {{- end }}
+      </svg>
+    </a>
+    <div class="lg:col-span-7 p-6 flex flex-col justify-center gap-3">
+      <p class="text-xs font-mono uppercase tracking-wider text-blue-400">🆕 Νέο εργαλείο</p>
+      <h2 id="homeDlTitle" class="text-2xl font-bold text-slate-100 leading-tight"><a href="{{ $u }}" class="hover:text-blue-400 transition-colors">Ποιο deadline θα σου ξεφύγει;</a></h2>
+      <p class="text-sm text-slate-400 leading-relaxed max-w-2xl">Κανένα. Όλες οι προθεσμίες του Microsoft 365 Security στο Outlook σου: retirements, αλλαγές προεπιλογών και τέλος υποστήριξης. Κάνεις subscribe μία φορά και κάθε νέα προθεσμία εμφανίζεται μόνη της, με link στο άρθρο που λέει τι να κάνεις.</p>
+      <p class="text-xs font-mono text-slate-500">{{ len $up }} επόμενες · {{ $total }} συνολικά · χωρίς εγγραφή · χωρίς email · Outlook και Google Calendar</p>
+      <div class="flex flex-wrap gap-3 mt-1">
+        <a href="{{ $webcal | safeURL }}" class="inline-flex items-center px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition-colors">📅 Πρόσθεσε στο ημερολόγιο</a>
+        <a href="{{ $u }}" class="inline-flex items-center px-4 py-2 rounded-lg border border-slate-700 hover:border-blue-500 text-slate-200 text-sm transition-colors">Δες όλες τις προθεσμίες →</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.dl-pulse { animation: dl-pulse 1.2s ease-in-out infinite; }
+@keyframes dl-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .dl-pulse { animation: none; } }
+</style>
+<script>
+(function () {
+    // Ξαναϋπολογίζει τις ημέρες με τη σημερινή ημερομηνία του επισκέπτη (η αρχική χτίζεται μία φορά τη μέρα)
+    var t = new Date(), today = Date.UTC(t.getFullYear(), t.getMonth(), t.getDate());
+    document.querySelectorAll("[data-dl-count]").forEach(function (el) {
+        var p = el.dataset.dlCount.split("-"), n = Math.round((Date.UTC(+p[0], +p[1] - 1, +p[2]) - today) / 86400000);
+        if (n < 0) return;
+        el.textContent = n;
+        var u = document.querySelector('[data-dl-unit="' + el.dataset.dlCount + '"]');
+        if (u) u.textContent = n === 1 ? "ημέρα" : "ημέρες";
+    });
+})();
+</script>
+{{- end -}}
