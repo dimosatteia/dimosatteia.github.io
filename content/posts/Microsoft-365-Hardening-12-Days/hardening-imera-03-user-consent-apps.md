@@ -20,8 +20,8 @@ tags:
   - Consent Phishing
   - Hardening
 author: "Dimosthenis Atteia"
-description: "Ημέρα 3 από 12: περιορίζεις το user consent σε verified publishers και permissions χαμηλού κινδύνου, και ανοίγεις το admin consent workflow. Βήμα βήμα."
-seoDescription: "Προστασία από consent phishing στο Microsoft Entra: user consent μόνο για verified publishers, permission classifications και admin consent workflow."
+description: "Ημέρα 3 από 12: κλείνεις ή περιορίζεις το user consent στις εφαρμογές και ανοίγεις το admin consent workflow, ώστε να αποφασίζεις εσύ. Βήμα βήμα."
+seoDescription: "Προστασία από consent phishing στο Microsoft Entra: Do not allow user consent ή verified publishers, και admin consent workflow βήμα βήμα."
 summary: "Στο consent phishing ο επιτιθέμενος δεν κλέβει κωδικό. Ζητά από τον χρήστη να εγκρίνει μια εφαρμογή, και η εφαρμογή διαβάζει το mailbox. Το MFA δεν βοηθά, γιατί ο χρήστης συνδέεται κανονικά. Σήμερα αποφασίζεις εσύ ποιες εφαρμογές παίρνουν πρόσβαση."
 categories: ["Identity & Access"]
 series: ["12 Days of Microsoft 365 Hardening"]
@@ -65,26 +65,35 @@ mitre: ["T1528", "T1550.001", "T1566.002", "M1054"]
 2. Άνοιξε τις εφαρμογές που δεν αναγνωρίζεις και δες στο **Security → Permissions** τι πρόσβαση έχουν και ποιος τη έδωσε.
 3. Ό,τι δεν δικαιολογείται, το αφαιρείς ή απενεργοποιείς την εφαρμογή.
 
-## Βήμα 2: Όρισε ποια permissions είναι «χαμηλού κινδύνου»
+## Βήμα 2: Διάλεξε πόσο αυστηρός θα είσαι
+
+Στο **User consent settings** έχεις δύο ασφαλείς επιλογές:
+
+- **Do not allow user consent:** κανένας χρήστης δεν δίνει πρόσβαση σε καμία εφαρμογή. Κάθε εφαρμογή περνά από διαχειριστή. Είναι η αυστηρότερη επιλογή και ταιριάζει σε εταιρεία που θέλει να ελέγχει κάθε εφαρμογή, με το κόστος ότι θα δέχεσαι περισσότερα αιτήματα.
+- **Allow user consent for apps from verified publishers, for selected permissions (Recommended):** οι χρήστες εγκρίνουν μόνο εφαρμογές από verified publishers ή εφαρμογές καταχωρισμένες στον tenant σου, και μόνο για permissions που εσύ ορίζεις ως χαμηλού κινδύνου. Είναι η επιλογή που προτείνει η Microsoft για τους περισσότερους οργανισμούς.
+
+Αυτό που δεν πρέπει να μείνει είναι το **Allow user consent for apps**, όπου κάθε χρήστης δίνει πρόσβαση σε οποιαδήποτε εφαρμογή.
+
+## Βήμα 3: Όρισε ποια permissions είναι «χαμηλού κινδύνου»
+
+Αυτό το βήμα χρειάζεται μόνο αν διάλεξες τη δεύτερη επιλογή. Με το **Do not allow user consent** το παραλείπεις.
 
 1. Πήγαινε στο **Entra ID → Enterprise apps → Consent and permissions → Permission classifications**.
 2. Πρόσθεσε ως **Low** μόνο βασικά permissions του Microsoft Graph, όπως `openid`, `profile`, `email`, `offline_access` και `User.Read`.
 3. Πάτα **Save**.
 
-## Βήμα 3: Περιόρισε το user consent
+## Βήμα 4: Άλλαξε τη ρύθμιση
 
 1. Πήγαινε στο **Entra ID → Enterprise apps → Consent and permissions → User consent settings**.
-2. Στο **User consent for applications**, διάλεξε **Allow user consent for apps from verified publishers, for selected permissions (Recommended)**.
+2. Στο **User consent for applications**, διάλεξε την επιλογή του Βήματος 2: **Do not allow user consent** ή **Allow user consent for apps from verified publishers, for selected permissions (Recommended)**.
 3. Πάτα **Save**.
 
-Με αυτή τη ρύθμιση, οι χρήστες εγκρίνουν μόνο εφαρμογές από verified publishers ή εφαρμογές καταχωρισμένες στον tenant σου, και μόνο για τα permissions του Βήματος 2.
+[![Η σελίδα User consent settings με επιλεγμένο το Do not allow user consent](/images/Hardening-12-Days/hardening-03-entra-user-consent-settings-do-not-allow.webp)](/images/Hardening-12-Days/hardening-03-entra-user-consent-settings-do-not-allow.webp)
+> 📷 **Εικόνα 1:** Το **User consent settings** με την αυστηρότερη επιλογή, **Do not allow user consent**: κάθε εφαρμογή χρειάζεται έγκριση διαχειριστή.
 
-[![Η σελίδα User consent settings με την επιλογή verified publishers](/images/Hardening-12-Days/hardening-03-entra-user-consent-settings-verified-publishers.webp)](/images/Hardening-12-Days/hardening-03-entra-user-consent-settings-verified-publishers.webp)
-> 📷 **Εικόνα 1:** Το **User consent settings** με επιλεγμένο το **Allow user consent for apps from verified publishers, for selected permissions**.
+## Βήμα 5: Άνοιξε το admin consent workflow
 
-## Βήμα 4: Άνοιξε το admin consent workflow
-
-Χωρίς αυτό, ο χρήστης που χρειάζεται μια εφαρμογή απλώς κολλάει. Με αυτό, στέλνει αίτημα σε εσένα από το ίδιο το παράθυρο του consent.
+Με το **Do not allow user consent** αυτό το βήμα είναι απαραίτητο. Χωρίς αυτό, ο χρήστης που χρειάζεται μια εφαρμογή απλώς κολλάει. Με αυτό, στέλνει αίτημα σε εσένα από το ίδιο το παράθυρο του consent.
 
 1. Πήγαινε στο **Entra ID → Enterprise apps → Consent and permissions → Admin consent settings**.
 2. Βάλε **Users can request admin consent to apps they are unable to consent to** σε **Yes**.
@@ -93,10 +102,7 @@ mitre: ["T1528", "T1550.001", "T1566.002", "M1054"]
 
 ## Πώς ελέγχεις ότι δουλεύει
 
-Με έναν λογαριασμό δοκιμής, προσπάθησε να συνδεθείς σε μια εφαρμογή τρίτου που ζητά πρόσβαση στο mailbox. Αντί για **Accept**, πρέπει να δεις μήνυμα ότι χρειάζεται έγκριση διαχειριστή και κουμπί για να στείλεις αίτημα. Το αίτημα εμφανίζεται στο **Entra ID → Enterprise apps → Admin consent requests**.
-
-[![Το αίτημα admin consent στη λίστα Admin consent requests](/images/Hardening-12-Days/hardening-03-entra-admin-consent-requests.webp)](/images/Hardening-12-Days/hardening-03-entra-admin-consent-requests.webp)
-> 📷 **Εικόνα 2:** Ένα αίτημα στη λίστα **Admin consent requests**, έτοιμο για έγκριση ή απόρριψη.
+Με έναν λογαριασμό δοκιμής, προσπάθησε να συνδεθείς σε μια εφαρμογή τρίτου που ζητά πρόσβαση στο mailbox. Αντί για **Accept**, πρέπει να δεις μήνυμα ότι χρειάζεται έγκριση διαχειριστή και κουμπί για να στείλεις αίτημα. Το αίτημα εμφανίζεται στο **Entra ID → Enterprise apps → Admin consent requests**, όπου το εγκρίνεις ή το απορρίπτεις.
 
 ## Σύνδεση με ΚΥΑ 1689/2025, NIS2, ISO 27001 και GDPR
 

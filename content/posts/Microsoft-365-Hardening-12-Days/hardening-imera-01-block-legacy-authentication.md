@@ -94,10 +94,15 @@ mitre: ["T1110.003", "T1078.004", "M1032", "M1054"]
 
 ## Πώς ελέγχεις ότι δουλεύει
 
-Την επόμενη ημέρα ξαναφτιάξε το φίλτρο του Βήματος 3. Τα legacy sign-ins πρέπει να εμφανίζονται με **Status: Failure** και, στην καρτέλα **Conditional Access**, με την πολιτική σου ως **Failure**. Αν κάποιο περνά ακόμα, δες αν ο χρήστης είναι στις εξαιρέσεις.
+Την επόμενη ημέρα ξαναφτιάξε το φίλτρο του Βήματος 3, και στις δύο καρτέλες. Αν υπάρχουν ακόμα προσπάθειες με legacy client, πρέπει να εμφανίζονται με **Status: Failure** και, στην καρτέλα **Conditional Access**, με την πολιτική σου ως **Failure**. Αν κάποια περνά, δες αν ο χρήστης είναι στις εξαιρέσεις.
 
-[![Ένα legacy sign-in που μπλοκαρίστηκε από την πολιτική](/images/Hardening-12-Days/hardening-01-entra-sign-in-logs-legacy-authentication-blocked.webp)](/images/Hardening-12-Days/hardening-01-entra-sign-in-logs-legacy-authentication-blocked.webp)
-> 📷 **Εικόνα 2:** Ένα sign-in με legacy client που μπλοκαρίστηκε, με την πολιτική στην καρτέλα **Conditional Access**.
+Το καλύτερο αποτέλεσμα είναι η κενή λίστα: καμία σύνδεση με legacy client. Κράτα ένα screenshot με το φίλτρο και την κενή λίστα ως τεκμήριο, με την ημερομηνία του ελέγχου.
+
+[![Τα Sign-in logs με φίλτρο στα legacy clients και καμία σύνδεση](/images/Hardening-12-Days/hardening-01-entra-sign-in-logs-legacy-authentication-none-interactive.webp)](/images/Hardening-12-Days/hardening-01-entra-sign-in-logs-legacy-authentication-none-interactive.webp)
+> 📷 **Εικόνα 2:** Τα **Sign-in logs** (User sign-ins, interactive) με φίλτρο **Client app** στα legacy clients: καμία σύνδεση τις τελευταίες 7 ημέρες.
+
+[![Τα non-interactive sign-ins με φίλτρο στα legacy clients και καμία σύνδεση](/images/Hardening-12-Days/hardening-01-entra-sign-in-logs-legacy-authentication-none-non-interactive.webp)](/images/Hardening-12-Days/hardening-01-entra-sign-in-logs-legacy-authentication-none-non-interactive.webp)
+> 📷 **Εικόνα 3:** Το ίδιο φίλτρο στην καρτέλα **User sign-ins (non-interactive)**, όπου συνήθως κρύβονται συσκευές και εφαρμογές.
 
 > 📖 **Θέλεις όλη την εικόνα;** Πώς δουλεύει το «φανάρι» που αποφασίζει σε κάθε sign-in: **[Microsoft Entra Conditional Access: ο πλήρης οδηγός](/series/microsoft-entra-conditional-access/)**.
 
@@ -109,7 +114,7 @@ mitre: ["T1110.003", "T1078.004", "M1032", "M1054"]
 - **ISO/IEC 27001 [A.8.5](/iso-27001/#A-8-5):** secure authentication.
 - **GDPR [32.1.β](/gdpr/#32-1-β):** εμπιστευτικότητα και ακεραιότητα των συστημάτων επεξεργασίας.
 
-Τεκμήρια για τον ελεγκτή: export της πολιτικής (JSON) με την ημερομηνία ενεργοποίησης, η λίστα εξαιρέσεων με αιτιολόγηση και ημερομηνία λήξης, και ένα screenshot των sign-in logs με μπλοκαρισμένα legacy sign-ins.
+Τεκμήρια για τον ελεγκτή: export της πολιτικής (JSON) με την ημερομηνία ενεργοποίησης, η λίστα εξαιρέσεων με αιτιολόγηση και ημερομηνία λήξης, και ένα screenshot των sign-in logs με φίλτρο στα legacy clients, που δείχνει είτε μπλοκαρισμένες συνδέσεις είτε καμία.
 
 **Αύριο, Ημέρα 2:** phishing-resistant MFA για τους διαχειριστές σου.
 
