@@ -273,6 +273,9 @@ articles:
     - title: 'Ν.5160/2024 και ΚΥΑ 1689/2025: τι πρέπει να ξέρει η Διοίκηση'
       url: /posts/odigos-dioikisis-n5160-2024-kya-1689-2025/
       page: /posts/odigos-dioikisis-n5160-2024-kya-1689-2025
+    - title: 'Αύξηση Τιμών Microsoft 365 2026: Οδηγός Στρατηγικής για Security Leaders ενόψει της 1ης Ιουλίου'
+      url: /posts/microsoft-365-price-increase-2026-security-leader-playbook/
+      page: /posts/microsoft-365-price-increase-2026-security-leader-playbook
 - number: 25
   title: Προστασία των δεδομένων ήδη από το σχεδιασμό και εξ ορισμού
   requirements:
@@ -333,6 +336,9 @@ articles:
     - title: 'Allowed Agent Types στο Microsoft 365: Γιατί το «Only Certified External Publishers» είναι η μόνη λογική επιλογή'
       url: /posts/allowed-agent-types-only-certified-external-publishers/
       page: /posts/allowed-agent-types-only-certified-external-publishers
+    - title: 'Αύξηση Τιμών Microsoft 365 2026: Οδηγός Στρατηγικής για Security Leaders ενόψει της 1ης Ιουλίου'
+      url: /posts/microsoft-365-price-increase-2026-security-leader-playbook/
+      page: /posts/microsoft-365-price-increase-2026-security-leader-playbook
   - code: '28.2'
     scope: Υπεύθυνος και εκτελών
     requirement: Ο εκτελών δεν προσλαμβάνει άλλον εκτελούντα χωρίς προηγούμενη γραπτή άδεια του υπευθύνου. Με γενική άδεια, ενημερώνει τον υπεύθυνο για κάθε αλλαγή ώστε να μπορεί να αντιταχθεί.
