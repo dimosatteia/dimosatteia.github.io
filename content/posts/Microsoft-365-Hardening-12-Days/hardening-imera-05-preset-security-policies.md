@@ -29,7 +29,7 @@ ShowToc: true
 TocOpen: false
 cover:
   image: "/images/Hardening-12-Days/hardening-05-defender-office-365-preset-security-policies.webp"
-  alt: "Η σελίδα Preset security policies στο Microsoft Defender portal"
+  alt: "Η σελίδα Preset security policies στο Microsoft Defender portal με το Standard protection ενεργό"
   caption: "12 ημέρες Microsoft 365 hardening πριν τα Χριστούγεννα · Ημέρα 5"
   relative: false
 verification:
@@ -70,9 +70,6 @@ mitre: ["T1566.001", "T1566.002", "T1684.001", "M1049", "M1021", "M1054"]
 5. Στο **Impersonation protection**, πρόσθεσε τα email της διοίκησης και τα domains της εταιρείας και των βασικών συνεργατών σου. Πάτα **Next**.
 6. Στο **Add trusted email addresses and domains to not flag as impersonation**, πρόσθεσε μόνο όσους αποστολείς χρειάζεται. Πάτα **Next**.
 7. Έλεγξε τις ρυθμίσεις και πάτα **Confirm**.
-
-[![Η σελίδα Preset security policies με το Standard protection ενεργό](/images/Hardening-12-Days/hardening-05-defender-office-365-standard-protection-on.webp)](/images/Hardening-12-Days/hardening-05-defender-office-365-standard-protection-on.webp)
-> 📷 **Εικόνα 1:** Η σελίδα **Preset security policies** με το **Standard protection** σε **On**.
 
 ## Βήμα 3: Ενεργοποίησε το Strict για τους στόχους υψηλού κινδύνου
 
