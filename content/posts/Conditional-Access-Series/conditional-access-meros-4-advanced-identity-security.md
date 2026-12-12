@@ -32,6 +32,7 @@ tags:
   - Microsoft 365 Security
 author: "Dimosthenis Atteia"
 description: "Advanced σενάρια Conditional Access: authentication strengths, token protection, risk-based πολιτικές, device-based access, BYOD, CAE και workload identities. Μέρος 4."
+seoDescription: "Advanced Conditional Access: authentication strengths, token protection, risk-based πολιτικές, device-based access, BYOD, CAE, workload identities. Μέρος 4."
 summary: "Στο τέταρτο μέρος της σειράς περνάς στα σενάρια που ξεχωρίζουν έναν έμπειρο μηχανικό ταυτότητας: phishing-resistant MFA και token protection απέναντι στο AiTM, risk-based πολιτικές με το Microsoft Entra ID Protection, πρόσβαση με βάση τη συσκευή, BYOD, session controls με Continuous Access Evaluation, και τι προστατεύει το Conditional Access στα workload identities."
 categories: ["Identity & Access"]
 series: ["Microsoft Entra Conditional Access"]

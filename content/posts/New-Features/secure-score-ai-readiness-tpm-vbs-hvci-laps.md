@@ -47,7 +47,7 @@ cover:
   relative: true
 ShowReadingTime: true
 ShowWordCount: true
-slug:
+slug: "secure-score-ai-readiness-tpm-vbs-hvci-laps"
 # Πλαίσιο «Last verified»: κάθε χαρακτηριστικό με τη φάση, την άδεια, την πηγή και την ημερομηνία ελέγχου
 verification:
   - feature: "Συστάσεις AI-Readiness στο Secure Score: TPM 2.0, VBS, HVCI, LAPS"

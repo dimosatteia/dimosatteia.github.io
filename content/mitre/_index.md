@@ -14,7 +14,7 @@ menu:
     weight: 19
 author: "Dimosthenis Atteia"
 description: "Ολόκληρο το ATT&CK Matrix for Enterprise v20.1 με τα Microsoft controls που αντιμετωπίζουν κάθε technique και sub-technique, και τα άρθρα του blog που την καλύπτουν."
-seoDescription: "MITRE ATT&CK Matrix for Enterprise με εξηγήσεις στα Ελληνικά, συνδεδεμένο με Microsoft Defender XDR, Entra, Purview και Azure: τι ανιχνεύεται, τι μειώνεται και τι μένει εκτός ορατότητας."
+seoDescription: "Το MITRE ATT&CK Matrix for Enterprise στα Ελληνικά, με Microsoft Defender XDR, Entra, Purview και Azure: τι ανιχνεύεται, τι μειώνεται, τι δεν φαίνεται."
 toolBlurb: "Όλο το ATT&CK Matrix for Enterprise v20.1 σε μία οθόνη. Πάτησε μια technique και δες ποια Microsoft controls την ανιχνεύουν ή μειώνουν την έκθεσή σου, πού τα βρίσκεις στο portal, τι μένει εκτός ορατότητας και ποια άρθρα του blog την καλύπτουν."
 keywords:
   - MITRE ATT&CK Microsoft
