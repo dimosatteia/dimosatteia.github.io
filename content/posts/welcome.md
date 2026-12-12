@@ -31,6 +31,8 @@ cover:
   caption: "Καλώς ήρθες στο Microsoft 365 Security Insights"
   relative: false
   hidden: true
+# MITRE ATT&CK®: ονόματα στο data/mitre.yaml
+mitre: ["M1017", "M1047"]
 ---
 
 Αν βρίσκεσαι εδώ, μάλλον διαχειρίζεσαι, ασφαλίζεις ή σχεδιάζεις περιβάλλοντα
