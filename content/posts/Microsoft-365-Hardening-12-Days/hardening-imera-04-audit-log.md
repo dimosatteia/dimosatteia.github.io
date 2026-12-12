@@ -70,8 +70,7 @@ mitre: ["M1047", "T1078.004", "T1070.008", "T1114.003"]
 
 Τρέξε την εντολή στο **Exchange Online PowerShell**. Στο Security & Compliance PowerShell η ίδια ιδιότητα δείχνει πάντα `False`, ακόμα και όταν το auditing είναι ενεργό.
 
-[![Η έξοδος του Get-AdminAuditLogConfig με UnifiedAuditLogIngestionEnabled True](/images/Hardening-12-Days/hardening-04-powershell-unified-audit-log-ingestion-enabled.webp)](/images/Hardening-12-Days/hardening-04-powershell-unified-audit-log-ingestion-enabled.webp)
-> 📷 **Εικόνα 1:** Η έξοδος του `Get-AdminAuditLogConfig` με `UnifiedAuditLogIngestionEnabled : True`.
+Τον ίδιο έλεγχο τον κάνεις και χωρίς PowerShell. Άνοιξε το [Microsoft Purview portal](https://purview.microsoft.com) και την κάρτα **Audit**. Αν δεν εμφανίζεται banner που σου προτείνει να ξεκινήσεις την καταγραφή, το auditing είναι ενεργό.
 
 ## Βήμα 2: Ενεργοποίησε το auditing, αν χρειάζεται
 
@@ -102,10 +101,22 @@ Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true
 
 ## Πώς ελέγχεις ότι δουλεύει
 
-Στο Purview, άνοιξε το **Audit → Search**, βάλε το τελευταίο 24ωρο και τον λογαριασμό σου στο **Users**, και πάτα **Search**. Πρέπει να δεις τις ενέργειές σου, π.χ. τα sign-ins ή τις αλλαγές πολιτικών των προηγούμενων ημερών.
+Κάνε μια δοκιμαστική αναζήτηση με τις δικές σου ενέργειες:
+
+1. Στο Purview, άνοιξε το **Audit** και τη σελίδα **Search**.
+2. Στο **Date and time range (UTC)**, βάλε **Start** τη χθεσινή ημερομηνία και **End** τη σημερινή.
+3. Στο **Users**, γράψε τον λογαριασμό σου και διάλεξέ τον από τη λίστα.
+4. Στο **Search name**, δώσε ένα όνομα, π.χ. `Έλεγχος audit log`, και πάτα **Search**.
+5. Η αναζήτηση δεν δείχνει αποτελέσματα αμέσως. Μπαίνει στη λίστα στο κάτω μέρος της σελίδας, πρώτα ως **Queued**, μετά ως **In progress**, και σε λίγα λεπτά ως **Completed**.
+6. Όταν δεις **Completed**, πάτα το όνομα της αναζήτησης. Ανοίγει η λίστα με τα αποτελέσματα.
+
+[![Μια αναζήτηση στο Audit του Microsoft Purview με κατάσταση Completed](/images/Hardening-12-Days/hardening-04-purview-audit-search-completed.webp)](/images/Hardening-12-Days/hardening-04-purview-audit-search-completed.webp)
+> 📷 **Εικόνα 1:** Η αναζήτηση στη λίστα με κατάσταση **Completed**. Τα αποτελέσματα ανοίγουν με κλικ στο όνομά της.
+
+Πρέπει να δεις τις ενέργειές σου, π.χ. τα sign-ins ή τις αλλαγές πολιτικών των προηγούμενων ημερών. Αν η λίστα είναι κενή, ενώ ξέρεις ότι έκανες αλλαγές, το auditing δεν καταγράφει και ξαναγυρνάς στο Βήμα 2.
 
 [![Τα αποτελέσματα μιας αναζήτησης στο Audit του Microsoft Purview](/images/Hardening-12-Days/hardening-04-purview-audit-search-results.webp)](/images/Hardening-12-Days/hardening-04-purview-audit-search-results.webp)
-> 📷 **Εικόνα 2:** Μια αναζήτηση στο **Audit** με αποτελέσματα από το τελευταίο 24ωρο.
+> 📷 **Εικόνα 2:** Τα αποτελέσματα της αναζήτησης για το τελευταίο 24ωρο.
 
 ## Σύνδεση με ΚΥΑ 1689/2025, NIS2, ISO 27001 και GDPR
 
@@ -115,7 +126,7 @@ Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true
 - **ISO/IEC 27001 [A.8.15](/iso-27001/#A-8-15):** logging.
 - **GDPR [33.1](/gdpr/#33-1):** γνωστοποίηση παραβίασης. Χωρίς audit log δεν μπορείς να πεις τι επηρεάστηκε.
 
-Τεκμήρια για τον ελεγκτή: η έξοδος του `Get-AdminAuditLogConfig` με ημερομηνία, ένα δείγμα αναζήτησης στο Audit, και η τεκμηριωμένη διάρκεια διατήρησης ανά κατηγορία χρηστών.
+Τεκμήρια για τον ελεγκτή: η έξοδος του `Get-AdminAuditLogConfig` ή screenshot της σελίδας **Audit** χωρίς banner, με ημερομηνία, ένα δείγμα αναζήτησης στο Audit, και η τεκμηριωμένη διάρκεια διατήρησης ανά κατηγορία χρηστών.
 
 **Αύριο, Ημέρα 5:** τα preset security policies του Defender for Office 365.
 
