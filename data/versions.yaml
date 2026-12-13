@@ -107,13 +107,15 @@ products:
     name: "Global Secure Access client για Windows"
     source: "https://learn.microsoft.com/en-us/entra/global-secure-access/reference-windows-client-release-history"
     releases:
-      - version: "2.35.136"
+      - version: "2.35.136 (preview)"
         date: "2026-11-16"
         delivery: manual
         summary: >-
-          Υποστήριξη Device Access για σενάρια pre-logon (preview). Το UI δείχνει πότε το
-          forwarding profile ρυθμίζει τον client να παίρνει μόνο agentic traffic. Περιλαμβάνει
-          βελτιώσεις μνήμης και διορθώσεις. Το κατεβάζεις από το Microsoft Entra admin center.
+          Preview έκδοση: η τελευταία GA παραμένει η 2.34.222, οπότε στην παραγωγή μένεις σε
+          αυτήν και τη δοκιμάζεις σε pilot συσκευές. Υποστήριξη Device Access για σενάρια
+          pre-logon (preview). Το UI δείχνει πότε το forwarding profile ρυθμίζει τον client να
+          παίρνει μόνο agentic traffic. Περιλαμβάνει βελτιώσεις μνήμης και διορθώσεις. Το
+          κατεβάζεις από το Microsoft Entra admin center.
       - version: "2.34.222"
         date: "2026-10-19"
         delivery: manual
@@ -205,9 +207,10 @@ products:
         summary: >-
           Security out-of-band update για 24H2, 25H2 και 26H2. Διορθώνει την ευπάθεια
           CVE-2026-105519 στο IIS, που επιτρέπει σε unauthenticated attacker να παρακάμψει
-          περιορισμούς πρόσβασης εφαρμογών. Εγκαθιστάς και το .NET Framework update της 08/12
-          για το CVE-2026-142748. Το known issue στο Bluetooth hands-free calling διορθώνεται
-          στο non-security OOB KB5143899 της 11/12.
+          περιορισμούς πρόσβασης εφαρμογών. Η Microsoft τη χαρακτηρίζει Critical και γνωρίζει
+          ενεργή εκμετάλλευση, οπότε το εγκαθιστάς αμέσως, πρώτα στους IIS servers που βλέπουν
+          στο internet. Εγκαθιστάς και το .NET Framework update της 08/12 για το CVE-2026-142748.
+          Το known issue στο Bluetooth hands-free calling διορθώνεται στο KB5143899 της 11/12.
       - version: "KB5135566 (builds 26300.10248, 26200.10248, 26100.10248)"
         date: "2026-12-08"
         delivery: wu-restart
@@ -231,6 +234,14 @@ products:
     name: "Windows 11: Hotpatch (Windows Autopatch)"
     source: "https://learn.microsoft.com/windows/release-health/windows11-release-information#windows-11-hotpatch-calendar"
     releases:
+      - version: "KB5143587 (builds 26300.10187, 26200.10187, 26100.10187)"
+        date: "2026-12-10"
+        delivery: hotpatch
+        summary: >-
+          Security out-of-band hotpatch για 24H2, 25H2 και 26H2, χωρίς restart. Διορθώνει την
+          ευπάθεια CVE-2026-105519 στο IIS, όπως το KB5143579, και περιέχει τις διορθώσεις του
+          KB5135659. Χρειάζεται εγκατεστημένο το baseline KB5127648 και έρχεται μόνο από
+          Windows Update, όχι από WSUS ή το Microsoft Update Catalog.
       - version: "KB5135659 (builds 26300.10185, 26200.10185, 26100.10185)"
         date: "2026-12-08"
         delivery: hotpatch
