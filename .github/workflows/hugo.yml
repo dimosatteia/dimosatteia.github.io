@@ -65,6 +65,18 @@ jobs:
             --minify \
             --baseURL "${{ steps.pages.outputs.base_url }}/"
 
+      # Tailwind CSS: παράγεται εδώ, μία φορά ανά build, αντί για το Play CDN στον browser.
+      # Διαβάζει τις κλάσεις από τις έτοιμες σελίδες στο public/ (ρύθμιση: tailwind.config.js).
+      - name: Build Tailwind CSS
+        env:
+          TAILWIND_VERSION: "3.4.17"
+        run: |
+          wget -q -O ${{ runner.temp }}/tailwindcss \
+            https://github.com/tailwindlabs/tailwindcss/releases/download/v${TAILWIND_VERSION}/tailwindcss-linux-x64
+          chmod +x ${{ runner.temp }}/tailwindcss
+          ${{ runner.temp }}/tailwindcss -c tailwind.config.js -i tailwind.input.css -o public/css/tailwind.css --minify
+          test -s public/css/tailwind.css
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
