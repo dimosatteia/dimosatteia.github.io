@@ -7,6 +7,11 @@
     
     {{ partial "seo-meta.html" . }}
     
+    {{- /* Tailwind: στο production φορτώνεται το έτοιμο CSS που παράγει το GitHub Actions κατά το build (tailwind.config.js).
+          Στο hugo server (τοπικά) μένει το Play CDN, ώστε κάθε νέα κλάση να φαίνεται αμέσως. Το theme παρακάτω πρέπει να μένει ίδιο με το tailwind.config.js. */}}
+    {{- if hugo.IsProduction }}
+    <link rel="stylesheet" href="{{ "css/tailwind.css" | relURL }}?v={{ now.Unix }}">
+    {{- else }}
     <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
     <script>
         tailwind.config = {
@@ -41,6 +46,7 @@
             }
         }
     </script>
+    {{- end }}
     <style>
         body { background-color: #020617; color: #cbd5e1; }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -234,4 +240,4 @@
             window.addEventListener("resize", function () { if (window.innerWidth >= 768) set(false); });
         })();
         </script>
-    </header>
+    </header>
