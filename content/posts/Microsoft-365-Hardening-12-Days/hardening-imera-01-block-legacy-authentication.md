@@ -4,7 +4,7 @@ seoTitle: "Hardening Ημέρα 1: Block legacy authentication"
 slug: "hardening-imera-01-block-legacy-authentication"
 date: 2026-12-13T08:00:00+02:00
 lastmod: 2026-12-13T08:00:00+02:00
-draft: true
+draft: false
 # Πρώτο στα «Πρόσφατα Άρθρα» την ημέρα του (το τεύχος 50 έχει -16· τα μονά νούμερα μένουν για άλλα άρθρα της ίδιας περιόδου)
 weight: -18
 keywords:
@@ -39,7 +39,7 @@ verification:
     status: "Generally Available"
     license: "Microsoft Entra ID P1"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-legacy-authentication"
-    verified: 2026-12-11
+    verified: 2026-12-13
 # MITRE ATT&CK®: ονόματα στο data/mitre.yaml
 mitre: ["T1110.003", "T1078.004", "M1032", "M1054"]
 ---
@@ -126,4 +126,4 @@ mitre: ["T1110.003", "T1078.004", "M1032", "M1054"]
 
 Επιπλέον πηγές: [Microsoft-managed Conditional Access policies](https://learn.microsoft.com/en-us/entra/identity/conditional-access/managed-policies) · [Conditional Access insights and reporting](https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-conditional-access-insights-reporting) · [Set up multifactor authentication for Microsoft 365](https://learn.microsoft.com/en-us/microsoft-365/admin/security-and-compliance/set-up-multi-factor-authentication).
 
-Τελευταίος έλεγχος στοιχείων: 11 Δεκ 2026.
+Τελευταίος έλεγχος στοιχείων: 13 Δεκ 2026.
