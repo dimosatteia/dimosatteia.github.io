@@ -8,13 +8,10 @@
     {{ partial "seo-meta.html" . }}
     
     {{- /* Tailwind: στο production φορτώνεται το έτοιμο CSS που παράγει το GitHub Actions κατά το build (tailwind.config.js).
-          Στο hugo server (τοπικά) μένει το Play CDN, ώστε κάθε νέα κλάση να φαίνεται αμέσως. Το theme παρακάτω πρέπει να μένει ίδιο με το tailwind.config.js. */}}
-    {{- if hugo.IsProduction }}
-    <link rel="stylesheet" href="{{ "css/tailwind.css" | relURL }}?v={{ now.Unix }}">
-    {{- else }}
-    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+          Αν το tailwind.css φτάσει κενό ή δεν φορτώσει (π.χ. πρόβλημα του GitHub Pages), φορτώνεται αυτόματα το Play CDN ως εφεδρεία.
+          Στο hugo server (τοπικά) φορτώνεται πάντα το Play CDN. Το __twConfig πρέπει να μένει ίδιο με το tailwind.config.js. */}}
     <script>
-        tailwind.config = {
+        window.__twConfig = {
             darkMode: 'class',
             theme: {
                 extend: {
@@ -44,8 +41,24 @@
                     }
                 }
             }
-        }
+        };
     </script>
+    {{- if hugo.IsProduction }}
+    <link rel="stylesheet" id="tw-css" href="{{ "css/tailwind.css" | relURL }}?v={{ now.Unix }}">
+    <script>
+        (function () {
+            var l = document.getElementById("tw-css"), n = 0;
+            try { n = l.sheet ? l.sheet.cssRules.length : 0; } catch (e) { n = 1; }
+            if (n > 0) return;
+            var s = document.createElement("script");
+            s.src = "https://cdn.tailwindcss.com/3.4.17?plugins=typography";
+            s.onload = function () { tailwind.config = window.__twConfig; };
+            document.head.appendChild(s);
+        })();
+    </script>
+    {{- else }}
+    <script src="https://cdn.tailwindcss.com/3.4.17?plugins=typography"></script>
+    <script>tailwind.config = window.__twConfig;</script>
     {{- end }}
     <style>
         body { background-color: #020617; color: #cbd5e1; }
@@ -240,4 +253,4 @@
             window.addEventListener("resize", function () { if (window.innerWidth >= 768) set(false); });
         })();
         </script>
-    </header>
+    </header>
