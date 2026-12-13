@@ -32,7 +32,8 @@
   <div class="ca-soon-body">
     {{/* Badge με ενσωματωμένη αντίστροφη μέτρηση ως τη Δευτέρα 14/12/2026 10:00 ώρα Ελλάδας (EET, UTC+2) */}}
     <span class="ca-soon-badge">Το 5ο μέρος έρχεται τη Δευτέρα 14/12/2026<span class="ca-countdown" id="ca-countdown" data-target="2026-12-14T10:00:00+02:00" role="timer" aria-live="off" aria-label="Αντίστροφη μέτρηση ως τη Δευτέρα 14/12/2026 10:00"><span class="ca-cd-unit"><b id="ca-cd-d">--</b><small>ημ.</small></span> <span class="ca-cd-unit"><b id="ca-cd-h">--</b><small>ώρ.</small></span> <span class="ca-cd-unit"><b id="ca-cd-m">--</b><small>λεπ.</small></span> <span class="ca-cd-unit"><b id="ca-cd-s">--</b><small>δευτ.</small></span></span></span>
-    <h2 id="ca-soon-title" class="ca-soon-title">Microsoft Entra Conditional Access: Ο Πλήρης Οδηγός</h2>
+    {{- $series := site.GetPage "/series/microsoft-entra-conditional-access" }}
+    <h2 id="ca-soon-title" class="ca-soon-title">{{ with $series }}<a href="{{ .RelPermalink }}">Microsoft Entra Conditional Access: Ο Πλήρης Οδηγός</a>{{ else }}Microsoft Entra Conditional Access: Ο Πλήρης Οδηγός{{ end }}</h2>
     <p class="ca-soon-text">
       Από τις βασικές αρχές στο Enterprise Zero Trust. Μια νέα σειρά 6 άρθρων
       για το «φανάρι» που αποφασίζει σε κάθε sign-in: Allow, MFA ή Block.
@@ -130,6 +131,8 @@
     font-weight: 700;
     color: #f1f5f9;
   }
+  .ca-soon-title a { color: inherit; text-decoration: none; transition: color .15s cubic-bezier(.4,0,.2,1); }
+  .ca-soon-title a:hover { color: #60a5fa; }
   .ca-soon-text {
     margin: 0 0 14px;
     font-size: 0.92rem;
