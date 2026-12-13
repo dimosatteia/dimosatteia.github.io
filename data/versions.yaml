@@ -3,7 +3,7 @@
 # date: yyyy-mm-dd (για ταξινόμηση). Κενό όταν η Microsoft δεν δίνει ημερομηνία.
 # delivery: auto (αυτόματη ενημέρωση) | wu-restart (Windows Update, με restart) | hotpatch (Windows Update, χωρίς restart) | manual (μόνο χειροκίνητη λήψη) | mixed (λήψη, auto-upgrade μόνο σε επιλεγμένες εκδόσεις) | gallery (PowerShell Gallery) | portal (νέα έκδοση στο admin center)
 # date: πλήρης (yyyy-mm-dd), μόνο μήνας (yyyy-mm) ή κενό
-# Last verified: 07/12/2026
+# Last verified: 13/12/2026
 
 categories:
   - id: agents
@@ -107,6 +107,13 @@ products:
     name: "Global Secure Access client για Windows"
     source: "https://learn.microsoft.com/en-us/entra/global-secure-access/reference-windows-client-release-history"
     releases:
+      - version: "2.35.136"
+        date: "2026-11-16"
+        delivery: manual
+        summary: >-
+          Υποστήριξη Device Access για σενάρια pre-logon (preview). Το UI δείχνει πότε το
+          forwarding profile ρυθμίζει τον client να παίρνει μόνο agentic traffic. Περιλαμβάνει
+          βελτιώσεις μνήμης και διορθώσεις. Το κατεβάζεις από το Microsoft Entra admin center.
       - version: "2.34.222"
         date: "2026-10-19"
         delivery: manual
@@ -192,6 +199,24 @@ products:
     name: "Windows 11 24H2, 25H2, 26H2: μηνιαίο security update"
     source: "https://support.microsoft.com/en-us/servicing/os/windows-11/2026/09/windows-11-version-26h2-update-history"
     releases:
+      - version: "KB5143579 (builds 26300.10251, 26200.10251, 26100.10251)"
+        date: "2026-12-10"
+        delivery: wu-restart
+        summary: >-
+          Security out-of-band update για 24H2, 25H2 και 26H2. Διορθώνει την ευπάθεια
+          CVE-2026-105519 στο IIS, που επιτρέπει σε unauthenticated attacker να παρακάμψει
+          περιορισμούς πρόσβασης εφαρμογών. Εγκαθιστάς και το .NET Framework update της 08/12
+          για το CVE-2026-142748. Το known issue στο Bluetooth hands-free calling διορθώνεται
+          στο non-security OOB KB5143899 της 11/12.
+      - version: "KB5135566 (builds 26300.10248, 26200.10248, 26100.10248)"
+        date: "2026-12-08"
+        delivery: wu-restart
+        summary: >-
+          Το security update του Patch Tuesday Δεκεμβρίου. Κάνει αυστηρότερα τα constrained
+          PowerShell remoting endpoints (JEA, App Control for Business): εντολές στο ίδιο session
+          μπορεί να αποτύχουν με «Creation of nested pipelines is not supported». Τα build
+          revisions έχουν πλέον πέντε ψηφία, οπότε ελέγχεις compliance policies, filters και
+          scripts που θεωρούν το 9999 μέγιστο. Δεν θα βγει preview update τον Δεκέμβριο.
       - version: "KB5132061 (builds 26300.9974, 26200.9974, 26100.9974)"
         date: "2026-11-10"
         delivery: wu-restart
@@ -200,19 +225,21 @@ products:
           message signing για μη ανώνυμες συνδέσεις. Κάνει αυστηρότερο τον έλεγχο UTF-8 στην
           υπογραφή PowerShell scripts: αν ένα υπογεγραμμένο script αποτύχει, το αποθηκεύεις ως
           UTF-8 με BOM και το υπογράφεις ξανά. Στην 24H2 αφορά μόνο Enterprise και Education.
-      - version: "KB5127648 (builds 26300.9711, 26200.9711, 26100.9711)"
-        date: "2026-10-13"
-        delivery: wu-restart
-        summary: >-
-          Αλλάζει την προεπιλογή του NTLMv1 SSO σε Enforce, που μπορεί να επηρεάσει Wi-Fi,
-          Ethernet και VPN με MS-CHAPv2 σε συσκευές χωρίς Credential Guard. Ήταν το τελευταίο
-          μηνιαίο security update για 24H2 Home και Pro.
 
   - id: windows11-hotpatch
     category: windows
     name: "Windows 11: Hotpatch (Windows Autopatch)"
     source: "https://learn.microsoft.com/windows/release-health/windows11-release-information#windows-11-hotpatch-calendar"
     releases:
+      - version: "KB5135659 (builds 26300.10185, 26200.10185, 26100.10185)"
+        date: "2026-12-08"
+        delivery: hotpatch
+        summary: >-
+          Τα security fixes του Δεκεμβρίου χωρίς restart, για 24H2, 25H2 και 26H2. Χρειάζεται
+          εγκατεστημένο το baseline KB5127648 του Οκτωβρίου και έρχεται μόνο από Windows Update,
+          όχι από WSUS ή το Microsoft Update Catalog. Known issue: εφαρμογές που φορτώνουν το
+          32-bit msi.dll, όπως το Outlook, μπορεί να αποτυγχάνουν με σφάλμα 0xC0000099. Το
+          workaround είναι η τιμή 2000 στο registry value HotPatchTableSize και restart.
       - version: "KB5132043 (builds 26300.9911, 26200.9911, 26100.9911)"
         date: "2026-11-10"
         delivery: hotpatch
