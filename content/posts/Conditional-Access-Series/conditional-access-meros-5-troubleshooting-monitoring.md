@@ -1,10 +1,13 @@
 ---
 title: "Microsoft Entra Conditional Access Μέρος 5: Troubleshooting και monitoring, πώς αποδεικνύεις τι συνέβη σε ένα sign-in"
 seoTitle: "Conditional Access Μέρος 5: troubleshooting και monitoring"
-# Προσωρινή ημερομηνία: αλλάζει στην πραγματική ημερομηνία δημοσίευσης
-date: 2026-10-19T13:00:00+03:00
-lastmod: 2026-10-19T13:00:00+03:00
-draft: true
+slug: conditional-access-meros-5-troubleshooting-monitoring
+date: 2026-12-14T10:00:00+02:00
+lastmod: 2026-12-14T10:00:00+02:00
+draft: false
+# Εμφανίζεται ως «Νέο άρθρο» στην αρχική και πρώτο στα «Πρόσφατα Άρθρα» (weight -22: πάνω από την Ημέρα 2 του hardening, που έχει -20)
+homeHighlight: true
+weight: -22
 keywords:
   - Conditional Access report-only
   - Conditional Access What If tool
@@ -46,42 +49,42 @@ verification:
     status: "Generally Available"
     license: "Microsoft Entra ID P1"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-report-only"
-    verified: 2026-10-19
+    verified: 2026-12-14
   - feature: "Policy impact"
     status: "Public Preview"
     license: "Microsoft Entra ID P1"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-report-only"
-    verified: 2026-10-19
+    verified: 2026-12-14
   - feature: "What If tool και What If evaluation API"
     status: "Generally Available"
     license: "Microsoft Entra ID P1"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/what-if-tool"
-    verified: 2026-10-19
+    verified: 2026-12-14
   - feature: "What If για agent identities"
     status: "Public Preview"
     license: "Microsoft Entra ID P1"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/what-if-tool"
-    verified: 2026-10-19
+    verified: 2026-12-14
   - feature: "Sign-in logs, policy details, audience reporting"
     status: "Generally Available"
     license: "Microsoft Entra ID P1"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/troubleshoot-conditional-access"
-    verified: 2026-10-19
+    verified: 2026-12-14
   - feature: "Conditional Access Insights and Reporting workbook"
     status: "Generally Available"
     license: "Microsoft Entra ID P1 και Log Analytics workspace"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-conditional-access-insights-reporting"
-    verified: 2026-10-19
+    verified: 2026-12-14
   - feature: "Audit logs για αλλαγές πολιτικών (30 ημέρες, ή περισσότερο με diagnostic settings)"
     status: "Generally Available"
     license: "Microsoft Entra ID P1"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/troubleshoot-policy-changes-audit-log"
-    verified: 2026-10-19
+    verified: 2026-12-14
   - feature: "Microsoft Graph PowerShell (Get-MgIdentityConditionalAccessPolicy)"
     status: "Generally Available"
     license: "Microsoft Entra ID P1"
     source: "https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/get-mgidentityconditionalaccesspolicy"
-    verified: 2026-10-19
+    verified: 2026-12-14
 # MITRE ATT&CK®: ονόματα στο data/mitre.yaml
 mitre: ["T1078.004", "M1047"]
 ---
