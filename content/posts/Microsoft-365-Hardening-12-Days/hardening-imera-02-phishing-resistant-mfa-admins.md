@@ -4,7 +4,7 @@ seoTitle: "Hardening Ημέρα 2: Phishing-resistant MFA για admins"
 slug: "hardening-imera-02-phishing-resistant-mfa-admins"
 date: 2026-12-14T08:00:00+02:00
 lastmod: 2026-12-14T08:00:00+02:00
-draft: true
+draft: false
 weight: -20
 keywords:
   - phishing-resistant MFA administrators
@@ -37,7 +37,7 @@ verification:
     status: "Generally Available"
     license: "Microsoft Entra ID P1"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-admin-phish-resistant-mfa"
-    verified: 2026-12-11
+    verified: 2026-12-14
 mitre: ["T1557", "T1539", "T1566.002", "T1078.004", "M1032", "M1026"]
 ---
 
@@ -107,4 +107,4 @@ mitre: ["T1557", "T1539", "T1566.002", "T1078.004", "M1032", "M1026"]
 
 Επιπλέον πηγές: [Require MFA for administrators](https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-old-require-mfa-admin) · [Prerequisite work for Zero Trust identity and device access policies](https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-identity-device-access-policies-prerequisite).
 
-Τελευταίος έλεγχος στοιχείων: 11 Δεκ 2026.
+Τελευταίος έλεγχος στοιχείων: 14 Δεκ 2026.
