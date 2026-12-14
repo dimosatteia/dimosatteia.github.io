@@ -1,6 +1,6 @@
 {
-  "name": "MyWebSite",
-  "short_name": "MySite",
+  "name": "thecybersec.gr: Microsoft 365 Security Insights",
+  "short_name": "thecybersec",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
@@ -16,6 +16,7 @@
     }
   ],
   "theme_color": "#ffffff",
-  "background_color": "#ffffff",
-  "display": "standalone"
+  "background_color": "#F6FAFD",
+  "display": "standalone",
+  "start_url": "/"
 }
