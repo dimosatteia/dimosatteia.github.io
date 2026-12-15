@@ -5,6 +5,7 @@ slug: "hardening-imera-03-user-consent-apps"
 date: 2026-12-15T08:00:00+02:00
 lastmod: 2026-12-15T08:00:00+02:00
 draft: false
+homeHighlight: true
 weight: -22
 keywords:
   - user consent settings Microsoft Entra
