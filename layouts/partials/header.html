@@ -76,8 +76,10 @@
             background: rgba(15, 23, 42, 0.6);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid #1e293b;
         }
+        /* Το border μπαίνει με :where (μηδενική εξειδίκευση), ώστε κλάσεις Tailwind όπως border-l-4 border-l-blue-500 να υπερισχύουν
+           και στο production, όπου το tailwind.css φορτώνεται πριν από αυτό το <style> (τοπικά το Play CDN φορτώνεται μετά). */
+        :where(.glass-card) { border: 1px solid #1e293b; }
         html, body { overflow-x: clip; }
     </style>
 
