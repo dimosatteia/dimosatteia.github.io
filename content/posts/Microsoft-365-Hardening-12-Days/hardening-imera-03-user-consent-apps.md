@@ -4,7 +4,7 @@ seoTitle: "Hardening Ημέρα 3: User consent και admin consent workflow"
 slug: "hardening-imera-03-user-consent-apps"
 date: 2026-12-15T08:00:00+02:00
 lastmod: 2026-12-15T08:00:00+02:00
-draft: true
+draft: false
 weight: -22
 keywords:
   - user consent settings Microsoft Entra
@@ -37,12 +37,12 @@ verification:
     status: "Generally Available"
     license: "Δεν αναφέρεται"
     source: "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent"
-    verified: 2026-12-11
+    verified: 2026-12-15
   - feature: "Admin consent workflow"
     status: "Generally Available"
     license: "Δεν αναφέρεται"
     source: "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-admin-consent-workflow"
-    verified: 2026-12-11
+    verified: 2026-12-15
 mitre: ["T1528", "T1550.001", "T1566.002", "M1054"]
 ---
 
@@ -102,7 +102,7 @@ mitre: ["T1528", "T1550.001", "T1566.002", "M1054"]
 
 ## Πώς ελέγχεις ότι δουλεύει
 
-Με έναν λογαριασμό δοκιμής, προσπάθησε να συνδεθείς σε μια εφαρμογή τρίτου που ζητά πρόσβαση στο mailbox. Αντί για **Accept**, πρέπει να δεις μήνυμα ότι χρειάζεται έγκριση διαχειριστή και κουμπί για να στείλεις αίτημα. Το αίτημα εμφανίζεται στο **Entra ID → Enterprise apps → Admin consent requests**, όπου το εγκρίνεις ή το απορρίπτεις.
+Με έναν λογαριασμό δοκιμής, προσπάθησε να συνδεθείς σε μια εφαρμογή τρίτου που ζητά πρόσβαση στο mailbox. Αντί για **Accept**, πρέπει να δεις μήνυμα ότι χρειάζεται έγκριση διαχειριστή και κουμπί για να στείλεις αίτημα. Το αίτημα εμφανίζεται στο **Entra ID → Enterprise apps → Activity → Admin consent requests**, στην καρτέλα **My Pending**, όπου το εγκρίνεις ή το απορρίπτεις. Η καρτέλα **All (Preview)** δείχνει μόνο το ιστορικό.
 
 ## Σύνδεση με ΚΥΑ 1689/2025, NIS2, ISO 27001 και GDPR
 
@@ -122,6 +122,6 @@ mitre: ["T1528", "T1550.001", "T1566.002", "M1054"]
 
 {{< verification >}}
 
-Επιπλέον πηγές: [Overview of user and admin consent](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/user-admin-consent-overview) · [Protect against consent phishing](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/protect-against-consent-phishing) · [Configure permission classifications](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-permission-classifications).
+Επιπλέον πηγές: [Overview of user and admin consent](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/user-admin-consent-overview) · [Protect against consent phishing](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/protect-against-consent-phishing) · [Configure permission classifications](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-permission-classifications) · [Review admin consent requests](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/review-admin-consent-requests).
 
-Τελευταίος έλεγχος στοιχείων: 11 Δεκ 2026.
+Τελευταίος έλεγχος στοιχείων: 15 Δεκ 2026.
