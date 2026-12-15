@@ -5,6 +5,7 @@ slug: "hardening-imera-08-asr-rule-block"
 date: 2026-12-20T08:00:00+02:00
 lastmod: 2026-12-20T08:00:00+02:00
 draft: true
+homeHighlight: true
 weight: -32
 keywords:
   - attack surface reduction rules

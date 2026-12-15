@@ -5,6 +5,7 @@ slug: "hardening-imera-11-device-discovery"
 date: 2026-12-23T08:00:00+02:00
 lastmod: 2026-12-23T08:00:00+02:00
 draft: true
+homeHighlight: true
 weight: -38
 keywords:
   - device discovery Defender for Endpoint

@@ -5,6 +5,7 @@ slug: "hardening-imera-07-attack-simulation-courier"
 date: 2026-12-19T08:00:00+02:00
 lastmod: 2026-12-19T08:00:00+02:00
 draft: true
+homeHighlight: true
 weight: -30
 keywords:
   - Attack simulation training

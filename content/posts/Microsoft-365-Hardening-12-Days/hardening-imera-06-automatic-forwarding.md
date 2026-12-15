@@ -5,6 +5,7 @@ slug: "hardening-imera-06-automatic-forwarding"
 date: 2026-12-18T08:00:00+02:00
 lastmod: 2026-12-18T08:00:00+02:00
 draft: true
+homeHighlight: true
 weight: -28
 keywords:
   - automatic external email forwarding

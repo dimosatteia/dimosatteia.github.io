@@ -5,6 +5,7 @@ slug: "hardening-imera-12-break-glass"
 date: 2026-12-24T08:00:00+02:00
 lastmod: 2026-12-24T08:00:00+02:00
 draft: true
+homeHighlight: true
 weight: -40
 keywords:
   - emergency access accounts

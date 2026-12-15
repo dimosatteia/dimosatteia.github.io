@@ -5,6 +5,7 @@ slug: "hardening-imera-05-preset-security-policies"
 date: 2026-12-17T08:00:00+02:00
 lastmod: 2026-12-17T08:00:00+02:00
 draft: true
+homeHighlight: true
 weight: -26
 keywords:
   - preset security policies

@@ -5,6 +5,7 @@ slug: "hardening-imera-04-audit-log"
 date: 2026-12-16T08:00:00+02:00
 lastmod: 2026-12-16T08:00:00+02:00
 draft: true
+homeHighlight: true
 weight: -24
 keywords:
   - Microsoft Purview Audit
