@@ -5,6 +5,7 @@ slug: "hardening-imera-09-tamper-protection"
 date: 2026-12-21T08:00:00+02:00
 lastmod: 2026-12-21T08:00:00+02:00
 draft: true
+homeHighlight: true
 weight: -34
 keywords:
   - tamper protection

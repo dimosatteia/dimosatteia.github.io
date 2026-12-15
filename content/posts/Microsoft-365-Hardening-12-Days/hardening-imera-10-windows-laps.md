@@ -5,6 +5,7 @@ slug: "hardening-imera-10-windows-laps"
 date: 2026-12-22T08:00:00+02:00
 lastmod: 2026-12-22T08:00:00+02:00
 draft: true
+homeHighlight: true
 weight: -36
 keywords:
   - Windows LAPS
