@@ -4,7 +4,7 @@ seoTitle: "Hardening Ημέρα 4: Microsoft Purview Audit ενεργό"
 slug: "hardening-imera-04-audit-log"
 date: 2026-12-16T08:00:00+02:00
 lastmod: 2026-12-16T08:00:00+02:00
-draft: true
+draft: false
 homeHighlight: true
 weight: -24
 keywords:
@@ -36,9 +36,9 @@ cover:
 verification:
   - feature: "Microsoft Purview Audit (Standard): unified audit log"
     status: "Generally Available"
-    license: "Audit (Standard) στις συνδρομές Microsoft 365 και Office 365· διατήρηση 180 ημερών, 1 έτος για Entra ID, Exchange και SharePoint με E5"
+    license: "Audit (Standard) στις συνδρομές Microsoft 365 και Office 365· διατήρηση 180 ημερών, 1 έτος για Entra ID, Exchange, SharePoint και OneDrive με E5"
     source: "https://learn.microsoft.com/en-us/purview/audit-log-enable-disable"
-    verified: 2026-12-11
+    verified: 2026-12-16
 mitre: ["M1047", "T1078.004", "T1070.008", "T1114.003"]
 ---
 
@@ -95,7 +95,7 @@ Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true
 
 | Άδεια χρήστη | Διατήρηση από προεπιλογή |
 |---|---|
-| Office 365 E5 ή Microsoft 365 E5 (ή Purview Suite, ή E5 eDiscovery and Audit add-on) | 1 έτος για Entra ID, Exchange και SharePoint. Με audit log retention policies, έως 1 έτος και για άλλες υπηρεσίες |
+| Office 365 E5 ή Microsoft 365 E5 (ή Purview Suite, ή E5 eDiscovery and Audit add-on) | 1 έτος για Entra ID, Exchange, SharePoint και OneDrive. Με audit log retention policies, έως 1 έτος και για άλλες υπηρεσίες |
 | Κάθε άλλη άδεια Office 365 ή Microsoft 365 | 180 ημέρες |
 
 Αν η πολιτική σου για τα logs ζητά περισσότερο από 180 ημέρες και δεν έχεις E5, χρειάζεσαι άλλη λύση, π.χ. εξαγωγή σε SIEM. Γράψ' το στο μητρώο κινδύνων.
@@ -139,4 +139,4 @@ Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true
 
 Επιπλέον πηγές: [Search the audit log](https://learn.microsoft.com/en-us/purview/audit-search) · [Manage audit log retention policies](https://learn.microsoft.com/en-us/purview/audit-log-retention-policies).
 
-Τελευταίος έλεγχος στοιχείων: 11 Δεκ 2026.
+Τελευταίος έλεγχος στοιχείων: 16 Δεκ 2026.
