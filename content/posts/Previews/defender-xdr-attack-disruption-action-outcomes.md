@@ -122,6 +122,6 @@ DisruptionAndResponseEvents
 
 {{< verification >}}
 
-Επιπλέον πηγές: [Details and results of an automatic attack disruption action](https://learn.microsoft.com/en-us/defender-xdr/autoad-results) · [What's new in Microsoft Defender XDR](https://learn.microsoft.com/en-us/defender-xdr/whats-new). Η εικόνα του άρθρου είναι από τη σελίδα Details and results of an automatic attack disruption action και δείχνει την καρτέλα Activities, όχι τον πίνακα του advanced hunting. Το αρχείο mc.merill.net δεν ήταν προσβάσιμο σε αυτόν τον έλεγχο, οπότε δεν αναφέρεται ανακοίνωση του Message Center. Το θέμα πρωτοεμφανίστηκε στο [Microsoft 365 Security: τι άλλαξε (εβδομάδα 51/2026)](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w51/).
+Επιπλέον πηγές: [Details and results of an automatic attack disruption action](https://learn.microsoft.com/en-us/defender-xdr/autoad-results) · [What's new in Microsoft Defender XDR](https://learn.microsoft.com/en-us/defender-xdr/whats-new). Η εικόνα του άρθρου είναι από τη σελίδα Details and results of an automatic attack disruption action και δείχνει την καρτέλα Activities, όχι τον πίνακα του advanced hunting. Στο αρχείο mc.merill.net δεν βρέθηκε ανακοίνωση του Message Center για αυτή την αλλαγή, από τις 11 έως τις 16 Δεκεμβρίου 2026. Το θέμα πρωτοεμφανίστηκε στο [Microsoft 365 Security: τι άλλαξε (εβδομάδα 51/2026)](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w51/).
 
 Τελευταίος έλεγχος στοιχείων: 17 Δεκ 2026.
