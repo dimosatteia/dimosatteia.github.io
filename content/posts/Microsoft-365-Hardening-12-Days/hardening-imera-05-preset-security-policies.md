@@ -4,7 +4,7 @@ seoTitle: "Hardening Ημέρα 5: Standard και Strict preset policies"
 slug: "hardening-imera-05-preset-security-policies"
 date: 2026-12-17T08:00:00+02:00
 lastmod: 2026-12-17T08:00:00+02:00
-draft: true
+draft: false
 homeHighlight: true
 weight: -26
 keywords:
@@ -38,7 +38,7 @@ verification:
     status: "Generally Available"
     license: "Exchange Online Protection σε όλα τα cloud mailboxes· Defender for Office 365 Plan 1 ή ανώτερο για Safe Links, Safe Attachments και impersonation protection"
     source: "https://learn.microsoft.com/en-us/defender-office-365/preset-security-policies"
-    verified: 2026-12-11
+    verified: 2026-12-17
 mitre: ["T1566.001", "T1566.002", "T1684.001", "M1049", "M1021", "M1054"]
 ---
 
@@ -68,9 +68,11 @@ mitre: ["T1566.001", "T1566.002", "T1684.001", "M1049", "M1021", "M1054"]
 2. Στο **Standard protection**, γύρισε τον διακόπτη σε **On** και πάτα **Manage protection settings**.
 3. Στη σελίδα **Apply Exchange Online Protection**, διάλεξε **All recipients**. Πάτα **Next**.
 4. Στη σελίδα **Apply Defender for Office 365 protection**, διάλεξε επίσης **All recipients**. Πάτα **Next**.
-5. Στο **Impersonation protection**, πρόσθεσε τα email της διοίκησης και τα domains της εταιρείας και των βασικών συνεργατών σου. Πάτα **Next**.
-6. Στο **Add trusted email addresses and domains to not flag as impersonation**, πρόσθεσε μόνο όσους αποστολείς χρειάζεται. Πάτα **Next**.
-7. Έλεγξε τις ρυθμίσεις και πάτα **Confirm**.
+5. Στη σελίδα **Impersonation protection**, πάτα **Next**.
+6. Στη σελίδα **Add email addresses to flag when impersonated by attackers**, πρόσθεσε τα email της διοίκησης. Πάτα **Next**.
+7. Στη σελίδα **Add domains to flag when impersonated by attackers**, πρόσθεσε τα domains της εταιρείας και των βασικών συνεργατών σου. Πάτα **Next**.
+8. Στη σελίδα **Add trusted email addresses and domains to not flag as impersonation**, πρόσθεσε μόνο όσους αποστολείς χρειάζεται. Πάτα **Next**.
+9. Στη σελίδα **Review and confirm your changes**, έλεγξε τις ρυθμίσεις και πάτα **Confirm**.
 
 ## Βήμα 3: Ενεργοποίησε το Strict για τους στόχους υψηλού κινδύνου
 
@@ -104,4 +106,4 @@ mitre: ["T1566.001", "T1566.002", "T1684.001", "M1049", "M1021", "M1054"]
 
 Επιπλέον πηγές: [Set up steps for the Standard or Strict preset security policies](https://learn.microsoft.com/en-us/defender-office-365/step-by-step-guides/ensuring-you-always-have-the-optimal-security-controls-with-preset-security-policies) · [Recommended email and collaboration threat policy settings](https://learn.microsoft.com/en-us/defender-office-365/recommended-settings-for-eop-and-office365) · [Configuration analyzer](https://learn.microsoft.com/en-us/defender-office-365/configuration-analyzer-for-security-policies).
 
-Τελευταίος έλεγχος στοιχείων: 11 Δεκ 2026.
+Τελευταίος έλεγχος στοιχείων: 17 Δεκ 2026.
