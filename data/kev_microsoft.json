@@ -3,20 +3,20 @@
  "catalog": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?f%5B0%5D=vendor_project%3A822",
  "license": "CC0 1.0",
  "catalogVersion": "2026.12.16",
- "dateReleased": "2026-12-16T17:50:52.8355Z",
- "generated": "2026-12-17T00:01:58Z",
- "totalAll": 1849,
- "totalMicrosoft": 395,
+ "dateReleased": "2026-12-16T20:17:57.528Z",
+ "generated": "2026-12-17T12:59:06Z",
+ "totalAll": 1850,
+ "totalMicrosoft": 396,
  "ransomwareKnown": 118,
- "added30": 4,
- "added90": 7,
- "addedThisYear": 45,
+ "added30": 5,
+ "added90": 8,
+ "addedThisYear": 46,
  "cvssSource": "https://github.com/CVEProject/cvelistV5",
- "withCvss": 395,
+ "withCvss": 396,
  "products": [
   {
    "name": "Windows",
-   "count": 176
+   "count": 177
   },
   {
    "name": "Internet Explorer",
@@ -304,6 +304,26 @@
   }
  ],
  "items": [
+  {
+   "cve": "CVE-2026-145705",
+   "product": "Windows",
+   "name": "Microsoft Windows Out-of-bounds Read Vulnerability",
+   "added": "2026-12-16",
+   "due": "2026-12-19",
+   "ransomware": false,
+   "desc": "Microsoft Windows contains an out-of-bounds read vulnerability in HTTP.sys that allows an unauthenticated remote attacker to disclose sensitive memory by sending crafted HTTP requests.",
+   "cwes": [
+    "CWE-125"
+   ],
+   "msrc": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
+   "cvss": {
+    "v": "3.1",
+    "score": 7.5,
+    "sev": "HIGH",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N/E:U/RL:O/RC:C",
+    "by": "CNA"
+   }
+  },
   {
    "cve": "CVE-2026-105519",
    "product": "Windows",
