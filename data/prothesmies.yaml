@@ -41,6 +41,16 @@ items:
     source: "https://learn.microsoft.com/en-us/defender-cloud-apps/migrate-file-policies-to-purview"
     updated: 2026-12-12
 
+  - id: mde-linux-legacy-network-protection-2027-01-31
+    date: 2027-01-31
+    type: retirement
+    product: "Microsoft Defender for Endpoint"
+    title: "Κλείνει το παλιό network protection για Linux"
+    summary: "Ως αυτή την ημερομηνία η Microsoft κλείνει το παλιό network protection στις συσκευές Linux όπου το είχε ανοίξει η ίδια. Αν το άνοιξες εσύ με mdatp_managed.json, βγάλε τη ρύθμιση πριν αναβαθμίσεις στην έκδοση 101.27012. Το νέο network protection δεν θέλει ρύθμιση."
+    article: "/posts/previews/defender-endpoint-linux-new-network-protection/"
+    source: "https://learn.microsoft.com/en-us/defender-endpoint/network-protection-linux#deprecation-of-the-legacy-network-protection-feature"
+    updated: 2026-12-17
+
   - id: sentinel-azure-portal-2027-03-31
     date: 2027-03-31
     type: end-of-support
