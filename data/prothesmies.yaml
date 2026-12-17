@@ -61,6 +61,16 @@ items:
     source: "https://learn.microsoft.com/en-us/azure/sentinel/microsoft-sentinel-defender-portal"
     updated: 2026-12-12
 
+  - id: mdca-file-policies-non-microsoft-2027-04-30
+    date: 2027-04-30
+    type: retirement
+    product: "Microsoft Defender for Cloud Apps"
+    title: "Αποσύρονται τα DLP file policies για εφαρμογές εκτός Microsoft"
+    summary: "Μετά το SharePoint και το OneDrive, αποσύρονται και τα DLP file policies για εφαρμογές εκτός Microsoft. Ξαναφτιάξε τα ως Microsoft Purview DLP ή auto-labeling policies πριν από αυτή την ημερομηνία."
+    article: "/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w51/"
+    source: "https://learn.microsoft.com/en-us/defender-cloud-apps/migrate-file-policies-to-purview"
+    updated: 2026-12-17
+
   - id: purview-search-unifiedauditlog-2027-10-15
     date: 2027-10-15
     type: retirement
