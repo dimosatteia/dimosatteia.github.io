@@ -95,7 +95,13 @@ verification:
 
 **Πηγή:** [DisruptionAndResponseEvents](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-disruptionandresponseevents-table) · [Details and results of an automatic attack disruption action](https://learn.microsoft.com/en-us/defender-xdr/autoad-results) · [What's new in Microsoft Defender XDR](https://learn.microsoft.com/en-us/defender-xdr/whats-new)
 
+## Νέοι πόροι
+
+- **[Ask Microsoft Security: Defending against ARTEX and AI-powered attacks](https://techcommunity.microsoft.com/event/microsoft-security-events/ask-microsoft-security-defending-against-artex-and-ai-powered-attacks/4581536)**, live συζήτηση με ερωτήσεις και απαντήσεις, με ομιλητές από Microsoft Threat Intelligence, Microsoft Incident Response (DART), Exposure Management και Microsoft Defender. Ανακοινώθηκε στις 15 Δεκεμβρίου 2026 στο Message Center MC1594821 (αρχείο mc.merill.net). Η ανακοίνωση δεν δίνει ημερομηνία και ώρα, οπότε τις βλέπεις στη σελίδα της εκδήλωσης. Αξίζει για την ομάδα του SOC: δίνει την εικόνα της Microsoft για τις επιθέσεις με AI και τι μπορεί να κάνει από σήμερα όποιος τις αντιμετωπίζει.
+
 ## Προσοχή αυτή την εβδομάδα
+
+**Διόρθωση, Defender for Office 365.** Στο [τεύχος 50](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w50/) γράψαμε ότι οι ημερομηνίες για τους πίνακες `SubmissionEvents` και `SubmissionResults` ισχύουν όπως στο [τεύχος 49](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w49/). Δεν ισχύουν. Σύμφωνα με την ανακοίνωση MC1484009, όπως ενημερώθηκε στις 9 Δεκεμβρίου 2026, το Public Preview ξεκινά τον Δεκέμβριο 2026 και ολοκληρώνεται έως τον Φεβρουάριο 2027, και το GA ξεκινά τον Ιανουάριο 2027 και ολοκληρώνεται έως τον Μάρτιο 2027. Η ανακοίνωση δεν ζητά ενέργεια. Αν έχεις σχεδιάσει detections πάνω σε αυτούς τους πίνακες, μετάθεσε το πλάνο κατά έναν μήνα. Πηγή: Message Center [MC1484009](https://mc.merill.net/message/MC1484009) (αρχείο mc.merill.net).
 
 **6 Ιανουαρίου 2027, Defender for Cloud Apps.** Αποσύρονται τα DLP file policies για SharePoint και OneDrive, σε λιγότερο από τρεις εβδομάδες και με τις γιορτές στη μέση. Για εφαρμογές εκτός Microsoft η ημερομηνία είναι η 30ή Απριλίου 2027. Τα βήματα της μετάβασης στο Microsoft Purview είναι στο [τεύχος 50](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w50/). Πηγή: [Migrate file policies to Microsoft Purview](https://learn.microsoft.com/en-us/defender-cloud-apps/migrate-file-policies-to-purview).
 
@@ -122,7 +128,9 @@ verification:
 
 Για αυτό το τεύχος ελέγχθηκαν μέσω του Microsoft Learn οι σελίδες «What's new» των Defender XDR, Defender for Endpoint, Defender for Office 365, Defender for Identity, Defender for Cloud Apps, Defender for Cloud και Microsoft Sentinel, και οι σελίδες λεπτομερειών για κάθε αλλαγή.
 
-Το αρχείο mc.merill.net δεν ήταν προσβάσιμο σε αυτόν τον έλεγχο, οπότε το τεύχος δεν αναφέρει αναρτήσεις Message Center. Δες το δικό σου Message Center για ανακοινώσεις σχετικές με τις αλλαγές 1 έως 3. Η αναζήτηση στα blogs του Microsoft Defender XDR, του Microsoft Sentinel και του Microsoft Defender for Cloud στο Tech Community δεν έδωσε αναρτήσεις αυτής της εβδομάδας, οπότε το τεύχος δεν έχει ενότητα νέων πόρων.
+Στο αρχείο mc.merill.net, οι αναρτήσεις από τις 11 έως τις 16 Δεκεμβρίου δεν έχουν καμία αλλαγή για Defender ή Sentinel. Βρέθηκε μόνο η πρόσκληση MC1594821 για το webinar στους «Νέους πόρους». Για τις αλλαγές 1 έως 3 δεν βρέθηκε ανακοίνωση στο Message Center. Στο αρχείο βρήκαμε και την ενημέρωση της MC1484009 στις 9 Δεκεμβρίου, που το τεύχος 50 δεν είχε δει, γιατί τότε το αρχείο δεν ήταν προσβάσιμο. Η ροή RSS που διαβάσαμε σταματά στις 16 Δεκεμβρίου, οπότε ανακοινώσεις της 17ης και της 18ης μπορεί να λείπουν. Οι ανακοινώσεις του Message Center διαφέρουν από tenant σε tenant, γι' αυτό σύγκρινέ τες με το δικό σου Message Center. Η αναζήτηση στα blogs του Microsoft Defender XDR, του Microsoft Sentinel και του Microsoft Defender for Cloud στο Tech Community δεν έδωσε άλλες αναρτήσεις αυτής της εβδομάδας.
+
+Οι ανακοινώσεις MC1594821 και MC1484009 διαβάστηκαν από το mc.merill.net, ένα δημόσιο αρχείο του Microsoft 365 Message Center που το συντηρεί ο Merill Fernando και όχι η Microsoft.
 
 Τι βρέθηκε στις σελίδες «What's new»: του Defender for Endpoint έχει για τον Δεκέμβριο τις αλλαγές 1 και 2, νέες από το προηγούμενο τεύχος. Τα υπόλοιπα του Δεκεμβρίου τα καλύψαμε στα [τεύχη 49](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w49/) και [50](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w50/). Του Defender XDR έχει για τον Δεκέμβριο μόνο την αλλαγή 3. Του Defender for Cloud Apps και του Defender for Office 365 δεν έχουν κάτι νέο μετά το τεύχος 50. Του Defender for Identity και του Microsoft Sentinel η νεότερη ενότητα είναι του Νοεμβρίου, και του Defender for Cloud η νεότερη καταχώριση είναι της 4ης Νοεμβρίου.
 
