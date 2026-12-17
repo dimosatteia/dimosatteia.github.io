@@ -44,6 +44,19 @@
     <a href="https://thecybersec.gr/poia-adeia-microsoft-365/" class="announce-cta">Δες ποια άδεια χρειάζεσαι →</a>
     </div>
 
+    <!-- 18/12/2026: από τις 10:00 (μετά το rebuild των 09:45) μπαίνει πρώτο το τεύχος 51 και φεύγει η Ημέρα 3.
+         data-show-from / data-show-until: το script αφαιρεί όσα δεν ισχύουν ακόμα ή δεν ισχύουν πια. -->
+    <div class="announce-item announce-default" data-show-from="2026-12-18T10:00:00+02:00">
+    <h3>Microsoft 365 Security: τι άλλαξε (εβδομάδα 51/2026)</h3>
+    <p>
+      Νέο network protection στο Defender for Endpoint για Linux, με το
+      παλιό να σβήνει ως τις 31 Ιανουαρίου 2027. Εντοπισμός τοπικών AI
+      agents σε Linux και WSL, και το αποτέλεσμα κάθε ενέργειας του
+      attack disruption στο advanced hunting.
+    </p>
+    <a href="https://thecybersec.gr/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w51/" class="announce-cta">Διάβασε το τεύχος →</a>
+    </div>
+
     <!-- 17/12/2026: τα 3 πρώτα των «Πρόσφατα Άρθρα»: 12 ημέρες hardening Ημέρα 5, Ημέρα 4, Ημέρα 3. -->
     <div class="announce-item announce-default">
     <h3 id="announce-title">🎄 12 ημέρες hardening, Ημέρα 5: Preset security policies στο Defender for Office 365</h3>
@@ -67,7 +80,7 @@
     <a href="https://thecybersec.gr/posts/microsoft-365-hardening-12-days/hardening-imera-04-audit-log/" class="announce-cta">Διάβασε την Ημέρα 4 →</a>
     </div>
 
-    <div class="announce-item announce-default">
+    <div class="announce-item announce-default" data-show-until="2026-12-18T10:00:00+02:00">
     <h3>🎄 12 ημέρες hardening, Ημέρα 3: Οι χρήστες δεν δίνουν πια μόνοι τους πρόσβαση σε apps</h3>
     <p>
       Στο consent phishing ο επιτιθέμενος δεν κλέβει κωδικό. Ο χρήστης
@@ -213,6 +226,22 @@
       overlay.querySelectorAll(".announce-today").forEach(function (el) { el.hidden = false; });
       document.getElementById("announce-title-today").id = "announce-title";
     }
+    // Χρονικά όρια ανά στοιχείο (data-show-from / data-show-until, ISO με ζώνη ώρας).
+    var now = new Date();
+    overlay.querySelectorAll("[data-show-from], [data-show-until]").forEach(function (el) {
+      var from = el.getAttribute("data-show-from");
+      var until = el.getAttribute("data-show-until");
+      if ((from && now < new Date(from)) || (until && now >= new Date(until))) el.remove();
+    });
+    // Το aria-labelledby δείχνει πάντα τον τίτλο του πρώτου ορατού στοιχείου.
+    var firstTitle = overlay.querySelector(".announce-item h3");
+    var currentTitle = document.getElementById("announce-title");
+    if (firstTitle && currentTitle && firstTitle !== currentTitle) {
+      currentTitle.removeAttribute("id");
+      firstTitle.id = "announce-title";
+    }
+    // Από τις 18/12/2026 10:00 νέο κλειδί, ώστε να δουν το τεύχος 51 και όσοι έκλεισαν το προηγούμενο popup.
+    if (!isToday && now >= new Date("2026-12-18T10:00:00+02:00")) STORAGE_KEY = "announce_two_articles_48_v1";
     if (localStorage.getItem(STORAGE_KEY)) return;
 
     function openPopup() {

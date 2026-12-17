@@ -4,7 +4,7 @@ seoTitle: "Preview: Νέο network protection στο MDE για Linux"
 slug: "defender-endpoint-linux-new-network-protection"
 date: 2026-12-18T08:05:00+02:00
 lastmod: 2026-12-18T08:05:00+02:00
-draft: true
+draft: false
 keywords:
   - Microsoft Defender for Endpoint Linux
   - network protection Linux

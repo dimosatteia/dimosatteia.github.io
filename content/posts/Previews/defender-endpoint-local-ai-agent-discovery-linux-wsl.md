@@ -4,7 +4,7 @@ seoTitle: "Preview: Τοπικοί AI agents σε Linux και WSL στο MDE"
 slug: "defender-endpoint-local-ai-agent-discovery-linux-wsl"
 date: 2026-12-18T08:10:00+02:00
 lastmod: 2026-12-18T08:10:00+02:00
-draft: true
+draft: false
 keywords:
   - local AI agent discovery
   - Microsoft Defender for Endpoint Linux
