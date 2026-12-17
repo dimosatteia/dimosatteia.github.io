@@ -4,7 +4,7 @@ seoTitle: "Preview: Αποτέλεσμα του attack disruption στο hunting
 slug: "defender-xdr-attack-disruption-action-outcomes"
 date: 2026-12-18T08:15:00+02:00
 lastmod: 2026-12-18T08:15:00+02:00
-draft: true
+draft: false
 keywords:
   - automatic attack disruption
   - DisruptionAndResponseEvents

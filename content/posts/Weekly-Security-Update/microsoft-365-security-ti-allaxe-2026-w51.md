@@ -3,7 +3,7 @@ title: "Microsoft 365 Security: τι άλλαξε (εβδομάδα 51/2026)"
 slug: "microsoft-365-security-ti-allaxe-2026-w51"
 date: 2026-12-18T08:00:00+02:00
 lastmod: 2026-12-18T08:00:00+02:00
-draft: true
+draft: false
 keywords:
   - Microsoft Defender νέα
   - network protection Linux
