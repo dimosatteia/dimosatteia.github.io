@@ -4,7 +4,7 @@ seoTitle: "Hardening Ημέρα 6: Automatic forwarding Off"
 slug: "hardening-imera-06-automatic-forwarding"
 date: 2026-12-18T08:00:00+02:00
 lastmod: 2026-12-18T08:00:00+02:00
-draft: true
+draft: false
 homeHighlight: true
 weight: -28
 keywords:
@@ -38,7 +38,7 @@ verification:
     status: "Generally Available"
     license: "Ενσωματωμένα χαρακτηριστικά ασφάλειας (Exchange Online Protection) σε όλα τα cloud mailboxes"
     source: "https://learn.microsoft.com/en-us/defender-office-365/outbound-spam-policies-external-email-forwarding"
-    verified: 2026-12-11
+    verified: 2026-12-18
 mitre: ["T1114.003", "T1564.008", "T1586.002", "M1054"]
 ---
 
@@ -108,4 +108,4 @@ mitre: ["T1114.003", "T1564.008", "T1586.002", "M1054"]
 
 Επιπλέον πηγές: [Configure outbound spam policies](https://learn.microsoft.com/en-us/defender-office-365/outbound-spam-policies-configure) · [Recommended email and collaboration threat policy settings](https://learn.microsoft.com/en-us/defender-office-365/recommended-settings-for-eop-and-office365) · [Auto forwarded messages report](https://learn.microsoft.com/en-us/exchange/monitoring/mail-flow-reports/mfr-auto-forwarded-messages-report).
 
-Τελευταίος έλεγχος στοιχείων: 11 Δεκ 2026.
+Τελευταίος έλεγχος στοιχείων: 18 Δεκ 2026.

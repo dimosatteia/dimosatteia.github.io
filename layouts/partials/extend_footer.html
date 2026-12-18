@@ -44,10 +44,9 @@
     <a href="https://thecybersec.gr/poia-adeia-microsoft-365/" class="announce-cta">Δες ποια άδεια χρειάζεσαι →</a>
     </div>
 
-    <!-- 18/12/2026: από τις 10:00 (μετά το rebuild των 09:45) μπαίνει πρώτο το τεύχος 51 και φεύγει η Ημέρα 3.
-         data-show-from / data-show-until: το script αφαιρεί όσα δεν ισχύουν ακόμα ή δεν ισχύουν πια. -->
-    <div class="announce-item announce-default" data-show-from="2026-12-18T10:00:00+02:00">
-    <h3>Microsoft 365 Security: τι άλλαξε (εβδομάδα 51/2026)</h3>
+    <!-- 18/12/2026: τα 3 πρώτα των «Πρόσφατα Άρθρα»: τεύχος 51, 12 ημέρες hardening Ημέρα 6, Ημέρα 5. -->
+    <div class="announce-item announce-default">
+    <h3 id="announce-title">Microsoft 365 Security: τι άλλαξε (εβδομάδα 51/2026)</h3>
     <p>
       Νέο network protection στο Defender for Endpoint για Linux, με το
       παλιό να σβήνει ως τις 31 Ιανουαρίου 2027. Εντοπισμός τοπικών AI
@@ -57,9 +56,19 @@
     <a href="https://thecybersec.gr/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w51/" class="announce-cta">Διάβασε το τεύχος →</a>
     </div>
 
-    <!-- 17/12/2026: τα 3 πρώτα των «Πρόσφατα Άρθρα»: 12 ημέρες hardening Ημέρα 5, Ημέρα 4, Ημέρα 3. -->
     <div class="announce-item announce-default">
-    <h3 id="announce-title">🎄 12 ημέρες hardening, Ημέρα 5: Preset security policies στο Defender for Office 365</h3>
+    <h3>🎄 12 ημέρες hardening, Ημέρα 6: Σταμάτα το αυτόματο forwarding προς τα έξω</h3>
+    <p>
+      Μετά από παραβίαση λογαριασμού, ένα inbox rule προωθεί αθόρυβα τα
+      email σε εξωτερική διεύθυνση. Βάζεις ρητά Off στο automatic
+      forwarding της outbound spam policy, εξαιρείς μόνο όσους το
+      χρειάζονται και το ελέγχεις, βήμα βήμα.
+    </p>
+    <a href="https://thecybersec.gr/posts/microsoft-365-hardening-12-days/hardening-imera-06-automatic-forwarding/" class="announce-cta">Διάβασε την Ημέρα 6 →</a>
+    </div>
+
+    <div class="announce-item announce-default">
+    <h3>🎄 12 ημέρες hardening, Ημέρα 5: Preset security policies στο Defender for Office 365</h3>
     <p>
       Anti-spam, anti-malware, anti-phishing, Safe Links, Safe Attachments:
       δεκάδες ρυθμίσεις που αλλάζουν με τον καιρό. Τα Standard και Strict
@@ -67,28 +76,6 @@
       η Microsoft. Τα ανοίγεις για όλους, βήμα βήμα.
     </p>
     <a href="https://thecybersec.gr/posts/microsoft-365-hardening-12-days/hardening-imera-05-preset-security-policies/" class="announce-cta">Διάβασε την Ημέρα 5 →</a>
-    </div>
-
-    <div class="announce-item announce-default">
-    <h3>🎄 12 ημέρες hardening, Ημέρα 4: Έλεγξε ότι το audit log γράφει</h3>
-    <p>
-      Σε ένα περιστατικό, η πρώτη ερώτηση είναι «τι έγινε και πότε». Στα
-      Business πακέτα το unified audit log δεν ανοίγει μόνο του. Το
-      ελέγχεις με PowerShell ή στο Purview, το ενεργοποιείς και μαθαίνεις
-      πόσο κρατά τα αρχεία, βήμα βήμα.
-    </p>
-    <a href="https://thecybersec.gr/posts/microsoft-365-hardening-12-days/hardening-imera-04-audit-log/" class="announce-cta">Διάβασε την Ημέρα 4 →</a>
-    </div>
-
-    <div class="announce-item announce-default" data-show-until="2026-12-18T10:00:00+02:00">
-    <h3>🎄 12 ημέρες hardening, Ημέρα 3: Οι χρήστες δεν δίνουν πια μόνοι τους πρόσβαση σε apps</h3>
-    <p>
-      Στο consent phishing ο επιτιθέμενος δεν κλέβει κωδικό. Ο χρήστης
-      εγκρίνει μια εφαρμογή και αυτή διαβάζει το mailbox. Κλείνεις ή
-      περιορίζεις το user consent και ανοίγεις το admin consent workflow,
-      βήμα βήμα.
-    </p>
-    <a href="https://thecybersec.gr/posts/microsoft-365-hardening-12-days/hardening-imera-03-user-consent-apps/" class="announce-cta">Διάβασε την Ημέρα 3 →</a>
     </div>
 
   </div>
@@ -206,7 +193,7 @@
 
 <script>
   (function () {
-    var STORAGE_KEY = "announce_two_articles_47_v1"; // άλλαξε το suffix (v1 -> v2) όταν θες να ξαναδείξεις σε όλους
+    var STORAGE_KEY = "announce_two_articles_49_v1"; // άλλαξε το suffix (v1 -> v2) όταν θες να ξαναδείξεις σε όλους
 
     var overlay = document.getElementById("announce-overlay");
     var closeBtn = document.getElementById("announce-close");
@@ -240,8 +227,6 @@
       currentTitle.removeAttribute("id");
       firstTitle.id = "announce-title";
     }
-    // Από τις 18/12/2026 10:00 νέο κλειδί, ώστε να δουν το τεύχος 51 και όσοι έκλεισαν το προηγούμενο popup.
-    if (!isToday && now >= new Date("2026-12-18T10:00:00+02:00")) STORAGE_KEY = "announce_two_articles_48_v1";
     if (localStorage.getItem(STORAGE_KEY)) return;
 
     function openPopup() {
