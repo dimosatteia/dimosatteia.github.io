@@ -4,7 +4,7 @@ seoTitle: "Hardening Ημέρα 7: Προσομοίωση phishing με θέμα
 slug: "hardening-imera-07-attack-simulation-courier"
 date: 2026-12-19T08:00:00+02:00
 lastmod: 2026-12-19T08:00:00+02:00
-draft: true
+draft: false
 homeHighlight: true
 weight: -30
 keywords:
@@ -38,7 +38,7 @@ verification:
     status: "Generally Available"
     license: "Microsoft 365 E5 ή Microsoft Defender for Office 365 Plan 2"
     source: "https://learn.microsoft.com/en-us/defender-office-365/attack-simulation-training-get-started"
-    verified: 2026-12-11
+    verified: 2026-12-19
 mitre: ["T1566.002", "T1598.003", "T1204.001", "M1017"]
 ---
 
@@ -63,7 +63,7 @@ mitre: ["T1566.002", "T1598.003", "T1204.001", "M1017"]
 
 ## Βήμα 2: Διάλεξε payload
 
-1. Στο **Select payload and login page**, στην καρτέλα **Global payloads**, ψάξε payload με θέμα παράδοσης δέματος. Χρησιμοποίησε το **Filter** για να δεις και τη γλώσσα. Ο κατάλογος της Microsoft έχει payloads σε πάνω από 29 γλώσσες.
+1. Στο **Select payload and login page**, στην καρτέλα **Global payloads**, ψάξε payload με θέμα παράδοσης δέματος. Χρησιμοποίησε το **Filter** για να δεις και τη γλώσσα. Ο κατάλογος της Microsoft έχει payloads σε πολλές γλώσσες, ανάμεσά τους και στα Ελληνικά.
 2. Κοίτα τη στήλη **Predicted compromise rate**. Για πρώτη προσομοίωση, προτίμησε ένα payload μέσης δυσκολίας και όχι το πιο δύσκολο.
 3. Αν θέλεις μήνυμα στα Ελληνικά με τα στοιχεία μιας εταιρείας courier που χρησιμοποιείτε, φτιάξε δικό σου στην καρτέλα **Tenant payloads**. Μη χρησιμοποιήσεις λογότυπο ή όνομα πραγματικής εταιρείας χωρίς να το εγκρίνει το νομικό τμήμα.
 
@@ -72,10 +72,10 @@ mitre: ["T1566.002", "T1598.003", "T1204.001", "M1017"]
 
 ## Βήμα 3: Στόχοι, εκπαίδευση και χρόνος
 
-1. Στο **Target users**, για αρχή διάλεξε μια ομάδα, π.χ. ένα τμήμα ή όσους είναι στο Strict από την Ημέρα 5. Δεν χρειάζεται να στείλεις σε όλους την πρώτη φορά.
-2. Στο **Assign training**, άφησε τη Microsoft να προτείνει εκπαίδευση και όρισε προθεσμία ολοκλήρωσης, π.χ. 14 ημέρες.
-3. Στο **End user notifications**, κράτα τις προεπιλεγμένες ειδοποιήσεις ή φτιάξε δικές σου στα Ελληνικά.
-4. Στο **Launch details**, διάλεξε ημέρα και ώρα εργασίας, όχι παραμονή αργίας. Πάτα **Submit**.
+1. Στο **Target users**, για αρχή διάλεξε μια ομάδα, π.χ. ένα τμήμα ή όσους είναι στο Strict από την Ημέρα 5. Δεν χρειάζεται να στείλεις σε όλους την πρώτη φορά. Πάτα **Next**, και στο **Exclude users** πάτα ξανά **Next** αν δεν θέλεις εξαιρέσεις.
+2. Στο **Assign training**, άφησε τη Microsoft να προτείνει εκπαίδευση και όρισε προθεσμία ολοκλήρωσης, π.χ. 14 ημέρες. Πάτα **Next**, και στο **Select phish landing page** κράτα την προεπιλογή και πάτα **Next**.
+3. Στο **Select end user notification**, κράτα τις προεπιλεγμένες ειδοποιήσεις ή φτιάξε δικές σου στα Ελληνικά. Πάτα **Next**.
+4. Στο **Launch details**, διάλεξε ημέρα και ώρα εργασίας, όχι παραμονή αργίας. Πάτα **Next**, έλεγξε τα στοιχεία στο **Review simulation** και πάτα **Submit**.
 
 ## Πώς ελέγχεις ότι δουλεύει
 
@@ -103,4 +103,4 @@ mitre: ["T1566.002", "T1598.003", "T1204.001", "M1017"]
 
 Επιπλέον πηγές: [Simulate a phishing attack with Attack simulation training](https://learn.microsoft.com/en-us/defender-office-365/attack-simulation-training-simulations) · [Payloads in Attack simulation training](https://learn.microsoft.com/en-us/defender-office-365/attack-simulation-training-payloads).
 
-Τελευταίος έλεγχος στοιχείων: 11 Δεκ 2026.
+Τελευταίος έλεγχος στοιχείων: 19 Δεκ 2026.
