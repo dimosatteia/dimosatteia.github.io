@@ -44,9 +44,20 @@
     <a href="https://thecybersec.gr/poia-adeia-microsoft-365/" class="announce-cta">Δες ποια άδεια χρειάζεσαι →</a>
     </div>
 
-    <!-- 19/12/2026: τα 3 πρώτα των «Πρόσφατα Άρθρα»: 12 ημέρες hardening Ημέρα 7, τεύχος 51, Ημέρα 6. -->
+    <!-- 20/12/2026: τα 3 πρώτα των «Πρόσφατα Άρθρα»: 12 ημέρες hardening Ημέρα 8, Ημέρα 7, τεύχος 51. -->
     <div class="announce-item announce-default">
-    <h3 id="announce-title">🎄 12 ημέρες hardening, Ημέρα 7: Μια προσομοίωση phishing με θέμα courier</h3>
+    <h3 id="announce-title">🎄 12 ημέρες hardening, Ημέρα 8: Τα standard protection ASR rules σε block</h3>
+    <p>
+      Τρία ASR rules του Microsoft Defender που η Microsoft προτείνει σε
+      Block χωρίς εκτεταμένη δοκιμή: vulnerable signed drivers, κλοπή
+      credentials από το LSASS και persistence μέσω WMI. Τα βάζεις με
+      Intune και τα ελέγχεις στο advanced hunting, βήμα βήμα.
+    </p>
+    <a href="https://thecybersec.gr/posts/microsoft-365-hardening-12-days/hardening-imera-08-asr-rule-block/" class="announce-cta">Διάβασε την Ημέρα 8 →</a>
+    </div>
+
+    <div class="announce-item announce-default">
+    <h3>🎄 12 ημέρες hardening, Ημέρα 7: Μια προσομοίωση phishing με θέμα courier</h3>
     <p>
       Τις εβδομάδες πριν τα Χριστούγεννα όλοι περιμένουν δέματα. Με το
       Attack simulation training στέλνεις μια ακίνδυνη προσομοίωση
@@ -65,17 +76,6 @@
       attack disruption στο advanced hunting.
     </p>
     <a href="https://thecybersec.gr/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w51/" class="announce-cta">Διάβασε το τεύχος →</a>
-    </div>
-
-    <div class="announce-item announce-default">
-    <h3>🎄 12 ημέρες hardening, Ημέρα 6: Σταμάτα το αυτόματο forwarding προς τα έξω</h3>
-    <p>
-      Μετά από παραβίαση λογαριασμού, ένα inbox rule προωθεί αθόρυβα τα
-      email σε εξωτερική διεύθυνση. Βάζεις ρητά Off στο automatic
-      forwarding της outbound spam policy, εξαιρείς μόνο όσους το
-      χρειάζονται και το ελέγχεις, βήμα βήμα.
-    </p>
-    <a href="https://thecybersec.gr/posts/microsoft-365-hardening-12-days/hardening-imera-06-automatic-forwarding/" class="announce-cta">Διάβασε την Ημέρα 6 →</a>
     </div>
 
   </div>
@@ -193,7 +193,7 @@
 
 <script>
   (function () {
-    var STORAGE_KEY = "announce_two_articles_50_v1"; // άλλαξε το suffix (v1 -> v2) όταν θες να ξαναδείξεις σε όλους
+    var STORAGE_KEY = "announce_two_articles_51_v1"; // άλλαξε το suffix (v1 -> v2) όταν θες να ξαναδείξεις σε όλους
 
     var overlay = document.getElementById("announce-overlay");
     var closeBtn = document.getElementById("announce-close");
