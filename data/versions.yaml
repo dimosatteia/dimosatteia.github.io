@@ -330,3 +330,18 @@ products:
         delivery: portal
         summary: >-
           Βελτιστοποιημένο για φυσικές συσκευές. Η Microsoft δεν το προτείνει για VMs και VDI.
+
+  - id: baseline-local-ai-agent
+    category: baselines
+    name: "Intune: Local AI Agent Baseline - OpenClaw (Preview)"
+    source: "https://learn.microsoft.com/intune/device-security/security-baselines/overview"
+    releases:
+      - version: "Version 1 (preview)"
+        date: "2026-05"
+        delivery: portal
+        summary: >-
+          Preview baseline που περιορίζει τη χρήση μη εγκεκριμένων local AI agents όπως το OpenClaw.
+          Ρυθμίζει το Windows Subsystem for Linux και προσθέτει δύο firewall rules που μπλοκάρουν
+          τις εξερχόμενες TCP συνδέσεις του Node.js. Μπορεί να μπλοκάρει και άλλες διεργασίες,
+          οπότε το δοκιμάζεις σε pilot πριν το εφαρμόσεις. Για να βρεις πρώτα ποιες συσκευές έχουν
+          local AI agents, χρησιμοποιείς το Local AI Agent inventory του properties catalog.
