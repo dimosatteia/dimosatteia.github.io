@@ -2,9 +2,9 @@
 title: "Ο Εθνικός Κατάλογος Αποκλεισμού Κακόβουλων Ιστοτόπων της ΕΑΚ στο Microsoft Defender"
 slug: "katalogos-eak-defender"
 url: "/katalogos-eak-defender/"
-date: 2026-12-21T12:00:00+02:00
-lastmod: 2026-12-21T12:00:00+02:00
-draft: true
+date: 2026-12-20T22:46:00+02:00
+lastmod: 2026-12-20T22:46:00+02:00
+draft: false
 # Αρχική: «🆕 Νέο εργαλείο:» για 7 ημέρες μετά το date (layouts/_default/list.html). Μετά φεύγει μόνο του.
 homeNewTool: true
 # Δεδομένα: data/eak_katalogos.json και static/downloads/eak/*.csv, από το .github/workflows/eak-katalogos.yml

@@ -11,6 +11,14 @@
 # commit:  προαιρετικό. Το SHA του main για το tag, όταν η έκδοση γράφεται στο changelog μετά το push της.
 
 releases:
+  - version: "20.12.2026.2"
+    date: 2026-12-20T22:46:00+02:00
+    items:
+      - type: new
+        text: "Νέο εργαλείο: ο Εθνικός Κατάλογος Αποκλεισμού Κακόβουλων Ιστοτόπων της ΕΑΚ σε CSV έτοιμο για import στο Microsoft Defender, με ενημέρωση δύο φορές την ημέρα."
+        url: /katalogos-eak-defender/
+      - type: internal
+        text: "GitHub Action eak-katalogos.yml και .github/scripts/eak_katalogos.py: ανάγνωση του καταλόγου της ΕΑΚ δύο φορές την ημέρα, CSV στο static/downloads/eak/ και data/eak_katalogos.json."
   - version: "20.12.2026.1"
     date: 2026-12-20T21:27:00+02:00
     items:
