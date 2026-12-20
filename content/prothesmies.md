@@ -2,6 +2,8 @@
 title: "Ημερολόγιο προθεσμιών Microsoft 365 Security: κάθε deadline μέσα στο Outlook σου"
 date: 2026-12-12T15:00:00+02:00
 lastmod: 2026-12-12T15:00:00+02:00
+# Αρχική: «🆕 Νέο εργαλείο:» για 7 ημέρες μετά το date (layouts/_default/list.html). Μετά φεύγει μόνο του.
+homeNewTool: true
 draft: false
 url: "/prothesmies/"
 slug: "prothesmies"

@@ -2,6 +2,8 @@
 title: "MITRE ATT&CK® με Microsoft"
 date: 2026-12-07T15:30:00+02:00
 lastmod: 2026-12-07T15:30:00+02:00
+# Αρχική: «🆕 Νέο εργαλείο:» για 7 ημέρες μετά το date (layouts/_default/list.html). Μετά φεύγει μόνο του.
+homeNewTool: true
 draft: false
 # Η σελίδα του taxonomy «mitre» (/mitre/). Το layout είναι το layouts/mitre/taxonomy.html: στην κορυφή το matrix
 # (partials/mitre-matrix.html, data/mitre_matrix.json, data/mitre_microsoft.yaml), από κάτω τα IDs των άρθρων.
