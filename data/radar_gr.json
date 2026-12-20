@@ -3,39 +3,39 @@
  "license": "CC BY-NC 4.0",
  "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
  "units": "bytes",
- "start": "2026-12-19T18:00:00Z",
- "end": "2026-12-20T18:00:00Z",
- "lastUpdated": "2026-12-20T17:15:00Z",
- "generated": "2026-12-20T18:35:29Z",
+ "start": "2026-12-19T22:00:00Z",
+ "end": "2026-12-20T22:00:00Z",
+ "lastUpdated": "2026-12-20T21:15:00Z",
+ "generated": "2026-12-20T22:33:00Z",
  "vectors": [
   {
    "name": "SYN Flood",
-   "pct": 79.4
-  },
-  {
-   "name": "TCP Flags Flood",
-   "pct": 10.5
+   "pct": 70.1
   },
   {
    "name": "ACK Flood",
-   "pct": 10.1
+   "pct": 18.4
+  },
+  {
+   "name": "TCP Flags Flood",
+   "pct": 11.5
   }
  ],
  "verticals": [
   {
    "name": "Διαδίκτυο και τηλεπικοινωνίες",
    "en": "Internet and Telecom",
-   "pct": 48.0
+   "pct": 44.3
   },
   {
    "name": "Υπολογιστές και ηλεκτρονικά",
    "en": "Computer and Electronics",
-   "pct": 34.4
+   "pct": 35.9
   },
   {
    "name": "Επιχειρήσεις και βιομηχανία",
    "en": "Business and Industry",
-   "pct": 16.3
+   "pct": 17.6
   },
   {
    "name": "Τυχερά παιχνίδια",
@@ -43,40 +43,29 @@
    "pct": 1.1
   },
   {
-   "name": "Παιχνίδια",
-   "en": "Games",
-   "pct": 0.3
+   "name": "Shopping & General Merchandise",
+   "en": "Shopping & General Merchandise",
+   "pct": 0.8
   }
  ],
  "origins": [
   {
    "code": "HK",
    "name": "Χονγκ Κονγκ",
-   "pct": 68.9
+   "pct": 49.4
   },
   {
    "code": "BG",
    "name": "Βουλγαρία",
-   "pct": 31.1
+   "pct": 48.6
+  },
+  {
+   "code": "AM",
+   "name": "Armenia",
+   "pct": 2.0
   }
  ],
  "series": [
-  {
-   "t": "2026-12-19T18:00:00Z",
-   "v": 0.0
-  },
-  {
-   "t": "2026-12-19T19:00:00Z",
-   "v": 0.0
-  },
-  {
-   "t": "2026-12-19T20:00:00Z",
-   "v": 0.0
-  },
-  {
-   "t": "2026-12-19T21:00:00Z",
-   "v": 0.0
-  },
   {
    "t": "2026-12-19T22:00:00Z",
    "v": 0.0
@@ -152,6 +141,22 @@
   {
    "t": "2026-12-20T16:00:00Z",
    "v": 0.0
+  },
+  {
+   "t": "2026-12-20T17:00:00Z",
+   "v": 0.0
+  },
+  {
+   "t": "2026-12-20T18:00:00Z",
+   "v": 0.0
+  },
+  {
+   "t": "2026-12-20T19:00:00Z",
+   "v": 0.0373
+  },
+  {
+   "t": "2026-12-20T20:00:00Z",
+   "v": 0.4212
   }
  ],
  "peak": "2026-12-20T10:00:00Z"
