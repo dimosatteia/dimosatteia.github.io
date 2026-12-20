@@ -197,7 +197,7 @@ mitre: ["T1078.004", "T1110.003", "T1199", "M1032"]
 
 Το **Microsoft Graph** δεν μπορεί να στοχευτεί μεμονωμένα. Επίσης, το Conditional Access εφαρμόζεται στους **πόρους** και όχι στους clients. Μια πολιτική στο SharePoint ισχύει για κάθε client που καλεί το SharePoint.
 
-> ⚠️ **Αλλαγή που ήδη εφαρμόζεται:** Αν έχεις πολιτική σε All resources με έστω και μία εξαίρεση εφαρμογής, κάποια low privilege scopes (όπως `User.Read`) εξαιρούνταν μέχρι τώρα από την επιβολή. Από τον Μάρτιο του 2026 η Microsoft αλλάζει σταδιακά αυτή τη συμπεριφορά και τα scopes αυτά **δεν εξαιρούνται πλέον**. Χρήστες που έμπαιναν χωρίς πρόκληση μπορεί να δουν MFA. Δες το [Improved enforcement for policies with resource exclusions](https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-enforcement-resource-exclusions).
+> ⚠️ **Αλλαγή που ήδη εφαρμόζεται:** Αν έχεις πολιτική σε All resources με έστω και μία εξαίρεση εφαρμογής, κάποια low privilege scopes (όπως `User.Read`) εξαιρούνταν μέχρι τώρα από την επιβολή. Από τις 15 Ιουνίου 2026 η Microsoft αλλάζει σταδιακά αυτή τη συμπεριφορά και τα scopes αυτά **δεν εξαιρούνται πλέον**. Χρήστες που έμπαιναν χωρίς πρόκληση μπορεί να δουν MFA. Δες το [Improved enforcement for policies with resource exclusions](https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-enforcement-resource-exclusions).
 
 Όταν οι εφαρμογές πληθαίνουν, το **filter for applications** σε βοηθά να στοχεύεις εφαρμογές μέσω custom security attributes, αντί να τις προσθέτεις μία μία.
 

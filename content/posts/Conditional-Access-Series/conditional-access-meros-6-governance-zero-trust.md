@@ -46,47 +46,47 @@ verification:
     status: "Generally Available"
     license: "Microsoft Entra ID P1 για τις εξαιρέσεις στις πολιτικές"
     source: "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access"
-    verified: 2026-10-19
+    verified: 2026-12-20
   - feature: "Contingency πολιτικές (resilient access controls)"
     status: "Generally Available"
     license: "Microsoft Entra ID P1"
     source: "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-resilient-controls"
-    verified: 2026-10-19
+    verified: 2026-12-20
   - feature: "Resilience defaults"
     status: "Generally Available"
     license: "Microsoft Entra ID P1"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/resilience-defaults"
-    verified: 2026-10-19
+    verified: 2026-12-20
   - feature: "Protected actions για αλλαγές πολιτικών"
     status: "Generally Available"
     license: "Microsoft Entra ID P1"
     source: "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/protected-actions-add"
-    verified: 2026-10-19
+    verified: 2026-12-20
   - feature: "Enforcement για All resources με resource exclusions (baseline scopes)"
-    status: "Σε phased rollout από τον Μάρτιο του 2026"
+    status: "Σε phased rollout από τις 15 Ιουνίου 2026, ενεργό by default"
     license: "Microsoft Entra ID P1"
     source: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-enforcement-resource-exclusions"
-    verified: 2026-10-19
+    verified: 2026-12-20
   - feature: "Microsoft Graph conditionalAccessPolicy API (policy-as-code)"
     status: "Generally Available"
     license: "Microsoft Entra ID P1"
     source: "https://learn.microsoft.com/en-us/graph/api/resources/conditionalaccesspolicy"
-    verified: 2026-10-19
+    verified: 2026-12-20
   - feature: "Tenant Configuration Management APIs (snapshots και drift)"
     status: "Generally Available (η εμπειρία στο admin center: Public Preview)"
     license: "Microsoft Entra ID P1"
     source: "https://learn.microsoft.com/en-us/entra/id-governance/tenant-governance/licensing"
-    verified: 2026-10-19
+    verified: 2026-12-20
   - feature: "Cross-tenant access settings: trust για MFA και device claims"
     status: "Generally Available"
-    license: "Microsoft Entra ID P1 για τις πολιτικές που τα αξιοποιούν"
+    license: "Microsoft Entra ID P1 στο tenant που ρυθμίζεις (για B2B direct connect και στα δύο tenants)"
     source: "https://learn.microsoft.com/en-us/entra/external-id/cross-tenant-access-settings-b2b-collaboration"
-    verified: 2026-10-19
+    verified: 2026-12-20
   - feature: "Optimization Agent: policy consolidation και MFA gap analysis"
     status: "Generally Available"
-    license: "Microsoft Entra ID P1 και Microsoft Security Copilot (SCU)"
+    license: "Microsoft Entra ID P1 και Microsoft Security Copilot (περιλαμβάνεται σε Microsoft 365 E5/E7, αλλιώς provisioned SCU)"
     source: "https://learn.microsoft.com/en-us/entra/security-copilot/conditional-access-agent-optimization"
-    verified: 2026-10-19
+    verified: 2026-12-20
 # MITRE ATT&CK®: ονόματα στο data/mitre.yaml
 mitre: ["T1078.004", "T1098", "T1199", "M1026", "M1047"]
 ---
@@ -131,7 +131,10 @@ mitre: ["T1078.004", "T1098", "T1199", "M1026", "M1047"]
 3. **Passwordless μέθοδος.** Η Microsoft προτείνει **passkey (FIDO2)**, ή **certificate-based authentication** αν έχεις ήδη PKI. Και οι δύο ικανοποιούν το mandatory MFA που επιβάλλει πλέον η Microsoft στα admin portals και στο Azure. Ένας break-glass λογαριασμός μόνο με password δεν θα μπει στο Azure portal.
 4. **Όχι προσωπικές συσκευές.** Η μέθοδος δεν δένεται στο κινητό ή στο email κάποιου admin.
 5. **Μια ομάδα, π.χ. `EmergencyAccess`,** εξαιρεμένη από κάθε πολιτική που μπλοκάρει ή περιορίζει το sign-in. Οι report-only πολιτικές δεν μπλοκάρουν, οπότε δεν χρειάζονται εξαίρεση.
-6. **Φύλαξη σε χρηματοκιβώτια**, σε διαφορετικά σημεία. Τα security keys σε ξεχωριστούς χώρους, με διαδικασία που απαιτεί δύο πρόσωπα.
+6. **Φύλαξη σε πυρίμαχα χρηματοκιβώτια**, σε διαφορετικά σημεία, όπου έχουν πρόσβαση περισσότερα από ένα μέλη της ομάδας διαχείρισης. Μια διαδικασία που απαιτεί δύο πρόσωπα για τα security keys είναι δική μας πρόταση, όχι της Microsoft.
+7. **Διαφορετική μέθοδος από τους κανονικούς admins.** Αν οι admins σου κάνουν MFA με το Microsoft Authenticator, ο break-glass χρησιμοποιεί FIDO2 security key.
+8. **Χωρίς λήξη.** Το credential και η συσκευή δεν λήγουν και δεν μπαίνουν σε αυτόματο cleanup λόγω αχρησίας.
+9. **Μόνο από ασφαλή σταθμό εργασίας**, π.χ. Privileged Access Workstation.
 
 Ένα σημείο που ξεχνιέται: το phishing-resistant authentication method προστατεύει τον λογαριασμό. Η εξαίρεση από το Conditional Access δεν τον αφήνει απροστάτευτο. Τον αφήνει χρησιμοποιήσιμο.
 
@@ -145,12 +148,14 @@ SigninLogs
 | project TimeGenerated, UserPrincipalName, AppDisplayName, IPAddress, ResultType
 ```
 
-Το alert ενεργοποιείται όταν τα αποτελέσματα είναι **περισσότερα από 0**, με έλεγχο κάθε **5 λεπτά**, και στέλνει email και SMS μέσω ενός action group.
+Το alert ενεργοποιείται όταν τα αποτελέσματα είναι **περισσότερα από 0** και στέλνει email και SMS μέσω ενός action group. Τη συχνότητα ελέγχου την ορίζεις εσύ. Η Microsoft δεν δίνει τιμή, εμείς προτείνουμε **5 λεπτά**.
 
 [![Το Alert logic ενός alert rule στο Azure Monitor για break-glass λογαριασμούς](/images/Conditional-Access/ca-p6-break-glass-alert.webp)](/images/Conditional-Access/ca-p6-break-glass-alert.webp)
 > 📷 **Εικόνα 1:** Το Alert logic του alert rule: Static threshold, Operator Greater than, Threshold value 0, Frequency of evaluation 5 minutes. Screenshot © Microsoft, από το [Manage emergency access accounts in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access).
 
 Πρόσθεσε και ένα δεύτερο alert στα `AuditLogs`, για κάθε αλλαγή στους ίδιους λογαριασμούς. Αν έχεις Microsoft Sentinel, το ίδιο query γίνεται analytics rule.
+
+Μετά από κάθε χρήση κάνεις post-mortem. Κρατάς τα logs, ελέγχεις τι ενέργειες έγιναν και αν ήταν δοκιμή, πραγματική κρίση ή κατάχρηση.
 
 ### Δοκιμή κάθε τρεις μήνες
 
@@ -161,7 +166,7 @@ SigninLogs
 3. Κάνε sign-in και μια διαχειριστική ενέργεια.
 4. Έλεγξε ότι έφτασε το alert.
 5. Έλεγξε ότι κανείς δεν έχει καταχωρίσει MFA ή SSPR σε προσωπική του συσκευή.
-6. Ενημέρωσε το runbook και άλλαξε τους συνδυασμούς των χρηματοκιβωτίων αν έφυγε κάποιος.
+6. Ενημέρωσε το runbook. Άλλαζε τους συνδυασμούς των χρηματοκιβωτίων τακτικά, και πάντα όταν φεύγει κάποιος με πρόσβαση.
 
 ### Όταν το πρόβλημα δεν είναι οι admins: contingency πολιτικές
 
@@ -183,7 +188,7 @@ EMnnn - ENABLE IN EMERGENCY: [Disruption][i/n] - [Apps] - [Controls] [Conditions
 
 Π.χ. `EM001 - ENABLE IN EMERGENCY: MFA Disruption[1/4] - Exchange SharePoint - Require Microsoft Entra hybrid join`. Το `[1/4]` λέει τη σειρά ενεργοποίησης. Στη διάρκεια μιας κρίσης δεν σκέφτεσαι, ακολουθείς τη σειρά.
 
-> ⚠️ **Η ενεργοποίηση contingency πολιτικής μειώνει την ασφάλεια.** Είναι συνειδητή απόφαση, όχι διόρθωση. Μετά τη διαταραχή: ενεργοποιείς ξανά τις κανονικές πολιτικές, γυρνάς τις contingency σε report-only, κάνεις revoke τα refresh tokens όσων χρησιμοποίησαν τις εξαιρέσεις, αλλάζεις τα credentials του break-glass αν χρησιμοποιήθηκε, και ελέγχεις τα risk detections της περιόδου.
+> ⚠️ **Η ενεργοποίηση contingency πολιτικής μειώνει την ασφάλεια.** Είναι συνειδητή απόφαση, όχι διόρθωση. Μετά τη διαταραχή: ενεργοποιείς ξανά τις κανονικές πολιτικές, γυρνάς τις contingency σε report-only, κάνεις revoke τα refresh tokens όσων χρησιμοποίησαν τις εξαιρέσεις, αλλάζεις τα credentials του break-glass αν χρησιμοποιήθηκε, και ελέγχεις τα risk detections της περιόδου. Πριν απενεργοποιήσεις το MFA για κρίσιμους χρήστες, π.χ. της διοίκησης, κάνε reset τα passwords τους. Κράτα όλα τα sign-in logs της περιόδου.
 
 ### Resilience defaults: τι γίνεται όταν πέσει το ίδιο το Entra ID
 
@@ -192,7 +197,13 @@ EMnnn - ENABLE IN EMERGENCY: [Disruption][i/n] - [Apps] - [Controls] [Conditions
 - **Enabled (προεπιλογή):** η πολιτική αξιολογείται με τα δεδομένα από την αρχή της συνεδρίας.
 - **Disabled:** αν μια condition δεν αξιολογείται σε πραγματικό χρόνο, η πρόσβαση μπλοκάρεται.
 
-Η Microsoft προτείνει να μένουν ενεργά. Αν τα απενεργοποιήσεις σε πολιτική που στοχεύει ομάδα ή ρόλο, μπλοκάρεις στη διακοπή **όλους** τους χρήστες της εφαρμογής, όχι μόνο τα μέλη της ομάδας, γιατί η συμμετοχή σε ομάδα δεν αξιολογείται εκείνη τη στιγμή.
+Η ρύθμιση μετράει μόνο όταν τα controls δεν είχαν ικανοποιηθεί ήδη στη συνεδρία. Αν ο χρήστης είχε κάνει MFA, παίρνει token έτσι κι αλλιώς.
+
+Στη διακοπή δεν αξιολογούνται σε πραγματικό χρόνο: group membership, role membership, sign-in risk, user risk, location ανά χώρα και authentication strengths. Προσοχή στο τελευταίο: αν ο χρήστης έκανε MFA με μη phishing-resistant μέθοδο, στη διακοπή δεν του ζητείται phishing-resistant MFA. Το sign-in frequency δεν επιβάλλεται και οι συνεδρίες παρατείνονται. Αν όμως το CAE έχει κάνει revoke ένα token, ο χρήστης δεν μπαίνει.
+
+Δεν μπορείς να το δοκιμάσεις με dry run. Βλέπεις όμως αν εκδόθηκαν tokens από το Backup Authentication Service στα sign-in logs, με φίλτρο **Token issuer type == Microsoft Entra Backup Auth**.
+
+Η Microsoft προτείνει να μένουν ενεργά. Αν τα απενεργοποιήσεις σε πολιτική που στοχεύει ομάδα ή ρόλο, μπλοκάρεις στη διακοπή **όλους** τους χρήστες της εφαρμογής, όχι μόνο τα μέλη της ομάδας, γιατί η συμμετοχή σε ομάδα δεν αξιολογείται εκείνη τη στιγμή. Αν χρειάζεσαι αυστηρή πολιτική χωρίς resilience defaults, στόχευσε μεμονωμένους χρήστες, όχι ομάδες ή ρόλους. Η επιλογή είναι στα Session controls, **Disable resilience defaults**.
 
 ### Αν διαγραφεί μια πολιτική
 
@@ -212,7 +223,13 @@ EMnnn - ENABLE IN EMERGENCY: [Disruption][i/n] - [Apps] - [Controls] [Conditions
 
 ### Εξαιρέσεις που δεν είναι πια εξαιρέσεις
 
-Ως τώρα, μια πολιτική σε **All resources** με εξαίρεση εφαρμογής άφηνε εκτός επιβολής κάποια βασικά scopes, όπως `openid`, `profile` και `User.Read`, για να μη σπάνε οι εφαρμογές που διαβάζουν το προφίλ του χρήστη. Από τον **Μάρτιο του 2026**, σε phased rollout, αυτά αξιολογούνται πλέον ως πρόσβαση στο Windows Azure Active Directory. Αποτέλεσμα: εφαρμογές που ζητούν μόνο αυτά, π.χ. το Azure CLI ή το VS Code, μπορεί να ζητήσουν ξαφνικά MFA.
+Παλιότερα, μια πολιτική σε **All resources** με εξαίρεση εφαρμογής άφηνε εκτός επιβολής κάποια βασικά scopes (baseline scopes), όπως `openid`, `profile` και `User.Read`, για να μη σπάνε οι εφαρμογές που διαβάζουν το προφίλ του χρήστη. Από τις **15 Ιουνίου 2026**, σε phased rollout, αυτά αξιολογούνται πλέον ως πρόσβαση στο Windows Azure Active Directory. Αποτέλεσμα: εφαρμογές που ζητούν μόνο αυτά, π.χ. το Azure CLI ή το VS Code, μπορεί να ζητήσουν ξαφνικά MFA.
+
+Αν δεν κάνεις τίποτα, η επιβολή ενεργοποιείται αυτόματα. Τη ρυθμίζεις από τα **Baseline scopes settings** (https://aka.ms/BaselineScopesSettingsUX), ως Conditional Access Administrator, με τρεις επιλογές:
+
+- **Enable enforcement:** η νέα συμπεριφορά ισχύει αμέσως. Η Microsoft το προτείνει.
+- **Customize behavior:** κρατάς την παλιά συμπεριφορά μόνο για συγκεκριμένες πολιτικές. Φτιάχνεις ένα single-tenant app registration, το εξαιρείς από την πολιτική και το επιλέγεις στα settings.
+- **Disable enforcement:** γυρνάς στην παλιά συμπεριφορά για όλο τον tenant. Η Microsoft δεν το προτείνει, γιατί αφήνει κενά.
 
 Για να βρεις ποιες πολιτικές επηρεάζονται:
 
@@ -266,7 +283,7 @@ GET https://graph.microsoft.com/v1.0/identity/conditionalAccess/policies?$filter
 [![Η σελίδα Add protected actions με επιλεγμένα τα permissions των πολιτικών Conditional Access](/images/Conditional-Access/ca-p6-protected-actions.webp)](/images/Conditional-Access/ca-p6-protected-actions.webp)
 > 📷 **Εικόνα 3:** Η σελίδα Add protected actions με authentication context «Phishing resistant» και επιλεγμένα τα permissions create, basic/update και delete για τις πολιτικές Conditional Access. Screenshot © Microsoft, από το [Add, test, or remove protected actions in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/protected-actions-add).
 
-Η σειρά έχει σημασία: πρώτα η πολιτική με το authentication context σε **On**, μετά τα protected actions. Αν η πολιτική είναι Off ή Report-only, ο admin θα βλέπει ατέρμονα αιτήματα επανελέγχου. Και ένα όριο: το Microsoft Graph PowerShell και το Graph Explorer υποστηρίζουν το step-up, το Azure PowerShell όχι.
+Η σειρά έχει σημασία: πρώτα η πολιτική με το authentication context σε **On**, μετά τα protected actions. Αν η πολιτική είναι Off ή Report-only, ο admin θα βλέπει ατέρμονα αιτήματα επανελέγχου. Και ένα όριο: το Microsoft Graph PowerShell και το Graph Explorer υποστηρίζουν το step-up, το Azure PowerShell όχι. Αν κολλήσεις σε επαναλαμβανόμενα αιτήματα επανελέγχου, άνοιξε τη σελίδα του Conditional Access από το https://aka.ms/MSALProtectedActions. Επίσης, όσο τα create, update και delete είναι protected actions, η δημιουργία νέου terms of use ή custom control αποτυγχάνει. Αφαίρεσε προσωρινά την απαίτηση για να τα δημιουργήσεις.
 
 ### Change management για πολιτικές
 
@@ -350,7 +367,9 @@ Get-ChildItem .\policies\*.json | ForEach-Object {
 
 Για να δεις αν κάποιος άλλαξε πολιτική εκτός pipeline, η Microsoft έχει πλέον τα **Tenant Configuration Management (TCM) APIs** στο Microsoft Graph, σε Generally Available. Ορίζεις ένα **baseline** σε JSON, π.χ. τις πολιτικές Conditional Access, και ένα **monitor** που το ελέγχει κάθε **έξι ώρες** και καταγράφει κάθε **drift**. Τα **snapshots** εξάγουν την τρέχουσα κατάσταση, χρήσιμα και ως τεκμήριο ελέγχου.
 
-Με Microsoft Entra ID P1 έχεις έως **30 monitors** και **800 configuration resources ανά ημέρα**. Η εμπειρία στο admin center (**Tenant governance → Configuration management**) είναι σε Public Preview. Τα TCM APIs ανιχνεύουν, δεν διορθώνουν. Η διόρθωση γίνεται από το pipeline σου.
+Με Microsoft Entra ID P1 έχεις έως **30 monitors** και **800 configuration resources ανά ημέρα**. Η εμπειρία στο admin center (**Tenant governance → Configuration management**) είναι σε Public Preview. Τα monitors ανιχνεύουν, δεν διορθώνουν. Υπάρχει πλέον drift remediation και applyOnce, αλλά σε preview και μόνο στο Graph beta endpoint. Σε policy-as-code, η διόρθωση μένει στο pipeline σου.
+
+Τα snapshots κρατούνται μόνο **7 ημέρες**, οπότε τα κατεβάζεις και τα αποθηκεύεις στο repository. Κάθε baseline χωρά έως **200 resources**. Αν αλλάξεις το baseline ενός monitor, χάνεις όλα τα προηγούμενα results και drifts του. Το service principal του TCM θέλει δικαίωμα ανάγνωσης, για Conditional Access το `Policy.Read.All`.
 
 ## Hybrid και multi-tenant περιβάλλοντα
 
@@ -424,7 +443,9 @@ Get-ChildItem .\policies\*.json | ForEach-Object {
 
 - **Policy consolidation:** εντοπίζει πολιτικές με ίδια grant controls. Δύο πολιτικές συγχωνεύονται αν διαφέρουν σε έως δύο conditions ή controls.
 - **Deep analysis:** βρίσκει πολιτικές με υπερβολικά πολλές εξαιρέσεις, που αφήνουν κενά, ή **καθόλου** εξαιρέσεις, που σημαίνει κίνδυνο lockout, και προτείνει ρητή εξαίρεση των break-glass.
-- **MFA gap analysis:** εντοπίζει χρήστες που δεν καλύπτονται από καμία πολιτική MFA. Οι report-only πολιτικές δεν μετρούν ως κάλυψη.
+- **MFA gap analysis:** εντοπίζει χρήστες που δεν καλύπτονται από καμία πολιτική με MFA ή authentication strengths, σε όλο τον tenant. Οι report-only πολιτικές δεν μετρούν ως κάλυψη. Δεν ελέγχει ακόμη device compliance ή legacy authentication.
+
+Κάθε run εξετάζει έως 40 ζεύγη παρόμοιων πολιτικών, 300 χρήστες και 150 εφαρμογές. Ο agent καλύπτει πλέον και agent identities, με προτάσεις για risky agents (P2), και παίρνει σήμα από το Microsoft Defender, με την ένδειξη «Linked to Defender».
 
 [![Πρόταση του Optimization Agent με MFA gap analysis](/images/Conditional-Access/ca-p6-agent-deep-analysis.webp)](/images/Conditional-Access/ca-p6-agent-deep-analysis.webp)
 > 📷 **Εικόνα 7:** Μια πρόταση του Optimization Agent: 20 χρήστες χωρίς MFA, νέα πολιτική σε report-only, User impact και MFA gap analysis, με τα κουμπιά Review policy changes και Turn on policy. Screenshot © Microsoft, από το [Review and apply suggestions from the Conditional Access Optimization Agent](https://learn.microsoft.com/en-us/entra/security-copilot/conditional-access-agent-optimization-review-suggestions).
@@ -448,7 +469,7 @@ Get-ChildItem .\policies\*.json | ForEach-Object {
 | 2 | Alert | Το ίδιο sign-in | Email και SMS μέσα σε λίγα λεπτά | Azure Monitor → Alerts |
 | 3 | Contingency | EM πολιτικές σε report-only | Report-only αποτελέσματα στα sign-ins της ομάδας contingency | Sign-in logs → Report-only |
 | 4 | Συνδυασμός | Χρήστης εξαιρεμένος από μία πολιτική MFA | What If δείχνει άλλη πολιτική MFA που τον καλύπτει | What If → Policies that will apply |
-| 5 | Protected actions | Αλλαγή πολιτικής από admin με απλό MFA | Ζητείται phishing-resistant authentication πριν από την αποθήκευση | Admin center |
+| 5 | Protected actions | Αλλαγή πολιτικής από admin με απλό MFA | Η επεξεργασία κλειδώνει με «Click here to reauthenticate» και ζητείται phishing-resistant authentication πριν από την αλλαγή | Admin center |
 | 6 | Policy-as-code | Νέα πολιτική μέσω pipeline με state On στο JSON | Δημιουργείται σε report-only | Policies → State |
 | 7 | Drift | Χειροκίνητη αλλαγή σε πολιτική του baseline | Drift στο επόμενο monitor run (έως 6 ώρες) | Tenant governance → Monitors |
 | 8 | Cross-tenant | Guest από trusted tenant με MFA στο home tenant | Δεν ζητείται δεύτερο MFA, η πολιτική ικανοποιείται | Sign-in logs → Authentication Details |
@@ -470,9 +491,9 @@ Get-ChildItem .\policies\*.json | ForEach-Object {
 | PIM για τους ρόλους που αλλάζουν πολιτικές | Microsoft Entra ID P2 |
 | Policy-as-code με Microsoft Graph | Χωρίς επιπλέον άδεια, πάνω στο P1 |
 | Conditional Access για το service principal του pipeline | Workload Identities Premium |
-| Tenant Configuration Management (30 monitors, 800 resources ανά ημέρα) | Microsoft Entra ID P1 |
-| Cross-tenant trust settings σε πολιτικές | Microsoft Entra ID P1 |
-| Optimization Agent | Microsoft Entra ID P1 και Security Copilot SCU |
+| Tenant Configuration Management (30 monitors, 800 resources ανά ημέρα, 20.000 resources ανά μήνα σε snapshots) | Microsoft Entra ID P1 |
+| Cross-tenant trust settings | Microsoft Entra ID P1 στο δικό σου tenant. Για B2B direct connect, P1 και στα δύο tenants |
+| Optimization Agent | Microsoft Entra ID P1 και Security Copilot. Με Microsoft 365 E5 ή E7 το Security Copilot περιλαμβάνεται (400 SCU ανά 1.000 άδειες τον μήνα, σε σταδιακό rollout). Αλλιώς αγοράζεις SCU, με τουλάχιστον 1 SCU που χρεώνεται κάθε μήνα |
 
 ## Τι σημαίνει για τη συμμόρφωση
 
