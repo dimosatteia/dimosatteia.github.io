@@ -4,7 +4,7 @@ seoTitle: "Conditional Access Μέρος 6: governance και Zero Trust"
 slug: conditional-access-meros-6-governance-zero-trust
 date: 2026-12-21T10:00:00+02:00
 lastmod: 2026-12-21T10:00:00+02:00
-draft: true
+draft: false
 homeHighlight: true
 # Πρώτο στα «Πρόσφατα Άρθρα» στις 21/12: πάνω από την Ημέρα 9 (-34), κάτω από την Ημέρα 10 (-36)
 weight: -35

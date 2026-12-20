@@ -4,7 +4,7 @@ seoTitle: "Hardening Ημέρα 9: Tamper protection σε όλο τον tenant"
 slug: "hardening-imera-09-tamper-protection"
 date: 2026-12-21T08:00:00+02:00
 lastmod: 2026-12-21T08:00:00+02:00
-draft: true
+draft: false
 homeHighlight: true
 weight: -34
 keywords:
@@ -29,7 +29,7 @@ series: ["12 Days of Microsoft 365 Hardening"]
 ShowToc: true
 TocOpen: false
 cover:
-  image: "/images/Hardening-12-Days/hardening-09-defender-tamper-protection-on.webp"
+  image: "/images/Hardening-12-Days/hardening-09-defender-advanced-features-tamper-protection.webp"
   alt: "Ο διακόπτης Tamper protection στη σελίδα Advanced features του Microsoft Defender portal"
   caption: "12 ημέρες Microsoft 365 hardening πριν τα Χριστούγεννα · Ημέρα 9"
   relative: false
@@ -58,12 +58,12 @@ mitre: ["T1685", "T1486", "M1040", "M1054"]
 
 ## Βήμα 1: Ενεργοποίησε το για όλο τον tenant
 
-1. Άνοιξε το [Microsoft Defender portal](https://security.microsoft.com) και πήγαινε στο **Settings → Endpoints → General → Advanced features**. Ή άνοιξε απευθείας το https://security.microsoft.com/preferences2/endpoints.
+1. Άνοιξε το [Microsoft Defender portal](https://security.microsoft.com) και πήγαινε στο **Settings → Endpoints → General → Advanced features**. Στο portal η ενότητα μπορεί να εμφανίζεται ως **Optional features**. Ή άνοιξε απευθείας το https://security.microsoft.com/preferences2/endpoints.
 2. Βρες το **Tamper protection** και γύρισε τον διακόπτη σε **On**.
 3. Πάτα **Save preferences** στο κάτω μέρος της σελίδας.
 
 [![Ο διακόπτης Tamper protection σε On στη σελίδα Advanced features](/images/Hardening-12-Days/hardening-09-defender-advanced-features-tamper-protection.webp)](/images/Hardening-12-Days/hardening-09-defender-advanced-features-tamper-protection.webp)
-> 📷 **Εικόνα 1:** Το **Tamper protection** σε **On** στη σελίδα **Advanced features**.
+> 📷 **Εικόνα 1:** Το **Tamper protection** σε **On** στη σελίδα **Advanced features**, που στο portal εμφανίζεται ως **Optional features**.
 
 Αν διαχειρίζεσαι το tamper protection και με πολιτική Intune, η πολιτική έχει προτεραιότητα. Η ρύθμιση του portal δεν αλλάζει ό,τι ορίζει το Intune. Έλεγξε στο Intune ότι καμία πολιτική **Antivirus** δεν το έχει κλειστό.
 
