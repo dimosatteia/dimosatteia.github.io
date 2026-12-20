@@ -3,7 +3,7 @@
 # date: yyyy-mm-dd (για ταξινόμηση). Κενό όταν η Microsoft δεν δίνει ημερομηνία.
 # delivery: auto (αυτόματη ενημέρωση) | wu-restart (Windows Update, με restart) | hotpatch (Windows Update, χωρίς restart) | manual (μόνο χειροκίνητη λήψη) | mixed (λήψη, auto-upgrade μόνο σε επιλεγμένες εκδόσεις) | gallery (PowerShell Gallery) | portal (νέα έκδοση στο admin center)
 # date: πλήρης (yyyy-mm-dd), μόνο μήνας (yyyy-mm) ή κενό
-# Last verified: 13/12/2026
+# Last verified: 20/12/2026
 
 categories:
   - id: agents
@@ -136,6 +136,15 @@ products:
     name: "Microsoft Defender Antivirus (platform και engine)"
     source: "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-releases#microsoft-defender-antivirus-releases"
     releases:
+      - version: "Platform 4.18.26110.10 / Engine 1.1.26110.10"
+        date: "2026-12-14"
+        delivery: auto
+        summary: >-
+          Η έκδοση Νοεμβρίου. Νέα ρύθμιση AttackSurfaceReductionRequireAdminToUnblock για το
+          unblock των ASR warn detections, με προεπιλογή να απαιτείται administrator. Διορθώσεις
+          σε exclusions που χάνονταν μετά από security intelligence updates, στο catch-up scan
+          και στο controlled folder access. Το Device Control επιβάλλει πλέον τα root elements
+          PolicyGroups και PolicyRules του XML: ελέγχεις τις policies σου πριν τη διάθεση.
       - version: "Platform 4.18.26100.4 / Engine 1.1.26100.4"
         date: "2026-10-27"
         delivery: auto
