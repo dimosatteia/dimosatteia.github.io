@@ -1,0 +1,91 @@
+{{- /* Εθνικός Κατάλογος Αποκλεισμού Κακόβουλων Ιστοτόπων της ΕΑΚ σε CSV για το Microsoft Defender.
+       Δεδομένα: data/eak_katalogos.json και static/downloads/eak/*.csv, που τα ενημερώνει το
+       .github/workflows/eak-katalogos.yml δύο φορές την ημέρα από το cyber.gov.gr.
+       Η σελίδα δεν δείχνει τα κακόβουλα domains: η επίσημη λίστα είναι μόνο στο cyber.gov.gr. Χρήση: {{< eak-katalogos >}} */ -}}
+{{- $d := hugo.Data.eak_katalogos -}}
+{{- if not $d -}}
+<p>Τα δεδομένα του καταλόγου δεν είναι διαθέσιμα αυτή τη στιγμή.</p>
+{{- else -}}
+{{- $cat := time.AsTime (replace $d.catalogUpdated " " "T") -}}
+{{- $chk := time.AsTime $d.checked -}}
+{{- $active := index $d.statuses "Ενεργή" | default 0 -}}
+<div class="not-prose my-6 rounded-xl border border-blue-500/30 bg-blue-500/5 p-5" id="eakKatalogos">
+    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+        <p class="text-[11px] font-mono uppercase tracking-wider text-blue-400">ΕΑΚ · Microsoft Defender</p>
+        <p class="text-xs text-slate-400">Κατάλογος ΕΑΚ: ενημέρωση {{ $cat.Format "02/01/2006 15:04" }} · Τελευταίος έλεγχος: {{ $chk.Format "02/01/2006 15:04" }}</p>
+    </div>
+
+    <div class="grid gap-3 grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-lg border border-slate-700 bg-slate-900/60 p-4">
+            <p class="text-2xl font-semibold text-slate-100">{{ $active }}</p>
+            <p class="text-xs text-slate-400 mt-1">ενεργές εγγραφές στον κατάλογο, από {{ $d.total }} συνολικά</p>
+        </div>
+        <div class="rounded-lg border border-slate-700 bg-slate-900/60 p-4">
+            <p class="text-2xl font-semibold text-slate-100">{{ $d.domains }}</p>
+            <p class="text-xs text-slate-400 mt-1">domains στο CSV για την καρτέλα URLs/Domains</p>
+        </div>
+        <div class="rounded-lg border border-slate-700 bg-slate-900/60 p-4">
+            <p class="text-2xl font-semibold text-slate-100">{{ $d.ips }}</p>
+            <p class="text-xs text-slate-400 mt-1">IP στο CSV για την καρτέλα IP addresses</p>
+        </div>
+        <div class="rounded-lg border border-amber-500/40 bg-amber-500/5 p-4">
+            <p class="text-2xl font-semibold text-amber-200">{{ $d.noExpiry }}</p>
+            <p class="text-xs text-slate-400 mt-1">χωρίς ημερομηνία λήξης στο Defender, γιατί το «Έως» της ΕΑΚ έχει περάσει</p>
+        </div>
+    </div>
+
+    <div class="mt-6">
+        <p class="text-sm font-semibold text-slate-100 mb-3">Αρχεία για import</p>
+        <div class="flex flex-wrap gap-3">
+            {{- range $d.files }}
+            <a href="{{ printf "downloads/eak/%s" .file | relURL }}" download class="inline-flex items-center gap-2 rounded-lg border border-blue-500/50 bg-blue-600/20 px-4 py-2 text-sm font-semibold text-blue-100 hover:bg-blue-600/40">
+                <span aria-hidden="true">⬇️</span>
+                <span>{{ if eq .type "domains" }}Domains{{ else }}IP addresses{{ end }} · {{ .rows }} γραμμές</span>
+                <span class="font-mono text-[11px] text-blue-300">{{ .file }}</span>
+            </a>
+            {{- end }}
+        </div>
+        <p class="text-xs text-slate-400 mt-3">Τα αρχεία ξαναφτιάχνονται μόνα τους όταν αλλάζει ο κατάλογος της ΕΑΚ. Πριν από κάθε import κατέβασε την τελευταία έκδοση.</p>
+    </div>
+
+    <div class="mt-6">
+        <p class="text-sm font-semibold text-slate-100 mb-3">Τι άλλαξε στον κατάλογο</p>
+        {{- with $d.changes }}
+        <ul class="flex flex-col gap-3">
+            {{- range first 5 . }}
+            {{- $t := time.AsTime .detected }}
+            <li class="rounded-lg border border-slate-700 bg-slate-900/60 p-4 text-sm text-slate-300">
+                <p class="text-xs font-mono text-slate-400 mb-2">Εντοπίστηκε {{ $t.Format "02/01/2006 15:04" }}</p>
+                {{- with .added }}<p><span class="font-semibold text-emerald-300">+{{ len . }} νέες εγγραφές.</span> Κατέβασε τα νέα CSV και κάνε ξανά import.</p>{{ end }}
+                {{- with .removed }}<p class="mt-1"><span class="font-semibold text-orange-300">{{ len . }} εγγραφές ανακλήθηκαν ή αφαιρέθηκαν:</span> <span class="font-mono text-xs">{{ delimit . ", " }}</span>. Αν τις είχες περάσει στο Defender, σβήσε τις από τα Indicators.</p>{{ end }}
+            </li>
+            {{- end }}
+        </ul>
+        {{- else }}
+        <p class="text-sm text-slate-400">Δεν έχει εντοπιστεί αλλαγή από την πρώτη ανάγνωση του καταλόγου.</p>
+        {{- end }}
+    </div>
+
+    {{- with $d.revoked }}
+    <div class="mt-6">
+        <p class="text-sm font-semibold text-slate-100 mb-2">Ανακληθείσες εγγραφές</p>
+        <p class="text-xs text-slate-400 mb-3">Η ΕΑΚ τις έχει βγάλει από τον αποκλεισμό, οπότε δεν μπαίνουν στα CSV. Αν τις είχες περάσει παλιότερα στο Defender, σβήσε τις από τα Indicators.</p>
+        <ul class="flex flex-col gap-1 text-sm text-slate-300">
+            {{- range . }}<li><span class="font-mono">{{ .value }}</span> <span class="text-xs text-slate-400">· {{ .status }} · Απόφαση {{ .decision }}</span></li>{{ end }}
+        </ul>
+    </div>
+    {{- end }}
+
+    {{- with $d.invalid }}
+    <div class="mt-6">
+        <p class="text-sm font-semibold text-slate-100 mb-2">Εγγραφές που δεν μπαίνουν στο Defender</p>
+        <p class="text-xs text-slate-400 mb-3">Η τιμή δεν είναι έγκυρο domain ή IP, οπότε ο Defender θα την απέρριπτε στο import. Τη δείχνουμε όπως τη γράφει η ΕΑΚ, χωρίς διόρθωση.</p>
+        <ul class="flex flex-col gap-1 text-sm text-slate-300">
+            {{- range . }}<li><span class="font-mono">{{ .value }}</span> <span class="text-xs text-slate-400">· Απόφαση {{ .decision }}</span></li>{{ end }}
+        </ul>
+    </div>
+    {{- end }}
+
+    <p class="mt-6 text-xs text-slate-400 leading-relaxed">Πηγή: <a href="{{ $d.source }}" target="_blank" rel="noopener" class="text-blue-400 hover:text-blue-300 underline underline-offset-2">Εθνικός Κατάλογος Αποκλεισμού Κακόβουλων Ιστοτόπων, Εθνική Αρχή Κυβερνοασφάλειας</a>, με τους <a href="https://cyber.gov.gr/oroi-chrisis/" target="_blank" rel="noopener" class="text-blue-400 hover:text-blue-300 underline underline-offset-2">όρους χρήσης</a> της ΕΑΚ ({{ $d.license }}). Ο κατάλογος μεταφέρεται αναλλοίωτος σε μορφή CSV για το Microsoft Defender. Η επίσημη και νομικά δεσμευτική έκδοση είναι μόνο αυτή στο cyber.gov.gr.</p>
+</div>
+{{- end -}}

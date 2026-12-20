@@ -1,0 +1,69 @@
+name: Update EAK blocklist (Defender CSV)
+
+# Διαβάζει τον Εθνικό Κατάλογο Αποκλεισμού Κακόβουλων Ιστοτόπων της Εθνικής Αρχής Κυβερνοασφάλειας
+# (https://cyber.gov.gr/ethnikos-katalogos-apokleismoy-kakovoylon-istotopon/) δύο φορές την ημέρα,
+# ξαναφτιάχνει τα CSV για import στο Microsoft Defender (static/downloads/eak/) και το data/eak_katalogos.json
+# για τη σελίδα /katalogos-eak-defender/. Κανόνας: block σε κάθε εγγραφή με Κατάσταση «Ενεργή».
+# Αν ο server της ΕΑΚ δεν απαντήσει σωστά, το job αποτυγχάνει χωρίς να αλλάξει κανένα αρχείο,
+# και το GitHub στέλνει email για την αποτυχία.
+
+on:
+  schedule:
+    # 07:23 και 19:23 ώρα Ελλάδας τον χειμώνα (08:23 και 20:23 το καλοκαίρι)
+    - cron: "23 5,17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write   # για να ξεκινήσει το deploy: ένα push από το GITHUB_TOKEN δεν ενεργοποιεί το hugo.yml
+
+concurrency:
+  group: eak-katalogos
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the EAK blocklist
+        run: |
+          # Τα ίδια headers που στέλνει ο browser όταν ανοίγει τη σελίδα του Καταλόγου.
+          curl -sS --fail --retry 3 --retry-delay 20 --compressed --max-time 60 \
+            -H "Accept: application/json" \
+            -H "Accept-Language: el-GR,el;q=0.9,en;q=0.8" \
+            -H "Referer: https://cyber.gov.gr/ethnikos-katalogos-apokleismoy-kakovoylon-istotopon/" \
+            -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0" \
+            "https://cyber.gov.gr/wp-json/cyber/v1/datatable/12" \
+            -o "$RUNNER_TEMP/eak.json"
+          echo "Μέγεθος απάντησης: $(wc -c < "$RUNNER_TEMP/eak.json") bytes"
+
+      - name: Build the Defender CSV files
+        run: python3 .github/scripts/eak_katalogos.py "$RUNNER_TEMP/eak.json" data/eak_katalogos.json static/downloads/eak
+
+      - name: Commit if the catalog changed
+        id: commit
+        run: |
+          # Το πεδίο "checked" αλλάζει σε κάθε run. Κάνουμε commit μόνο όταν αλλάξει η ημερομηνία του καταλόγου,
+          # οι ενεργές ή οι ανακληθείσες εγγραφές, ή το πλήθος των indicators χωρίς λήξη (όταν περνά μια ημερομηνία «Έως»).
+          sig='import json,sys,hashlib;d=json.load(open(sys.argv[1]) if len(sys.argv)>1 else sys.stdin);print(d["catalogUpdated"].replace(" ","_"), d["noExpiry"], hashlib.sha1(json.dumps([d["activeValues"],d["revokedValues"]]).encode()).hexdigest()[:12])'
+          new=$(python3 -c "$sig" data/eak_katalogos.json)
+          old=$(git show HEAD:data/eak_katalogos.json 2>/dev/null | python3 -c "$sig" 2>/dev/null || echo none)
+          if [ "$new" = "$old" ]; then
+            echo "Ο κατάλογος δεν άλλαξε ($new)."
+            exit 0
+          fi
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add data/eak_katalogos.json static/downloads/eak/
+          git commit -m "Update EAK blocklist Defender CSV ($new)"
+          git pull --rebase origin main
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy the site
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run hugo.yml --ref main
