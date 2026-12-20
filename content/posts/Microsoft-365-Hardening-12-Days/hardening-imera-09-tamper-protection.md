@@ -38,13 +38,13 @@ verification:
     status: "Generally Available"
     license: "Η σελίδα cloud protection το αναφέρει στο Defender for Endpoint Plan 2· διαθέσιμο και στο Defender for Business"
     source: "https://learn.microsoft.com/en-us/defender-endpoint/tamper-protection-windows-configure"
-    verified: 2026-12-11
+    verified: 2026-12-20
 mitre: ["T1685", "T1486", "M1040", "M1054"]
 ---
 
 > 🎄 **Ημέρα 9 από 12** της σειράς [12 ημέρες Microsoft 365 hardening πριν τα Χριστούγεννα](/series/12-days-of-microsoft-365-hardening/).
 
-Ένας επιτιθέμενος που έχει αποκτήσει δικαιώματα διαχειριστή σε έναν υπολογιστή θέλει πρώτα να κάνει το antivirus τυφλό. Απενεργοποιεί το real-time protection, το behavior monitoring και το cloud protection, και μετά τρέχει ό,τι θέλει. Χθες έβαλες ASR rules. Χωρίς tamper protection, ένας τοπικός διαχειριστής μπορεί να τα κλείσει με μία εντολή.
+Ένας επιτιθέμενος που έχει αποκτήσει δικαιώματα διαχειριστή σε έναν υπολογιστή θέλει πρώτα να κάνει το antivirus τυφλό. Απενεργοποιεί το real-time protection, το behavior monitoring και το cloud protection, και μετά τρέχει ό,τι θέλει. Χθες έβαλες ASR rules. Σήμερα κλειδώνεις το ίδιο το antivirus. Χωρίς tamper protection, ένας τοπικός διαχειριστής κλείνει το real-time protection με μία εντολή.
 
 Το **tamper protection** κλειδώνει τις βασικές ρυθμίσεις του Microsoft Defender Antivirus στις ασφαλείς τιμές τους. Αλλαγές από εφαρμογές, scripts ή τον τοπικό διαχειριστή μπορεί να φαίνεται ότι πέτυχαν, αλλά δεν εφαρμόζονται. Σε νέες εγκαταστάσεις είναι ήδη ενεργό ως μέρος του built-in protection. Σε παλιότερες, δεν το ξέρεις μέχρι να το ελέγξεις.
 
@@ -54,6 +54,7 @@ mitre: ["T1685", "T1486", "M1040", "M1054"]
 - **Ρόλος:** δικαίωμα **Core security settings (manage)** στο unified RBAC του Defender, που το έχουν οι ρόλοι Security Administrator και Security Operator.
 - **Συσκευές onboarded στο Defender for Endpoint.** Σε συσκευή που δεν είναι onboarded, το tamper protection εμφανίζεται ως **Not applicable**.
 - **Cloud-delivered protection ενεργό.** Από την έκδοση πλατφόρμας `4.18.2111.5` και μετά, το tamper protection το ενεργοποιεί μόνο του.
+- **Έκδοση Defender Antivirus:** platform `4.18.2010.7` και engine `1.1.17600.5` ή νεότερες.
 
 ## Βήμα 1: Ενεργοποίησε το για όλο τον tenant
 
@@ -65,6 +66,8 @@ mitre: ["T1685", "T1486", "M1040", "M1054"]
 > 📷 **Εικόνα 1:** Το **Tamper protection** σε **On** στη σελίδα **Advanced features**.
 
 Αν διαχειρίζεσαι το tamper protection και με πολιτική Intune, η πολιτική έχει προτεραιότητα. Η ρύθμιση του portal δεν αλλάζει ό,τι ορίζει το Intune. Έλεγξε στο Intune ότι καμία πολιτική **Antivirus** δεν το έχει κλειστό.
+
+Στο Intune μπορεί να δεις τη ρύθμιση με νέο όνομα: **Configuration protection (Device)** αντί για **Tamper Protection**. Είναι το configuration protection, που είναι σε Preview. Αν το ενεργοποιήσεις, το tamper protection κλείνει, εκτός αν άλλη πολιτική το κρατά ρητά σε **On**. Γι' αυτό μπορεί να δεις συσκευές ως μη συμμορφούμενες στο query του Βήματος 2.
 
 ## Βήμα 2: Βρες τις συσκευές όπου δεν ισχύει
 
@@ -90,7 +93,7 @@ DeviceTvmSecureConfigurationAssessment
 | project DeviceName, OSPlatform, ConfigurationName, Timestamp
 ```
 
-Το query παίρνει τους ελέγχους ασφαλούς παραμετροποίησης του Defender Vulnerability Management που αφορούν το tamper protection, χωρίς να χρειάζεται να ξέρεις τον κωδικό τους. Όσες συσκευές βγαίνουν εδώ θέλουν διερεύνηση: έχουν πολιτική που το κλείνει, ή τρέχουν παλιά έκδοση πλατφόρμας.
+Το query παίρνει τους ελέγχους ασφαλούς παραμετροποίησης του Defender Vulnerability Management που αφορούν το tamper protection, χωρίς να χρειάζεται να ξέρεις τον κωδικό τους. Όσες συσκευές βγαίνουν εδώ θέλουν διερεύνηση. Μπορεί να έχουν πολιτική που το κλείνει, παλιά έκδοση πλατφόρμας ή configuration protection χωρίς tamper protection.
 
 ## Πώς ελέγχεις ότι δουλεύει
 
@@ -107,7 +110,9 @@ Get-MpComputerStatus | Select-Object RealTimeProtectionEnabled
 DeviceEvents
 | where Timestamp > ago(10d)
 | where ActionType == "TamperingAttempt"
-``` Αν χρειαστεί ποτέ να αλλάξεις μια προστατευμένη ρύθμιση για διάγνωση, η Microsoft προτείνει το **troubleshooting mode** και όχι το κλείσιμο του tamper protection.
+```
+
+Αν χρειαστεί ποτέ να αλλάξεις μια προστατευμένη ρύθμιση για διάγνωση, η Microsoft προτείνει το **troubleshooting mode** και όχι το κλείσιμο του tamper protection.
 
 [![Η έξοδος του Get-MpComputerStatus με IsTamperProtected True](/images/Hardening-12-Days/hardening-09-powershell-get-mpcomputerstatus-real-time-protection.webp)](/images/Hardening-12-Days/hardening-09-powershell-get-mpcomputerstatus-real-time-protection.webp)
 > 📷 **Εικόνα 2:** Το `Get-MpComputerStatus` μετά την προσπάθεια απενεργοποίησης: το real-time protection μένει ενεργό.
@@ -132,4 +137,4 @@ DeviceEvents
 
 Επιπλέον πηγές: [Tamper protection overview](https://learn.microsoft.com/en-us/defender-endpoint/tamper-protection-overview) · [Configure cloud protection in Microsoft Defender Antivirus](https://learn.microsoft.com/en-us/defender-endpoint/cloud-protection-configure) · [Review and edit settings in Microsoft Defender for Business](https://learn.microsoft.com/en-us/defender-business/mdb-portal-advanced-feature-settings).
 
-Τελευταίος έλεγχος στοιχείων: 11 Δεκ 2026.
+Τελευταίος έλεγχος στοιχείων: 20 Δεκ 2026.
