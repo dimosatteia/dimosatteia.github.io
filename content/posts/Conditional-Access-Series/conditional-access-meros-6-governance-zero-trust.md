@@ -86,7 +86,7 @@ verification:
     source: "https://learn.microsoft.com/en-us/entra/external-id/cross-tenant-access-settings-b2b-collaboration"
     verified: 2026-12-20
   - feature: "Optimization Agent: policy consolidation και MFA gap analysis"
-    status: "Generally Available"
+    status: "Generally Available (ορισμένες λειτουργίες σε Preview)"
     license: "Microsoft Entra ID P1 και Microsoft Security Copilot (περιλαμβάνεται σε Microsoft 365 E5/E7, αλλιώς provisioned SCU)"
     source: "https://learn.microsoft.com/en-us/entra/security-copilot/conditional-access-agent-optimization"
     verified: 2026-12-20
@@ -151,7 +151,7 @@ SigninLogs
 | project TimeGenerated, UserPrincipalName, AppDisplayName, IPAddress, ResultType
 ```
 
-Το alert ενεργοποιείται όταν τα αποτελέσματα είναι **περισσότερα από 0** και στέλνει email και SMS μέσω ενός action group. Τη συχνότητα ελέγχου την ορίζεις εσύ. Η Microsoft δεν δίνει τιμή, εμείς προτείνουμε **5 λεπτά**.
+Το alert ενεργοποιείται όταν τα αποτελέσματα είναι **περισσότερα από 0**, με severity **0 - Critical**. Στο **Frequency of evaluation** ορίζεις πόσο συχνά τρέχει το query, π.χ. **5 λεπτά** όπως στο παράδειγμα της Microsoft. Η ειδοποίηση φεύγει με email και SMS μέσω ενός action group.
 
 [![Το Alert logic ενός alert rule στο Azure Monitor για break-glass λογαριασμούς](/images/Conditional-Access/ca-p6-break-glass-alert.webp)](/images/Conditional-Access/ca-p6-break-glass-alert.webp)
 > 📷 **Εικόνα 1:** Το Alert logic του alert rule: Static threshold, Operator Greater than, Threshold value 0, Frequency of evaluation 5 minutes. Screenshot © Microsoft, από το [Manage emergency access accounts in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access).
@@ -240,7 +240,7 @@ EMnnn - ENABLE IN EMERGENCY: [Disruption][i/n] - [Apps] - [Controls] [Conditions
 GET https://graph.microsoft.com/v1.0/identity/conditionalAccess/policies?$filter=conditions/applications/includeApplications/any(a:a eq 'All') and conditions/applications/excludeApplications/any()&$select=id,displayName
 ```
 
-Η πιο καθαρή λύση είναι αυτή που προτείνει ήδη η Microsoft: μια βασική πολιτική MFA σε **All users και All resources χωρίς εξαιρέσεις εφαρμογών**.
+Η Microsoft γράφει ότι η αλλαγή δεν επηρεάζει όσους δεν έχουν εξαιρέσεις εφαρμογών σε πολιτικές All resources. Γι' αυτό η πιο καθαρή λύση είναι αυτή που προτείνει ήδη η Microsoft: μια βασική πολιτική MFA σε **All users και All resources χωρίς εξαιρέσεις εφαρμογών**.
 
 ### Πώς βρίσκεις συγκρούσεις πριν τις βρουν οι χρήστες
 
@@ -405,7 +405,7 @@ Get-ChildItem .\policies\*.json | ForEach-Object {
 - **Το trust δεν καταργεί την πολιτική.** Η πολιτική MFA εξακολουθεί να εφαρμόζεται. Απλώς ικανοποιείται με το MFA που έγινε στο home tenant.
 - **Εμπιστεύεσαι τη διαδικασία του άλλου.** Με το Trust compliant devices δέχεσαι την αξιολόγηση συμμόρφωσης του άλλου οργανισμού. Ενεργοποίησέ το μόνο για οργανισμούς που γνωρίζεις, στο Organizational settings, όχι στο Default.
 - **Το B2B direct connect το απαιτεί.** Για Teams shared channels με πολιτικές MFA, το trust για MFA είναι προϋπόθεση.
-- **Το GDAP είναι ειδική περίπτωση.** Οι τεχνικοί ενός Cloud Service Provider με granular delegated admin privileges κάνουν πάντα MFA στο δικό τους tenant, και αυτό γίνεται πάντα αποδεκτό στο δικό σου.
+- **Το GDAP είναι ειδική περίπτωση.** Για τους τεχνικούς ενός Cloud Service Provider με granular delegated admin privileges η ρύθμιση trust δεν εφαρμόζεται. Κάνουν πάντα MFA στο δικό τους tenant, και αυτό γίνεται πάντα αποδεκτό στο δικό σου.
 
 Μια προσοχή ακόμη: αν εμπιστεύεσαι το MFA των guests, εξαίρεσέ τους από την πολιτική **MFA registration** του ID Protection. Αλλιώς δεν μπορούν να ικανοποιήσουν και τις δύο.
 
@@ -446,14 +446,14 @@ Get-ChildItem .\policies\*.json | ForEach-Object {
 
 - **Policy consolidation:** εντοπίζει πολιτικές με ίδια grant controls. Δύο πολιτικές συγχωνεύονται αν διαφέρουν σε έως δύο conditions ή controls.
 - **Deep analysis:** βρίσκει πολιτικές με υπερβολικά πολλές εξαιρέσεις, που αφήνουν κενά, ή **καθόλου** εξαιρέσεις, που σημαίνει κίνδυνο lockout, και προτείνει ρητή εξαίρεση των break-glass.
-- **MFA gap analysis:** εντοπίζει χρήστες που δεν καλύπτονται από καμία πολιτική με MFA ή authentication strengths, σε όλο τον tenant. Οι report-only πολιτικές δεν μετρούν ως κάλυψη. Δεν ελέγχει ακόμη device compliance ή legacy authentication.
+- **MFA gap analysis:** εντοπίζει χρήστες που δεν καλύπτονται από καμία πολιτική με MFA ή authentication strengths, σε όλο τον tenant. Εξετάζει και τις ενεργές και τις report-only πολιτικές, αλλά οι report-only δεν μετρούν ως κάλυψη. Δεν ελέγχει ακόμη device compliance ή legacy authentication.
 
 Κάθε run εξετάζει έως 40 ζεύγη παρόμοιων πολιτικών, 300 χρήστες και 150 εφαρμογές. Ο agent καλύπτει πλέον και agent identities, με προτάσεις για risky agents (P2), και παίρνει σήμα από το Microsoft Defender, με την ένδειξη «Linked to Defender».
 
 [![Πρόταση του Optimization Agent με MFA gap analysis](/images/Conditional-Access/ca-p6-agent-deep-analysis.webp)](/images/Conditional-Access/ca-p6-agent-deep-analysis.webp)
 > 📷 **Εικόνα 7:** Μια πρόταση του Optimization Agent: 20 χρήστες χωρίς MFA, νέα πολιτική σε report-only, User impact και MFA gap analysis, με τα κουμπιά Review policy changes και Turn on policy. Screenshot © Microsoft, από το [Review and apply suggestions from the Conditional Access Optimization Agent](https://learn.microsoft.com/en-us/entra/security-copilot/conditional-access-agent-optimization-review-suggestions).
 
-Ο agent δεν αλλάζει τίποτα χωρίς έγκριση admin, και κάθε νέα πολιτική που προτείνει δημιουργείται σε report-only. Αν δουλεύεις με policy-as-code, η πρόταση του agent είναι **input για pull request**, όχι αλλαγή κατευθείαν στον tenant. Αλλιώς το repository και ο tenant αποκλίνουν.
+Ο agent δεν αλλάζει υπάρχουσα πολιτική χωρίς έγκριση admin, και κάθε νέα πολιτική που προτείνει δημιουργείται σε report-only. Αν δουλεύεις με policy-as-code, η πρόταση του agent είναι **input για pull request**, όχι αλλαγή κατευθείαν στον tenant. Αλλιώς το repository και ο tenant αποκλίνουν.
 
 ## Security considerations
 

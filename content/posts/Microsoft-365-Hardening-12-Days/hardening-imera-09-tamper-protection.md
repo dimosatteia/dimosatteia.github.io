@@ -10,7 +10,7 @@ weight: -34
 keywords:
   - tamper protection
   - Microsoft Defender Antivirus tamper protection
-  - Advanced features Defender portal
+  - Optional features Defender portal
   - Get-MpComputerStatus IsTamperProtected
   - ransomware disable antivirus
   - troubleshooting mode
@@ -30,7 +30,7 @@ ShowToc: true
 TocOpen: false
 cover:
   image: "/images/Hardening-12-Days/hardening-09-defender-advanced-features-tamper-protection.webp"
-  alt: "Ο διακόπτης Tamper protection στη σελίδα Advanced features του Microsoft Defender portal"
+  alt: "Ο διακόπτης Tamper protection στη σελίδα Optional features του Microsoft Defender portal"
   caption: "12 ημέρες Microsoft 365 hardening πριν τα Χριστούγεννα · Ημέρα 9"
   relative: false
 verification:
@@ -58,12 +58,12 @@ mitre: ["T1685", "T1486", "M1040", "M1054"]
 
 ## Βήμα 1: Ενεργοποίησε το για όλο τον tenant
 
-1. Άνοιξε το [Microsoft Defender portal](https://security.microsoft.com) και πήγαινε στο **Settings → Endpoints → General → Advanced features**. Στο portal η ενότητα μπορεί να εμφανίζεται ως **Optional features**. Ή άνοιξε απευθείας το https://security.microsoft.com/preferences2/endpoints.
+1. Άνοιξε το [Microsoft Defender portal](https://security.microsoft.com) και πήγαινε στο **Settings → Endpoints → General → Optional features**. Στο Microsoft Learn η ίδια σελίδα λέγεται ακόμα **Advanced features**. Ή άνοιξε απευθείας το https://security.microsoft.com/preferences2/endpoints.
 2. Βρες το **Tamper protection** και γύρισε τον διακόπτη σε **On**.
 3. Πάτα **Save preferences** στο κάτω μέρος της σελίδας.
 
-[![Ο διακόπτης Tamper protection σε On στη σελίδα Advanced features](/images/Hardening-12-Days/hardening-09-defender-advanced-features-tamper-protection.webp)](/images/Hardening-12-Days/hardening-09-defender-advanced-features-tamper-protection.webp)
-> 📷 **Εικόνα 1:** Το **Tamper protection** σε **On** στη σελίδα **Advanced features**, που στο portal εμφανίζεται ως **Optional features**.
+[![Ο διακόπτης Tamper protection σε On στη σελίδα Optional features](/images/Hardening-12-Days/hardening-09-defender-advanced-features-tamper-protection.webp)](/images/Hardening-12-Days/hardening-09-defender-advanced-features-tamper-protection.webp)
+> 📷 **Εικόνα 1:** Το **Tamper protection** σε **On** στη σελίδα **Optional features**.
 
 Αν διαχειρίζεσαι το tamper protection και με πολιτική Intune, η πολιτική έχει προτεραιότητα. Η ρύθμιση του portal δεν αλλάζει ό,τι ορίζει το Intune. Έλεγξε στο Intune ότι καμία πολιτική **Antivirus** δεν το έχει κλειστό.
 
@@ -97,14 +97,19 @@ DeviceTvmSecureConfigurationAssessment
 
 ## Πώς ελέγχεις ότι δουλεύει
 
-Σε μια συσκευή δοκιμής, άνοιξε PowerShell ως διαχειριστής και δοκίμασε:
+Σε μια συσκευή δοκιμής, άνοιξε PowerShell ως διαχειριστής.
 
-```powershell
-Set-MpPreference -DisableRealtimeMonitoring $true
-Get-MpComputerStatus | Select-Object RealTimeProtectionEnabled
-```
+1. Βεβαιώσου πρώτα ότι το tamper protection ισχύει στη συσκευή. Το `IsTamperProtected` πρέπει να είναι `True`, αλλιώς η επόμενη εντολή κλείνει πραγματικά το real-time protection:
+   ```powershell
+   Get-MpComputerStatus | Select-Object IsTamperProtected, RealTimeProtectionEnabled
+   ```
+2. Δοκίμασε να κλείσεις το real-time protection και ξαναδές την κατάσταση:
+   ```powershell
+   Set-MpPreference -DisableRealtimeMonitoring $true
+   Get-MpComputerStatus | Select-Object IsTamperProtected, RealTimeProtectionEnabled
+   ```
 
-Το real-time protection πρέπει να μείνει `True`. Η προσπάθεια καταγράφεται και στο **Advanced hunting**:
+Και τα δύο πρέπει να μείνουν `True`. Η προσπάθεια καταγράφεται και στο **Advanced hunting**:
 
 ```kusto
 DeviceEvents
@@ -114,7 +119,7 @@ DeviceEvents
 
 Αν χρειαστεί ποτέ να αλλάξεις μια προστατευμένη ρύθμιση για διάγνωση, η Microsoft προτείνει το **troubleshooting mode** και όχι το κλείσιμο του tamper protection.
 
-[![Η έξοδος του Get-MpComputerStatus με IsTamperProtected True](/images/Hardening-12-Days/hardening-09-powershell-get-mpcomputerstatus-real-time-protection.webp)](/images/Hardening-12-Days/hardening-09-powershell-get-mpcomputerstatus-real-time-protection.webp)
+[![Η έξοδος του Get-MpComputerStatus με IsTamperProtected και RealTimeProtectionEnabled True πριν και μετά το Set-MpPreference](/images/Hardening-12-Days/hardening-09-powershell-get-mpcomputerstatus-real-time-protection.webp)](/images/Hardening-12-Days/hardening-09-powershell-get-mpcomputerstatus-real-time-protection.webp)
 > 📷 **Εικόνα 2:** Το `Get-MpComputerStatus` μετά την προσπάθεια απενεργοποίησης: το real-time protection μένει ενεργό.
 
 ## Σύνδεση με ΚΥΑ 1689/2025, NIS2, ISO 27001 και GDPR
@@ -125,7 +130,7 @@ DeviceEvents
 - **ISO/IEC 27001 [A.8.7](/iso-27001/#A-8-7) και [A.8.9](/iso-27001/#A-8-9):** protection against malware, configuration management.
 - **GDPR [32.1.β](/gdpr/#32-1-β):** ακεραιότητα και ανθεκτικότητα των συστημάτων.
 
-Τεκμήρια για τον ελεγκτή: screenshot της σελίδας **Advanced features**, το αποτέλεσμα του query με τις μη συμμορφούμενες συσκευές, και τι έγινε για την καθεμία.
+Τεκμήρια για τον ελεγκτή: screenshot της σελίδας **Optional features**, το αποτέλεσμα του query με τις μη συμμορφούμενες συσκευές, και τι έγινε για την καθεμία.
 
 **Αύριο, Ημέρα 10:** Windows LAPS, ώστε κάθε υπολογιστής να έχει άλλο τοπικό password.
 
