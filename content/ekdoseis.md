@@ -11,6 +11,8 @@ newDays: 14
 # Αρχική: πρώτο στα «Πρόσφατα Άρθρα» (homeFeed + weight -7, το νεότερο ανάμεσα στα -7) και στη γραμμή «🆕 Νέο άρθρο:» (homeHighlight)
 homeFeed: true
 homeHighlight: true
+# Εμφανίζεται στην αρχική ως «🔄 Ενημέρωση:». Σβήσε τη γραμμή όταν δεν θες πια να φαίνεται.
+homeUpdate: true
 weight: -7
 cover:
   image: "/images/tools/ekdoseis.webp"
