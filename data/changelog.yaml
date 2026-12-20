@@ -1,0 +1,29 @@
+# data/changelog.yaml
+# Τι άλλαξε στο site. Από εδώ βγαίνουν:
+#   - η σελίδα «Τι άλλαξε στο site» (/allages/, layouts/_default/allages.html)
+#   - ο αριθμός έκδοσης στο footer (layouts/partials/footer.html), με link στη σελίδα
+#   - το tag και το GitHub Release (.github/workflows/release.yml)
+# Μία έκδοση σε κάθε «Πάμε LIVE», στο ίδιο commit. Η ΝΕΟΤΕΡΗ έκδοση είναι ΠΑΝΤΑ ΠΡΩΤΗ.
+# version: dd.mm.yyyy.N. Το N είναι αύξων αριθμός όλων των εκδόσεων και δεν μηδενίζει ποτέ.
+# date:    η ώρα που βγαίνει live (yyyy-mm-ddThh:mm:ss+02:00 τον χειμώνα, +03:00 το καλοκαίρι).
+# items:   type new (Νέο) | fix (Διόρθωση) | update (Ενημέρωση) | internal (μόνο στο repo, δεν φαίνεται στη σελίδα)
+#          text: μία σύντομη πρόταση στα Ελληνικά. url: προαιρετικό link μέσα στο site.
+# commit:  προαιρετικό. Το SHA του main για το tag, όταν η έκδοση γράφεται στο changelog μετά το push της.
+
+releases:
+  - version: "20.12.2026.1"
+    date: 2026-12-20T21:27:00+02:00
+    items:
+      - type: new
+        text: "Η σελίδα «Τι άλλαξε στο site» και ο αριθμός έκδοσης στο κάτω μέρος κάθε σελίδας: κάθε δημοσίευση παίρνει πλέον αριθμό, ώστε να βλέπεις τι άλλαξε και πότε."
+        url: /allages/
+      - type: update
+        text: "Αρχική: ό,τι νέο ή ενημερωμένο εμφανίζεται πρώτο, είτε είναι νέο άρθρο είτε ενημέρωση σελίδας, και φεύγει μόνο του μετά από 7 ημέρες."
+        url: /
+      - type: update
+        text: "Εκδόσεις: Microsoft Defender Antivirus Platform 4.18.26110.10 / Engine 1.1.26110.10 και το νέο Intune Local AI Agent Baseline - OpenClaw (Preview)."
+        url: /ekdoseis/
+      - type: internal
+        text: "GitHub Action release.yml: tag και GitHub Release για κάθε νέα έκδοση του data/changelog.yaml."
+      - type: internal
+        text: "Ενιαία ταυτότητα στα commits (DimAttCySec) και καθάρισμα παλιών branches του repository."

@@ -1,0 +1,59 @@
+name: Release from changelog
+
+# Σε κάθε push στο main που αλλάζει το data/changelog.yaml, φτιάχνει tag και GitHub Release
+# για κάθε έκδοση του changelog που δεν έχει ακόμα tag (v + version, π.χ. v21.12.2026.1).
+# Το κείμενο του Release είναι οι γραμμές της έκδοσης, μαζί με τις εσωτερικές (type: internal).
+# Το tag δείχνει στο commit του push. Αν η έκδοση έχει πεδίο commit, δείχνει σε εκείνο.
+
+on:
+  push:
+    branches: [main]
+    paths: [data/changelog.yaml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-from-changelog
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create missing tags and releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          pip install --quiet pyyaml
+          python3 - <<'PY'
+          import os, subprocess, yaml, datetime
+          labels = {"new": "Νέο", "fix": "Διόρθωση", "update": "Ενημέρωση", "internal": "Εσωτερικό"}
+          data = yaml.safe_load(open("data/changelog.yaml", encoding="utf-8"))
+          tags = set(subprocess.run(["git", "tag", "--list"], capture_output=True, text=True).stdout.split())
+          now = datetime.datetime.now(datetime.timezone.utc)
+          # Από την παλαιότερη προς τη νεότερη, ώστε τα Releases να δημιουργούνται με τη σωστή σειρά
+          for r in reversed(data.get("releases", [])):
+              tag = "v" + str(r["version"])
+              d = r["date"]
+              if isinstance(d, str):
+                  d = datetime.datetime.fromisoformat(d)
+              if d > now or tag in tags:
+                  continue
+              lines = []
+              for it in r.get("items", []):
+                  url = it.get("url")
+                  text = it["text"] + (f" (https://thecybersec.gr{url})" if url else "")
+                  lines.append(f"- **{labels.get(it['type'], it['type'])}:** {text}")
+              notes = f"Έκδοση {r['version']}, {d.strftime('%d/%m/%Y %H:%M')}\n\n" + "\n".join(lines) + "\n"
+              open("notes.md", "w", encoding="utf-8").write(notes)
+              target = str(r.get("commit") or os.environ["GITHUB_SHA"])
+              subprocess.run(["gh", "release", "create", tag, "--target", target,
+                              "--title", tag, "--notes-file", "notes.md"], check=True)
+              print("Created", tag)
+          PY

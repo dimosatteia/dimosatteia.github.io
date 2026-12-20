@@ -1,0 +1,59 @@
+{{ define "main" }}
+{{- /*
+  Σελίδα «Τι άλλαξε στο site» (/allages/), με το ίδιο πλάτος και τις ίδιες κάρτες με τις σελίδες «Εργαλεία» και «Εκδόσεις».
+  Δεδομένα: data/changelog.yaml (η νεότερη έκδοση πρώτη). Μία έκδοση σε κάθε «Πάμε LIVE».
+  Οι γραμμές με type: internal δεν εμφανίζονται εδώ: μένουν στο repo και στο GitHub Release.
+  Μια έκδοση με ώρα στο μέλλον δεν εμφανίζεται ακόμα (π.χ. όταν το push γίνεται πριν την ώρα της).
+*/ -}}
+{{- $types := dict
+    "new"    (slice "🆕 Νέο" "border-emerald-500/50 text-emerald-300 bg-emerald-500/10")
+    "fix"    (slice "🛠️ Διόρθωση" "border-orange-500/50 text-orange-300 bg-orange-500/10")
+    "update" (slice "🔄 Ενημέρωση" "border-sky-500/50 text-sky-300 bg-sky-500/10") -}}
+{{- $releases := slice -}}
+{{- range hugo.Data.changelog.releases -}}
+  {{- if le (time.AsTime .date).Unix now.Unix }}{{ $releases = $releases | append . }}{{ end -}}
+{{- end -}}
+
+<main class="flex-grow max-w-[1400px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-6">
+
+    <header>
+        <p class="text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-2">Changelog · {{ with index $releases 0 }}Τρέχουσα έκδοση v{{ .version }}{{ end }}</p>
+        <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-slate-100 mb-3 leading-tight">{{ .Title }}</h1>
+        {{ with .Description }}<p class="text-sm text-slate-400 max-w-3xl leading-relaxed">{{ . }}</p>{{ end }}
+    </header>
+
+    {{ with .Content }}
+    <div class="glass-card p-6 rounded-xl prose prose-invert prose-slate max-w-none prose-a:text-blue-400 hover:prose-a:text-blue-300">
+        {{ . }}
+    </div>
+    {{ end }}
+
+    <section aria-label="Εκδόσεις του site" class="flex flex-col gap-4">
+        {{ range $i, $r := $releases }}
+        {{- $t := time.AsTime $r.date -}}
+        {{- $items := where $r.items "type" "ne" "internal" -}}
+        {{- if $items }}
+        <article id="v{{ $r.version }}" class="glass-card rounded-xl p-6 flex flex-col gap-4">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 class="m-0 text-lg font-bold text-slate-100 font-mono">
+                    <a href="#v{{ $r.version }}" class="hover:text-blue-300">v{{ $r.version }}</a>
+                    {{ if eq $i 0 }}<span class="ml-2 align-middle text-[11px] font-sans font-semibold px-2 py-0.5 rounded-full border border-emerald-500/50 text-emerald-300 bg-emerald-500/10">Τρέχουσα</span>{{ end }}
+                </h2>
+                <p class="m-0 text-[11px] font-mono text-slate-500">{{ $t.Format "02/01/2006 15:04" }}</p>
+            </div>
+            <ul class="m-0 p-0 list-none flex flex-col gap-3">
+                {{ range $items }}
+                {{- $ty := index $types .type | default (slice .type "border-slate-600 text-slate-300 bg-slate-800") -}}
+                <li class="flex flex-col sm:flex-row sm:items-start gap-2">
+                    <span class="shrink-0 inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full border {{ index $ty 1 }}">{{ index $ty 0 }}</span>
+                    <span class="text-sm text-slate-300 leading-relaxed">{{ with .url }}<a href="{{ . | relURL }}" class="text-blue-400 hover:text-blue-300 underline underline-offset-2">{{ end }}{{ .text }}{{ with .url }}</a>{{ end }}</span>
+                </li>
+                {{ end }}
+            </ul>
+        </article>
+        {{- end }}
+        {{ end }}
+    </section>
+
+</main>
+{{ end }}
