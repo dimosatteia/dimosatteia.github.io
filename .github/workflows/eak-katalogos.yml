@@ -29,14 +29,20 @@ jobs:
 
       - name: Fetch the EAK blocklist
         run: |
-          # Τα ίδια headers που στέλνει ο browser όταν ανοίγει τη σελίδα του Καταλόγου.
-          curl -sS --fail --retry 3 --retry-delay 20 --compressed --max-time 60 \
-            -H "Accept: application/json" \
-            -H "Accept-Language: el-GR,el;q=0.9,en;q=0.8" \
-            -H "Referer: https://cyber.gov.gr/ethnikos-katalogos-apokleismoy-kakovoylon-istotopon/" \
-            -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0" \
-            "https://cyber.gov.gr/wp-json/cyber/v1/datatable/12" \
-            -o "$RUNNER_TEMP/eak.json"
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+          PAGE="https://cyber.gov.gr/ethnikos-katalogos-apokleismoy-kakovoylon-istotopon/"
+          JAR="$RUNNER_TEMP/eak.cookies"
+          # 1. Ανοίγουμε τη σελίδα όπως ο browser: κρατάμε τα cookies και το nonce (data-nonce) του πίνακα 12.
+          curl -sS --fail --retry 3 --retry-delay 20 --compressed --max-time 60 -c "$JAR" -b "$JAR" \
+            -H "Accept: text/html,application/xhtml+xml" -H "Accept-Language: el-GR,el;q=0.9,en;q=0.8" -A "$UA" \
+            "$PAGE" -o "$RUNNER_TEMP/eak.html"
+          NONCE=$(grep -o 'data-nonce="[0-9a-f]*"' "$RUNNER_TEMP/eak.html" | head -1 | cut -d'"' -f2)
+          if [ -z "$NONCE" ]; then echo "::error::Δεν βρέθηκε το data-nonce στη σελίδα του Καταλόγου."; exit 1; fi
+          # 2. Ζητάμε τον πίνακα με το nonce και τα cookies, όπως το cyber-datatable.js.
+          curl -sS --fail --retry 3 --retry-delay 20 --compressed --max-time 60 -c "$JAR" -b "$JAR" \
+            -H "Accept: application/json" -H "Accept-Language: el-GR,el;q=0.9,en;q=0.8" \
+            -H "X-WP-Nonce: $NONCE" -H "Referer: $PAGE" -A "$UA" \
+            "https://cyber.gov.gr/wp-json/cyber/v1/datatable/12" -o "$RUNNER_TEMP/eak.json"
           echo "Μέγεθος απάντησης: $(wc -c < "$RUNNER_TEMP/eak.json") bytes"
 
       - name: Build the Defender CSV files
