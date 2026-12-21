@@ -111,13 +111,59 @@ mitre: ["T1566.002", "T1204.001", "T1583.001", "M1021"]
 - **Άλλοι browsers και εφαρμογές:** χρειάζονται **Network protection σε block mode**, Microsoft Defender Antivirus σε active mode, behavior monitoring και cloud-delivered protection. Στο Chrome και στο Firefox κλείνεις το **QUIC** και το **Encrypted Client Hello**, αλλιώς ο Defender δεν βλέπει το domain μιας σύνδεσης HTTPS.
 - **Χώρο στα Indicators.** Ο Defender δέχεται έως 15.000 indicators ανά tenant. Η τρέχουσα χρήση φαίνεται στην κορυφή της σελίδας Indicators, ως «Available capacity».
 
-## Πώς κάνεις import
+## Βήμα βήμα
 
-1. Κατέβασε τα CSV από αυτή τη σελίδα.
-2. Άνοιξε το [Microsoft Defender portal](https://security.microsoft.com) και πήγαινε στο **Settings → Endpoints → Indicators** (κάτω από τα **Rules**).
-3. Διάλεξε την καρτέλα **URLs/Domains**, πάτα **Import → Choose file**, διάλεξε το `eak-katalogos-defender-domains.csv` και πάτα **Import**, μετά **Done**.
-4. Διάλεξε την καρτέλα **IP addresses** και κάνε το ίδιο με το `eak-katalogos-defender-ip.csv`.
-5. Περίμενε. Ο αποκλεισμός ισχύει στις συσκευές συνήθως μέσα σε δύο ώρες, και το πολύ σε 48 ώρες.
+### Βήμα 1: Ενεργοποίησε τα Custom network indicators
+
+1. Άνοιξε το [Microsoft Defender portal](https://security.microsoft.com) και πήγαινε στο **Settings → Endpoints → General → Optional features**. Στο Microsoft Learn η σελίδα λέγεται ακόμα **Advanced features**.
+2. Βρες το **Custom network indicators** και γύρισε τον διακόπτη σε **On**.
+3. Πάτα **Save preferences** στο κάτω μέρος της σελίδας.
+
+[![Ο διακόπτης Custom network indicators σε On στη σελίδα Optional features του Microsoft Defender portal](/images/eak-katalogos/eak-katalogos-01-defender-custom-network-indicators-on.webp)](/images/eak-katalogos/eak-katalogos-01-defender-custom-network-indicators-on.webp)
+> 📷 **Εικόνα 1:** Το **Custom network indicators** σε **On**. Χωρίς αυτό, τα indicators για domains και IP δεν μπλοκάρουν τίποτα.
+
+### Βήμα 2: Βάλε το Network protection σε block mode
+
+Ο Microsoft Edge μπλοκάρει μέσω του SmartScreen. Για τον Chrome, τον Firefox και τις άλλες εφαρμογές χρειάζεται το Network protection σε block mode. Από το Intune:
+
+1. Άνοιξε το [Microsoft Intune admin center](https://intune.microsoft.com) και πήγαινε στο **Endpoint security → Antivirus**.
+2. Άνοιξε την πολιτική **Microsoft Defender Antivirus** που ήδη έχεις για τα Windows, ή φτιάξε νέα με **Create policy → Windows → Microsoft Defender Antivirus**.
+3. Στο **Configuration settings**, στην ενότητα **Defender**, βάλε το **Enable network protection** σε **Enabled (block mode)**.
+4. Αποθήκευσε την πολιτική. Αν το ενεργοποιείς πρώτη φορά, δοκίμασέ το πρώτα σε **Enabled (audit mode)** σε μια ομάδα δοκιμής, για να δεις αν μπλοκάρει κάποια εφαρμογή που χρειάζεσαι.
+
+[![Η ρύθμιση Enable network protection σε Enabled (block mode) σε πολιτική Microsoft Defender Antivirus του Intune](/images/eak-katalogos/eak-katalogos-02-intune-network-protection-block-mode.webp)](/images/eak-katalogos/eak-katalogos-02-intune-network-protection-block-mode.webp)
+> 📷 **Εικόνα 2:** Το **Enable network protection** σε **Enabled (block mode)** στην πολιτική Antivirus του Intune.
+
+### Βήμα 3: Κάνε import τα domains
+
+1. Κατέβασε το `eak-katalogos-defender-domains.csv` από αυτή τη σελίδα.
+2. Στο Microsoft Defender portal πήγαινε στο **Settings → Endpoints → Indicators** (κάτω από τα **Rules**) και διάλεξε την καρτέλα **URLs/Domains**. Δες στην κορυφή το **Available capacity**: πρέπει να χωρούν όλες οι γραμμές του αρχείου.
+3. Πάτα **Import**.
+
+[![Η καρτέλα URLs/Domains στα Indicators του Microsoft Defender portal με το Available capacity και το κουμπί Import](/images/eak-katalogos/eak-katalogos-03-defender-indicators-urls-domains-import.webp)](/images/eak-katalogos/eak-katalogos-03-defender-indicators-urls-domains-import.webp)
+> 📷 **Εικόνα 3:** Η καρτέλα **URLs/Domains**, με το **Available capacity** στην κορυφή και το κουμπί **Import**.
+
+4. Πάτα **Choose file**, διάλεξε το αρχείο και πάτα **Import**. Όταν τελειώσει, ο Defender δείχνει πόσα indicators πέρασαν. Πάτα **Done**.
+
+[![Το παράθυρο Import indicators με το αρχείο του καταλόγου της ΕΑΚ και το αποτέλεσμα του import](/images/eak-katalogos/eak-katalogos-04-defender-import-indicators-csv-result.webp)](/images/eak-katalogos/eak-katalogos-04-defender-import-indicators-csv-result.webp)
+> 📷 **Εικόνα 4:** Το παράθυρο **Import indicators** μετά το import: στο **Report**, το **Total** και το **Imported** πρέπει να είναι ίδια.
+
+### Βήμα 4: Κάνε import τις IP
+
+Διάλεξε την καρτέλα **IP addresses** και κάνε το ίδιο με το `eak-katalogos-defender-ip.csv`.
+
+### Βήμα 5: Έλεγξε τι πέρασε
+
+1. Στην καρτέλα **URLs/Domains**, τα indicators του καταλόγου έχουν τίτλο **EAK National Malicious Websites Blocking List**, ενέργεια **Block execution** και ημερομηνία λήξης. Για να βρεις ένα συγκεκριμένο, γράψε το domain του στην αναζήτηση.
+2. Πάτα σε ένα indicator. Στο **Description** βλέπεις τον αριθμό της απόφασης της ΕΑΚ, τις ημερομηνίες ισχύος και την πηγή.
+
+[![Τα indicators του καταλόγου της ΕΑΚ στην καρτέλα URLs/Domains, με ενέργεια Block execution και ημερομηνία λήξης](/images/eak-katalogos/eak-katalogos-05-defender-indicators-block-execution-expiration.webp)](/images/eak-katalogos/eak-katalogos-05-defender-indicators-block-execution-expiration.webp)
+> 📷 **Εικόνα 5:** Τα indicators του καταλόγου στη λίστα, με ενέργεια **Block execution** και τίτλο **EAK National Malicious Websites Blocking List**. Όσα έχουν περασμένη ημερομηνία «Έως» δείχνουν **Never** στο **Expires on**.
+
+[![Οι λεπτομέρειες ενός indicator του καταλόγου της ΕΑΚ με την απόφαση του Διοικητή και την πηγή στο Description](/images/eak-katalogos/eak-katalogos-06-defender-indicator-details-eak-decision.webp)](/images/eak-katalogos/eak-katalogos-06-defender-indicator-details-eak-decision.webp)
+> 📷 **Εικόνα 6:** Οι λεπτομέρειες ενός indicator: στο **Description** η απόφαση της ΕΑΚ, οι ημερομηνίες ισχύος και η πηγή.
+
+Ο αποκλεισμός ισχύει στις συσκευές συνήθως μέσα σε δύο ώρες, και το πολύ σε 48 ώρες.
 
 **Κάθε φορά που αλλάζει ο κατάλογος** (το βλέπεις στο «Τι άλλαξε»), κατέβασε τα νέα CSV και κάνε ξανά import. Αν μια εγγραφή ανακλήθηκε, σβήσε τη από τα Indicators: το import προσθέτει indicators, δεν σβήνει όσα δεν υπάρχουν πια στο αρχείο.
 
