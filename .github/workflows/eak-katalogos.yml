@@ -36,7 +36,7 @@ jobs:
           curl -sS --fail --retry 3 --retry-delay 20 --compressed --max-time 60 -c "$JAR" -b "$JAR" \
             -H "Accept: text/html,application/xhtml+xml" -H "Accept-Language: el-GR,el;q=0.9,en;q=0.8" -A "$UA" \
             "$PAGE" -o "$RUNNER_TEMP/eak.html"
-          NONCE=$(grep -o 'data-nonce="[0-9a-f]*"' "$RUNNER_TEMP/eak.html" | head -1 | cut -d'"' -f2)
+          NONCE=$(grep -oE "data-nonce=[\"']?[0-9a-f]+" "$RUNNER_TEMP/eak.html" | head -1 | grep -oE '[0-9a-f]+$')
           if [ -z "$NONCE" ]; then echo "::error::Δεν βρέθηκε το data-nonce στη σελίδα του Καταλόγου."; exit 1; fi
           # 2. Ζητάμε τον πίνακα με το nonce και τα cookies, όπως το cyber-datatable.js.
           curl -sS --fail --retry 3 --retry-delay 20 --compressed --max-time 60 -c "$JAR" -b "$JAR" \
