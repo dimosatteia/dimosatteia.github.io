@@ -11,6 +11,12 @@
 # commit:  προαιρετικό. Το SHA του main για το tag, όταν η έκδοση γράφεται στο changelog μετά το push της.
 
 releases:
+  - version: "21.12.2026.5"
+    date: 2026-12-21T11:19:00+02:00
+    items:
+      - type: update
+        text: "Κατάλογος ΕΑΚ στο Microsoft Defender: βήμα βήμα με εικόνες, από τα Custom network indicators και το Network protection μέχρι το import και τον έλεγχο."
+        url: /katalogos-eak-defender/
   - version: "21.12.2026.4"
     date: 2026-12-21T10:05:00+02:00
     items:

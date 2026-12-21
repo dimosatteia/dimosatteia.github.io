@@ -3,7 +3,7 @@ title: "Ο Εθνικός Κατάλογος Αποκλεισμού Κακόβο
 slug: "katalogos-eak-defender"
 url: "/katalogos-eak-defender/"
 date: 2026-12-20T22:46:00+02:00
-lastmod: 2026-12-20T23:07:00+02:00
+lastmod: 2026-12-21T11:19:00+02:00
 draft: false
 # Αρχική: «🆕 Νέο εργαλείο:» για 7 ημέρες μετά το date (layouts/_default/list.html). Μετά φεύγει μόνο του.
 homeNewTool: true
