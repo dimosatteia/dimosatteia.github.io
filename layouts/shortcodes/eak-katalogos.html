@@ -1,7 +1,7 @@
 {{- /* Εθνικός Κατάλογος Αποκλεισμού Κακόβουλων Ιστοτόπων της ΕΑΚ σε CSV για το Microsoft Defender.
        Δεδομένα: data/eak_katalogos.json και static/downloads/eak/*.csv, που τα ενημερώνει το
        .github/workflows/eak-katalogos.yml δύο φορές την ημέρα από το cyber.gov.gr.
-       Η σελίδα δεν δείχνει τα κακόβουλα domains: η επίσημη λίστα είναι μόνο στο cyber.gov.gr. Χρήση: {{< eak-katalogos >}} */ -}}
+       Η σελίδα δείχνει μόνο τις διαφορές κάθε έκδοσης, με ουδετεροποιημένα domains: η επίσημη λίστα είναι μόνο στο cyber.gov.gr. Χρήση: {{< eak-katalogos >}} */ -}}
 {{- $d := hugo.Data.eak_katalogos -}}
 {{- if not $d -}}
 <p>Τα δεδομένα του καταλόγου δεν είναι διαθέσιμα αυτή τη στιγμή.</p>
@@ -51,13 +51,50 @@
     <div class="mt-6">
         <p class="text-sm font-semibold text-slate-100 mb-3">Τι άλλαξε στον κατάλογο</p>
         {{- with $d.changes }}
+        <p class="text-xs text-slate-400 mb-3">Κάθε νέα έκδοση της ΕΑΚ συγκρίνεται με την προηγούμενη, εγγραφή προς εγγραφή. Τα domains φαίνονται σε ουδετεροποιημένη μορφή, με [.] στη θέση της τελείας.</p>
         <ul class="flex flex-col gap-3">
             {{- range first 5 . }}
-            {{- $t := time.AsTime .detected }}
+            {{- $t := time.AsTime (replace .catalogUpdated " " "T") }}
+            {{- $p := time.AsTime (replace .previousUpdated " " "T") }}
             <li class="rounded-lg border border-slate-700 bg-slate-900/60 p-4 text-sm text-slate-300">
-                <p class="text-xs font-mono text-slate-400 mb-2">Εντοπίστηκε {{ $t.Format "02/01/2006 15:04" }}</p>
-                {{- with .added }}<p><span class="font-semibold text-emerald-300">+{{ len . }} νέες εγγραφές.</span> Κατέβασε τα νέα CSV και κάνε ξανά import.</p>{{ end }}
-                {{- with .removed }}<p class="mt-1"><span class="font-semibold text-orange-300">{{ len . }} εγγραφές ανακλήθηκαν ή αφαιρέθηκαν:</span> <span class="font-mono text-xs">{{ delimit . ", " }}</span>. Αν τις είχες περάσει στο Defender, σβήσε τις από τα Indicators.</p>{{ end }}
+                <p class="text-xs font-mono text-slate-400">Έκδοση {{ $t.Format "02/01/2006 15:04" }}, σε σύγκριση με {{ $p.Format "02/01/2006 15:04" }} · ενεργές εγγραφές: {{ .activeBefore }} → {{ .activeAfter }}</p>
+                {{- with .added }}
+                <details class="mt-2"{{ if le (len .) 10 }} open{{ end }}>
+                    <summary class="cursor-pointer font-semibold text-emerald-300">Προστέθηκαν: {{ len . }}</summary>
+                    <ul class="mt-2 flex flex-col gap-1">
+                        {{- range . }}<li><span class="font-mono text-xs break-all">{{ replace .value "." "[.]" }}</span> <span class="text-xs text-slate-400">· Απόφαση {{ .decision }}{{ if not .inCsv }} · δεν μπαίνει στα CSV{{ end }}</span></li>{{ end }}
+                    </ul>
+                    <p class="mt-2 text-xs text-slate-400">Κατέβασε τα νέα CSV και κάνε ξανά import.</p>
+                </details>
+                {{- end }}
+                {{- with .removed }}
+                <details class="mt-2"{{ if le (len .) 10 }} open{{ end }}>
+                    <summary class="cursor-pointer font-semibold text-orange-300">Αφαιρέθηκαν: {{ len . }}</summary>
+                    <ul class="mt-2 flex flex-col gap-1">
+                        {{- range . }}<li><span class="font-mono text-xs break-all">{{ replace .value "." "[.]" }}</span> <span class="text-xs text-slate-400">· Απόφαση {{ .decision }}{{ if not .inCsv }} · δεν ήταν στα CSV, δεν χρειάζεται ενέργεια{{ end }}</span></li>{{ end }}
+                    </ul>
+                    {{- if where . "inCsv" true }}<p class="mt-2 text-xs text-slate-400">Όσες είχες περάσει στο Defender, σβήσε τις από τα Indicators.</p>{{ end }}
+                </details>
+                {{- end }}
+                {{- with .revoked }}
+                <details class="mt-2"{{ if le (len .) 10 }} open{{ end }}>
+                    <summary class="cursor-pointer font-semibold text-orange-300">Ανακλήθηκαν: {{ len . }}</summary>
+                    <ul class="mt-2 flex flex-col gap-1">
+                        {{- range . }}<li><span class="font-mono text-xs break-all">{{ replace .value "." "[.]" }}</span> <span class="text-xs text-slate-400">· Απόφαση {{ .decision }}{{ if not .inCsv }} · δεν ήταν στα CSV, δεν χρειάζεται ενέργεια{{ end }}</span></li>{{ end }}
+                    </ul>
+                    {{- if where . "inCsv" true }}<p class="mt-2 text-xs text-slate-400">Όσες είχες περάσει στο Defender, σβήσε τις από τα Indicators.</p>{{ end }}
+                </details>
+                {{- end }}
+                {{- with .modified }}
+                <details class="mt-2"{{ if le (len .) 10 }} open{{ end }}>
+                    <summary class="cursor-pointer font-semibold text-sky-300">Άλλαξαν στοιχεία: {{ len . }}</summary>
+                    <ul class="mt-2 flex flex-col gap-1">
+                        {{- range . }}<li><span class="font-mono text-xs break-all">{{ replace .value "." "[.]" }}</span> <span class="text-xs text-slate-400">{{ if ne .before.from .after.from }} · Από: {{ with .before.from }}{{ dateFormat "02/01/2006" . }}{{ else }}-{{ end }} → {{ with .after.from }}{{ dateFormat "02/01/2006" . }}{{ else }}-{{ end }}{{ end }}{{ if ne .before.to .after.to }} · Έως: {{ with .before.to }}{{ dateFormat "02/01/2006" . }}{{ else }}-{{ end }} → {{ with .after.to }}{{ dateFormat "02/01/2006" . }}{{ else }}-{{ end }}{{ end }}{{ if ne .before.decision .after.decision }} · Απόφαση: {{ .before.decision }} → {{ .after.decision }}{{ end }}{{ if ne .before.status .after.status }} · Κατάσταση: {{ .before.status }} → {{ .after.status }}{{ end }}</span></li>{{ end }}
+                    </ul>
+                    <p class="mt-2 text-xs text-slate-400">Τα νέα CSV έχουν ήδη τα σωστά στοιχεία. Κατέβασέ τα και κάνε ξανά import.</p>
+                </details>
+                {{- end }}
+                {{- if not (or .added .removed .revoked .modified) }}<p class="mt-2">Καμία διαφορά στις εγγραφές.</p>{{ end }}
             </li>
             {{- end }}
         </ul>

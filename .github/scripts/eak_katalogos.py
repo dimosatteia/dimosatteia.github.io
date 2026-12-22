@@ -48,6 +48,24 @@ def fail(msg):
     sys.exit(1)
 
 
+def diff_entries(old, new, csv_old, csv_new):
+    """Διαφορές δύο εκδόσεων. inCsv: αν η εγγραφή ήταν (ή είναι) στα CSV του Defender."""
+    out = {"added": [], "removed": [], "revoked": [], "modified": []}
+    for v in sorted(new.keys() - old.keys()):
+        out["added"].append({"value": v, **new[v], "inCsv": v in csv_new})
+    for v in sorted(old.keys() - new.keys()):
+        out["removed"].append({"value": v, **old[v], "inCsv": v in csv_old})
+    for v in sorted(old.keys() & new.keys()):
+        o, n = old[v], new[v]
+        if o == n:
+            continue
+        if o["status"] == ACTIVE and n["status"] != ACTIVE:
+            out["revoked"].append({"value": v, **n, "inCsv": v in csv_old})
+        else:
+            out["modified"].append({"value": v, "before": o, "after": n, "inCsv": v in csv_new})
+    return out
+
+
 def main(raw_path, data_path, out_dir):
     try:
         raw = json.load(open(raw_path, encoding="utf-8"))
@@ -132,17 +150,21 @@ def main(raw_path, data_path, out_dir):
     for tmp, final in staged:
         os.replace(tmp, final)
 
-    # Τι άλλαξε από την προηγούμενη φορά (μόνο όταν άλλαξε κάτι, κρατάμε τις τελευταίες HISTORY αλλαγές).
+    # Τι άλλαξε από την προηγούμενη έκδοση, εγγραφή προς εγγραφή. Κρατάμε τις τελευταίες HISTORY εκδόσεις.
     active_now = set(domains) | set(ips)
     revoked_now = {it["value"] for it in revoked}
-    active_prev = set(prev.get("activeValues", []))
-    revoked_prev = set(prev.get("revokedValues", []))
+    entries = {}
+    for it in revoked + invalid + list(domains.values()) + list(ips.values()):
+        entries[it["value"]] = {k: it[k] for k in ("from", "to", "decision", "status")}
+    entries = dict(sorted(entries.items()))
     changes = prev.get("changes", [])
-    added = sorted(active_now - active_prev) if active_prev else []
-    newly_revoked = sorted((revoked_now - revoked_prev) | (active_prev - active_now - set(v["value"] for v in invalid))) if prev else []
-    if prev and (added or newly_revoked):
+    diff = diff_entries(prev.get("entries") or {}, entries, set(prev.get("activeValues", [])), active_now)
+    n_changes = sum(len(v) for v in diff.values())
+    if prev.get("entries") and (n_changes or raw.get("updated_at", "") != prev.get("catalogUpdated")):
         changes = [{"detected": now.strftime("%Y-%m-%dT%H:%M:%S%z"), "catalogUpdated": raw.get("updated_at", ""),
-                    "added": added, "removed": newly_revoked}] + changes
+                    "previousUpdated": prev.get("catalogUpdated", ""),
+                    "activeBefore": prev.get("statuses", {}).get(ACTIVE, 0), "activeAfter": statuses.get(ACTIVE, 0),
+                    **diff}] + changes
     changes = changes[:HISTORY]
 
     data = {
@@ -161,6 +183,7 @@ def main(raw_path, data_path, out_dir):
         "invalid": invalid,
         "activeValues": sorted(active_now),
         "revokedValues": sorted(revoked_now),
+        "entries": entries,
         "changes": changes,
     }
     with open(data_path + ".tmp", "w", encoding="utf-8") as f:
@@ -169,7 +192,8 @@ def main(raw_path, data_path, out_dir):
     os.replace(data_path + ".tmp", data_path)
     print(f"ΕΑΚ {data['catalogUpdated']}: {len(rows)} εγγραφές, {len(domains)} domains, {len(ips)} IP, "
           f"{no_expiry} χωρίς λήξη, {len(revoked)} μη ενεργές, {len(invalid)} μη έγκυρες, "
-          f"+{len(added)} / -{len(newly_revoked)}")
+          f"+{len(diff['added'])} νέες, -{len(diff['removed'])} αφαιρέθηκαν, {len(diff['revoked'])} ανακλήθηκαν, "
+          f"{len(diff['modified'])} άλλαξαν στοιχεία")
 
 
 if __name__ == "__main__":
