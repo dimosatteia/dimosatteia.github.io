@@ -61,6 +61,7 @@ Free, browser-based tools (in Greek) that help Greek organisations, CISOs and NI
 
 <p>
   <img src="https://img.shields.io/badge/🏆_Cyber_Security_Awards_2026-Gold_Award-FFD700?style=for-the-badge" alt="Cyber Security Awards 2026 Gold Award"/>
+  <a href="https://www.virtualbadge.io/certificate-validator?credential=6102b292-0365-427c-aacb-aead26415d35"><img src="https://img.shields.io/badge/🏆_CIO_50-Powerlist_2026-FFD700?style=for-the-badge" alt="CIO 50 Powerlist 2026"/></a>
   <img src="https://img.shields.io/badge/🏆_CISO_50-Powerlist_2025-FFD700?style=for-the-badge" alt="CISO 50 Powerlist 2025"/>
   <img src="https://img.shields.io/badge/🏆_Europe's_Top_10-Dynamic_IT_Leaders_2025-FFD700?style=for-the-badge" alt="Europe's Top 10 Dynamic IT Leaders 2025"/>
 </p>

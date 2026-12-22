@@ -80,6 +80,7 @@ hideMeta: true
 - Microsoft Certified: Security, Compliance, and Identity Fundamentals
 - Proofpoint Email Security Specialist
 - [Europe’s Top 10 Dynamic IT Leaders 2025](https://ciolookmedia.com/dimosthenis-atteia-leading-the-digital-frontier-of-food-security-and-cyber-defense/)
+- [CIO 50 Powerlist 2026](https://www.virtualbadge.io/certificate-validator?credential=6102b292-0365-427c-aacb-aead26415d35)
 - [CISO 50 Powerlist 2025](https://netweek.gr/ciso-50-powerlist-2025/#powerlist)
 - [Βράβευση στα Cyber Security Awards 2026](https://cybersecurityawards.boussiasevents.gr/winners_2026-45/)
 - [Certified NIST CSF v2.0 + AI RMF Specialist](https://www.credly.com/badges/58d1d3c4-c45b-46f0-848d-82dcedd0c939/linked_in_profile)
