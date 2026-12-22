@@ -2,10 +2,10 @@
  "source": "https://github.com/cisagov/kev-data",
  "catalog": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?f%5B0%5D=vendor_project%3A822",
  "license": "CC0 1.0",
- "catalogVersion": "2026.12.18",
- "dateReleased": "2026-12-18T19:46:51.5617Z",
- "generated": "2026-12-19T12:00:07Z",
- "totalAll": 1861,
+ "catalogVersion": "2026.12.22",
+ "dateReleased": "2026-12-22T17:44:22.387Z",
+ "generated": "2026-12-22T23:03:00Z",
+ "totalAll": 1863,
  "totalMicrosoft": 396,
  "ransomwareKnown": 118,
  "added30": 5,
@@ -3657,7 +3657,7 @@
    "added": "2022-06-08",
    "due": "2022-06-22",
    "ransomware": false,
-   "desc": "Microsoft PowerPoint contains a buffer overflow vulnerability that alllows for remote code execution.",
+   "desc": "Microsoft PowerPoint contains a buffer overflow vulnerability that allows for remote code execution.",
    "cwes": [
     "CWE-119"
    ],
@@ -3997,7 +3997,7 @@
    "added": "2022-05-25",
    "due": "2022-06-15",
    "ransomware": false,
-   "desc": "Microsoft Internet Explorer cotains an unspecified vulnerability that allows remote attackers to gain privileges via a crafted web site.",
+   "desc": "Microsoft Internet Explorer contains an unspecified vulnerability that allows remote attackers to gain privileges via a crafted web site.",
    "cwes": [
     "CWE-264"
    ],
@@ -4892,7 +4892,7 @@
    "added": "2022-03-28",
    "due": "2022-04-18",
    "ransomware": true,
-   "desc": "The Microsoft JScript nd VBScript engines, as used in Internet Explorer and other products, allow attackers to execute remote code or cause a denial of service (memory corruption) via a crafted web site.",
+   "desc": "The Microsoft JScript and VBScript engines, as used in Internet Explorer and other products, allow attackers to execute remote code or cause a denial of service (memory corruption) via a crafted web site.",
    "cwes": [
     "CWE-119"
    ],
