@@ -11,6 +11,14 @@
 # commit:  προαιρετικό. Το SHA του main για το tag, όταν η έκδοση γράφεται στο changelog μετά το push της.
 
 releases:
+  - version: "22.12.2026.6"
+    date: 2026-12-22T10:41:00+02:00
+    items:
+      - type: new
+        text: "12 ημέρες hardening, Ημέρα 10: Windows LAPS, τέλος στο κοινό τοπικό password."
+        url: /posts/microsoft-365-hardening-12-days/hardening-imera-10-windows-laps/
+      - type: internal
+        text: "Popup «Νέα στο blog»: Ημέρα 10, Μέρος 6, Ημέρα 9 (STORAGE_KEY announce_two_articles_52_v1)."
   - version: "21.12.2026.5"
     date: 2026-12-21T11:19:00+02:00
     items:

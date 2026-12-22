@@ -4,7 +4,7 @@ seoTitle: "Hardening Ημέρα 10: Windows LAPS με Microsoft Entra ID"
 slug: "hardening-imera-10-windows-laps"
 date: 2026-12-22T08:00:00+02:00
 lastmod: 2026-12-22T08:00:00+02:00
-draft: true
+draft: false
 homeHighlight: true
 weight: -36
 keywords:
@@ -38,7 +38,7 @@ verification:
     status: "Generally Available"
     license: "Microsoft Intune Plan 1· Microsoft Entra ID Free αρκεί για όλες τις λειτουργίες του LAPS"
     source: "https://learn.microsoft.com/en-us/intune/device-security/laps/overview"
-    verified: 2026-12-11
+    verified: 2026-12-22
 mitre: ["T1078.003", "T1550.002", "T1021", "M1026"]
 ---
 
@@ -69,18 +69,18 @@ mitre: ["T1078.003", "T1550.002", "T1021", "M1026"]
 2. Στο **Platform** διάλεξε **Windows**, στο **Profile** διάλεξε **Local admin password solution (Windows LAPS)** και πάτα **Create**.
 3. Δώσε όνομα, π.χ. `LAPS-Windows-EntraID`.
 4. Στο **Configuration settings**:
-   - **Backup Directory:** **Backup the password to Azure AD only**, για συσκευές Microsoft Entra joined.
+   - **Backup Directory:** **Backup the password to Microsoft Entra ID only**, για συσκευές Microsoft Entra joined.
    - **Password Age Days:** π.χ. 30.
    - **Password Complexity** και **Password Length:** τουλάχιστον τις προεπιλογές, ή αυστηρότερα σύμφωνα με την πολιτική σου.
    - **Post Authentication Actions:** να αλλάζει το password και να αποσυνδέεται ο λογαριασμός μετά τη χρήση του.
-5. Στο **Assignments**, ξεκίνα από μια ομάδα δοκιμής και μετά άπλωσέ το σε όλες τις συσκευές. Πάτα **Create**.
+5. Στο **Assignments**, ξεκίνα από μια ομάδα συσκευών για δοκιμή (device group, όχι ομάδα χρηστών) και μετά άπλωσέ το σε όλες τις συσκευές. Στο **Review + create**, πάτα **Create**.
 
 [![Η επιλογή Backup Directory στην πολιτική Windows LAPS του Intune](/images/Hardening-12-Days/hardening-10-intune-windows-laps-backup-directory.webp)](/images/Hardening-12-Days/hardening-10-intune-windows-laps-backup-directory.webp)
 > 📷 **Εικόνα 1:** Το **Configuration settings** της πολιτικής Windows LAPS με το **Backup Directory**.
 
 ## Βήμα 3: Έλεγξε ποιος βλέπει τα passwords
 
-Οι ρόλοι του Entra που διαβάζουν από προεπιλογή τα passwords του LAPS είναι πολύ προνομιούχοι. Δες ποιοι τους έχουν, και αν κάποιος στο helpdesk χρειάζεται μόνο πρόσβαση ανάγνωσης στα passwords, δώσε του έναν πιο περιορισμένο ρόλο αντί για Global Administrator.
+Από προεπιλογή, τα passwords του LAPS τα διαβάζουν οι ρόλοι Cloud Device Administrator και Intune Administrator. Δες ποιοι τους έχουν. Αν κάποιος στο helpdesk χρειάζεται μόνο να διαβάζει τα passwords, φτιάξε του έναν custom role με το δικαίωμα `microsoft.directory/deviceLocalCredentials/password/read`. Οι custom roles θέλουν Microsoft Entra ID P1 ή P2.
 
 ## Πώς ελέγχεις ότι δουλεύει
 
@@ -110,4 +110,4 @@ mitre: ["T1078.003", "T1550.002", "T1021", "M1026"]
 
 Επιπλέον πηγές: [Deploy Windows LAPS policy with Microsoft Intune](https://learn.microsoft.com/en-us/intune/device-security/laps/deploy-policy) · [Windows Local Administrator Password Solution in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/devices/howto-manage-local-admin-passwords) · [Get started with Windows LAPS and Microsoft Entra ID](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-scenarios-azure-active-directory).
 
-Τελευταίος έλεγχος στοιχείων: 11 Δεκ 2026.
+Τελευταίος έλεγχος στοιχείων: 22 Δεκ 2026.
