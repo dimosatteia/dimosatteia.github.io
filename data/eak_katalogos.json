@@ -2,21 +2,21 @@
  "source": "https://cyber.gov.gr/ethnikos-katalogos-apokleismoy-kakovoylon-istotopon/",
  "endpoint": "https://cyber.gov.gr/wp-json/cyber/v1/datatable/12",
  "license": "CC BY-ND 4.0",
- "catalogUpdated": "2026-12-22 12:58:00",
- "checked": "2026-12-22T14:49:43+0200",
- "total": 411,
+ "catalogUpdated": "2026-12-23 17:12:00",
+ "checked": "2026-12-23T23:59:32+0200",
+ "total": 428,
  "statuses": {
-  "Ενεργή": 410,
+  "Ενεργή": 427,
   "Ανακληθείσα": 1
  },
- "domains": 394,
+ "domains": 415,
  "ips": 11,
  "noExpiry": 93,
  "files": [
   {
    "file": "eak-katalogos-defender-domains.csv",
    "type": "domains",
-   "rows": 394
+   "rows": 415
   },
   {
    "file": "eak-katalogos-defender-ip.csv",
@@ -54,6 +54,7 @@
   "8lrl9cv8wwsyr.s3.eu-south-1.amazonaws.com",
   "94.46.172.118",
   "9pttu.asia",
+  "aade-gr.info",
   "aade-my.eu.cc",
   "aadegr.bond",
   "accountalphas.bot.nu",
@@ -102,6 +103,7 @@
   "ccagov.top",
   "cccgov.top",
   "ccmgov.top",
+  "ccngov.top",
   "ccxgov.top",
   "ciclusengenharia.com",
   "client.fxproeugroup.com",
@@ -186,7 +188,10 @@
   "gov-gr.apk.watch",
   "gov-gr.apkcafe.in",
   "gov-gr.app",
+  "gov-gr.com",
+  "gov-gr.org",
   "gov-gr.site",
+  "gov-gr.top",
   "gov.architektwienstest.de",
   "govc.cc",
   "govcargr.cam",
@@ -194,11 +199,14 @@
   "govcat.cc",
   "govgov.top",
   "govgr.cc",
+  "govgr.info",
   "govgr.lat",
   "govgr.lol",
+  "govgr.net",
   "govgra.click",
   "govgrc.lol",
   "govgrcar.com",
+  "govgrd.lol",
   "govgre.lol",
   "govgrj.lol",
   "govgro.lol",
@@ -224,6 +232,7 @@
   "gr853728.blogspot.com",
   "greeceonlineshops.com",
   "grgov.lol",
+  "grgov.top",
   "grgov.tor",
   "grigorofarmako.gr",
   "grisrgov.shop",
@@ -247,12 +256,18 @@
   "joytrekpro.com",
   "kahgov.lol",
   "kerdion-ai.io",
+  "kkbgov.top",
+  "kkcgov.top",
   "kkfgov.top",
+  "kkigov.top",
   "kkkgov.top",
+  "kklgov.top",
   "kkpnaoussas.gr",
+  "kkqgov.top",
   "kksgov.top",
   "kkvgov.top",
   "kkxgov.top",
+  "kkygov.top",
   "l7bcsnwc7nzr3uo.icu",
   "lambronze.com",
   "laufen57.de",
@@ -276,6 +291,7 @@
   "mmgov.top",
   "mobilecryptowallet.net",
   "my.land-cdn.com",
+  "myaade-app.web.app",
   "myaade-dilosi.web.app",
   "myaade-eb.web.app",
   "myaade-taxisnet.services",
@@ -344,6 +360,7 @@
   "pharmacy-sell.top",
   "pharmaoutlet.top",
   "plk-nameless-sun-6791.fly.dev",
+  "politeianet-gr.shop",
   "polo-gr.shop",
   "portal.re-dir.online",
   "potgov.lol",
@@ -416,6 +433,7 @@
   "united-bank-online.vercel.app",
   "vekchrysa-cmd.github.io",
   "vibtee.com",
+  "vickosale.shop",
   "victorinox-greece.com",
   "viva-enimerosi.com",
   "viva-epanenergosi.com",
@@ -428,6 +446,8 @@
   "ww1.nfa.ph",
   "www.aade-me.eu.cc",
   "xe.925721.com",
+  "xllgov.top",
+  "xxbgov.top",
   "xxlgov.top",
   "xxngov.top",
   "xxvgov.top",
@@ -439,6 +459,7 @@
   "ypiresias-pelatis.com",
   "ypiresies-elektronikes.com",
   "yun3.shop",
+  "zcgov.top",
   "zymisetoforeseto.com"
  ],
  "revokedValues": [
@@ -557,6 +578,12 @@
    "from": "2026-10-21",
    "to": "2027-01-21",
    "decision": "36381 ΕΞ/21-10-2026",
+   "status": "Ενεργή"
+  },
+  "aade-gr.info": {
+   "from": "2026-12-23",
+   "to": "2027-03-23",
+   "decision": "38269 ΕΞ/23-12-2026",
    "status": "Ενεργή"
   },
   "aade-my.eu.cc": {
@@ -686,9 +713,9 @@
    "status": "Ενεργή"
   },
   "appfkaforma.web.app": {
-   "from": "2026-12-07",
-   "to": "2027-03-07",
-   "decision": "37696 ΕΞ/07-12-2026",
+   "from": "2026-11-30",
+   "to": "2027-02-28",
+   "decision": "37415 ΕΞ/30-11-2026",
    "status": "Ενεργή"
   },
   "appkefla.web.app": {
@@ -845,6 +872,12 @@
    "from": "2026-11-03",
    "to": "2027-02-03",
    "decision": "36680 ΕΞ/03-11-2026",
+   "status": "Ενεργή"
+  },
+  "ccngov.top": {
+   "from": "2026-12-23",
+   "to": "2027-03-23",
+   "decision": "38269 ΕΞ/23-12-2026",
    "status": "Ενεργή"
   },
   "ccxgov.top": {
@@ -1046,9 +1079,9 @@
    "status": "Ενεργή"
   },
   "efkeservice.web.app": {
-   "from": "2026-09-15",
-   "to": "2026-12-15",
-   "decision": "33350 ΕΞ/15-09-2026",
+   "from": "2026-09-11",
+   "to": "2026-12-11",
+   "decision": "32930 ΕΞ/11-09-2026",
    "status": "Ενεργή"
   },
   "efkrform.web.app": {
@@ -1351,10 +1384,28 @@
    "decision": "34507 ΕΞ/24-09-2026",
    "status": "Ενεργή"
   },
+  "gov-gr.com": {
+   "from": "2026-12-23",
+   "to": "2027-03-23",
+   "decision": "38269 ΕΞ/23-12-2026",
+   "status": "Ενεργή"
+  },
+  "gov-gr.org": {
+   "from": "2026-12-23",
+   "to": "2027-03-23",
+   "decision": "38269 ΕΞ/23-12-2026",
+   "status": "Ενεργή"
+  },
   "gov-gr.site": {
    "from": "2026-09-24",
    "to": "2026-12-24",
    "decision": "34507 ΕΞ/24-09-2026",
+   "status": "Ενεργή"
+  },
+  "gov-gr.top": {
+   "from": "2026-12-23",
+   "to": "2027-03-23",
+   "decision": "38269 ΕΞ/23-12-2026",
    "status": "Ενεργή"
   },
   "gov.architektwienstest.de": {
@@ -1399,6 +1450,12 @@
    "decision": "36904 ΕΞ/10-11-2026",
    "status": "Ενεργή"
   },
+  "govgr.info": {
+   "from": "2026-12-23",
+   "to": "2027-03-23",
+   "decision": "38269 ΕΞ/23-12-2026",
+   "status": "Ενεργή"
+  },
   "govgr.lat": {
    "from": "2026-11-24",
    "to": "2027-02-24",
@@ -1409,6 +1466,12 @@
    "from": "2026-11-18",
    "to": "2027-02-18",
    "decision": "37086 ΕΞ/18-11-2026",
+   "status": "Ενεργή"
+  },
+  "govgr.net": {
+   "from": "2026-12-23",
+   "to": "2027-03-23",
+   "decision": "38269 ΕΞ/23-12-2026",
    "status": "Ενεργή"
   },
   "govgra.click": {
@@ -1427,6 +1490,12 @@
    "from": "2026-10-21",
    "to": "2027-01-21",
    "decision": "36381 ΕΞ/21-10-2026",
+   "status": "Ενεργή"
+  },
+  "govgrd.lol": {
+   "from": "2026-12-23",
+   "to": "2027-03-23",
+   "decision": "38269 ΕΞ/23-12-2026",
    "status": "Ενεργή"
   },
   "govgre.lol": {
@@ -1579,6 +1648,12 @@
    "decision": "37259 ΕΞ/24-11-2026",
    "status": "Ενεργή"
   },
+  "grgov.top": {
+   "from": "2026-12-23",
+   "to": "2027-03-23",
+   "decision": "38269 ΕΞ/23-12-2026",
+   "status": "Ενεργή"
+  },
   "grgov.tor": {
    "from": "2026-11-24",
    "to": "2027-02-24",
@@ -1670,9 +1745,9 @@
    "status": "Ενεργή"
   },
   "itrgov.lol": {
-   "from": "2026-11-10",
-   "to": "2027-02-10",
-   "decision": "36904 ΕΞ/10-11-2026",
+   "from": "2026-11-03",
+   "to": "2027-02-03",
+   "decision": "36680 ΕΞ/03-11-2026",
    "status": "Ενεργή"
   },
   "jblgreece-gr.gr": {
@@ -1717,10 +1792,28 @@
    "decision": "35999 ΕΞ/05-10-2026",
    "status": "Ενεργή"
   },
+  "kkbgov.top": {
+   "from": "2026-12-23",
+   "to": "2027-03-23",
+   "decision": "38269 ΕΞ/23-12-2026",
+   "status": "Ενεργή"
+  },
+  "kkcgov.top": {
+   "from": "2026-12-23",
+   "to": "2027-03-23",
+   "decision": "38269 ΕΞ/23-12-2026",
+   "status": "Ενεργή"
+  },
   "kkfgov.top": {
    "from": "2026-10-19",
    "to": "2027-01-19",
    "decision": "36288 ΕΞ/19-10-2026",
+   "status": "Ενεργή"
+  },
+  "kkigov.top": {
+   "from": "2026-12-23",
+   "to": "2027-03-23",
+   "decision": "38269 ΕΞ/23-12-2026",
    "status": "Ενεργή"
   },
   "kkkgov.top": {
@@ -1729,10 +1822,22 @@
    "decision": "36381 ΕΞ/21-10-2026",
    "status": "Ενεργή"
   },
+  "kklgov.top": {
+   "from": "2026-12-23",
+   "to": "2027-03-23",
+   "decision": "38269 ΕΞ/23-12-2026",
+   "status": "Ενεργή"
+  },
   "kkpnaoussas.gr": {
    "from": "2026-09-25",
    "to": "2026-12-25",
    "decision": "34670 ΕΞ/25-09-2026",
+   "status": "Ενεργή"
+  },
+  "kkqgov.top": {
+   "from": "2026-12-23",
+   "to": "2027-03-23",
+   "decision": "38269 ΕΞ/23-12-2026",
    "status": "Ενεργή"
   },
   "kksgov.top": {
@@ -1751,6 +1856,12 @@
    "from": "2026-10-14",
    "to": "2027-01-14",
    "decision": "36214 ΕΞ/14-10-2026",
+   "status": "Ενεργή"
+  },
+  "kkygov.top": {
+   "from": "2026-12-23",
+   "to": "2027-03-23",
+   "decision": "38269 ΕΞ/23-12-2026",
    "status": "Ενεργή"
   },
   "l7bcsnwc7nzr3uo.icu": {
@@ -1891,6 +2002,12 @@
    "decision": "37840 ΕΞ/10-12-2026",
    "status": "Ενεργή"
   },
+  "myaade-app.web.app": {
+   "from": "2026-12-23",
+   "to": "2027-03-23",
+   "decision": "38269 ΕΞ/23-12-2026",
+   "status": "Ενεργή"
+  },
   "myaade-dilosi.web.app": {
    "from": "2026-12-15",
    "to": "2027-03-15",
@@ -1898,9 +2015,9 @@
    "status": "Ενεργή"
   },
   "myaade-eb.web.app": {
-   "from": "2026-12-10",
-   "to": "2027-03-10",
-   "decision": "37840 ΕΞ/10-12-2026",
+   "from": "2026-12-23",
+   "to": "2027-03-23",
+   "decision": "38269 ΕΞ/23-12-2026",
    "status": "Ενεργή"
   },
   "myaade-taxisnet.services": {
@@ -2297,6 +2414,12 @@
    "from": "2026-11-20",
    "to": "2027-02-20",
    "decision": "37201 ΕΞ/20-11-2026",
+   "status": "Ενεργή"
+  },
+  "politeianet-gr.shop": {
+   "from": "2026-12-23",
+   "to": "2027-03-23",
+   "decision": "38269 ΕΞ/23-12-2026",
    "status": "Ενεργή"
   },
   "polo-gr.shop": {
@@ -2737,6 +2860,12 @@
    "decision": "32695 ΕΞ/09-09-2026",
    "status": "Ενεργή"
   },
+  "vickosale.shop": {
+   "from": "2026-12-23",
+   "to": "2027-03-23",
+   "decision": "38269 ΕΞ/23-12-2026",
+   "status": "Ενεργή"
+  },
   "victorinox-greece.com": {
    "from": "2026-12-07",
    "to": "2027-03-07",
@@ -2809,6 +2938,18 @@
    "decision": "37201 ΕΞ/20-11-2026",
    "status": "Ενεργή"
   },
+  "xllgov.top": {
+   "from": "2026-12-23",
+   "to": "2027-03-23",
+   "decision": "38269 ΕΞ/23-12-2026",
+   "status": "Ενεργή"
+  },
+  "xxbgov.top": {
+   "from": "2026-12-23",
+   "to": "2027-03-23",
+   "decision": "38269 ΕΞ/23-12-2026",
+   "status": "Ενεργή"
+  },
   "xxlgov.top": {
    "from": "2026-11-18",
    "to": "2027-02-18",
@@ -2875,6 +3016,12 @@
    "decision": "33939 ΕΞ/15-09-2026",
    "status": "Ενεργή"
   },
+  "zcgov.top": {
+   "from": "2026-12-23",
+   "to": "2027-03-23",
+   "decision": "38269 ΕΞ/23-12-2026",
+   "status": "Ενεργή"
+  },
   "zymisetoforeseto.com": {
    "from": "2026-11-10",
    "to": "2027-02-10",
@@ -2883,6 +3030,251 @@
   }
  },
  "changes": [
+  {
+   "detected": "2026-12-23T23:59:32+0200",
+   "catalogUpdated": "2026-12-23 17:12:00",
+   "previousUpdated": "2026-12-22 12:58:00",
+   "activeBefore": 410,
+   "activeAfter": 427,
+   "added": [
+    {
+     "value": "aade-gr.info",
+     "from": "2026-12-23",
+     "to": "2027-03-23",
+     "decision": "38269 ΕΞ/23-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "ccngov.top",
+     "from": "2026-12-23",
+     "to": "2027-03-23",
+     "decision": "38269 ΕΞ/23-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "gov-gr.com",
+     "from": "2026-12-23",
+     "to": "2027-03-23",
+     "decision": "38269 ΕΞ/23-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "gov-gr.org",
+     "from": "2026-12-23",
+     "to": "2027-03-23",
+     "decision": "38269 ΕΞ/23-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "gov-gr.top",
+     "from": "2026-12-23",
+     "to": "2027-03-23",
+     "decision": "38269 ΕΞ/23-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "govgr.info",
+     "from": "2026-12-23",
+     "to": "2027-03-23",
+     "decision": "38269 ΕΞ/23-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "govgr.net",
+     "from": "2026-12-23",
+     "to": "2027-03-23",
+     "decision": "38269 ΕΞ/23-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "govgrd.lol",
+     "from": "2026-12-23",
+     "to": "2027-03-23",
+     "decision": "38269 ΕΞ/23-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "grgov.top",
+     "from": "2026-12-23",
+     "to": "2027-03-23",
+     "decision": "38269 ΕΞ/23-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "kkbgov.top",
+     "from": "2026-12-23",
+     "to": "2027-03-23",
+     "decision": "38269 ΕΞ/23-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "kkcgov.top",
+     "from": "2026-12-23",
+     "to": "2027-03-23",
+     "decision": "38269 ΕΞ/23-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "kkigov.top",
+     "from": "2026-12-23",
+     "to": "2027-03-23",
+     "decision": "38269 ΕΞ/23-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "kklgov.top",
+     "from": "2026-12-23",
+     "to": "2027-03-23",
+     "decision": "38269 ΕΞ/23-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "kkqgov.top",
+     "from": "2026-12-23",
+     "to": "2027-03-23",
+     "decision": "38269 ΕΞ/23-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "kkygov.top",
+     "from": "2026-12-23",
+     "to": "2027-03-23",
+     "decision": "38269 ΕΞ/23-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "myaade-app.web.app",
+     "from": "2026-12-23",
+     "to": "2027-03-23",
+     "decision": "38269 ΕΞ/23-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "politeianet-gr.shop",
+     "from": "2026-12-23",
+     "to": "2027-03-23",
+     "decision": "38269 ΕΞ/23-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "vickosale.shop",
+     "from": "2026-12-23",
+     "to": "2027-03-23",
+     "decision": "38269 ΕΞ/23-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "xllgov.top",
+     "from": "2026-12-23",
+     "to": "2027-03-23",
+     "decision": "38269 ΕΞ/23-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "xxbgov.top",
+     "from": "2026-12-23",
+     "to": "2027-03-23",
+     "decision": "38269 ΕΞ/23-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "zcgov.top",
+     "from": "2026-12-23",
+     "to": "2027-03-23",
+     "decision": "38269 ΕΞ/23-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    }
+   ],
+   "removed": [],
+   "revoked": [],
+   "modified": [
+    {
+     "value": "appfkaforma.web.app",
+     "before": {
+      "from": "2026-12-07",
+      "to": "2027-03-07",
+      "decision": "37696 ΕΞ/07-12-2026",
+      "status": "Ενεργή"
+     },
+     "after": {
+      "from": "2026-11-30",
+      "to": "2027-02-28",
+      "decision": "37415 ΕΞ/30-11-2026",
+      "status": "Ενεργή"
+     },
+     "inCsv": true
+    },
+    {
+     "value": "efkeservice.web.app",
+     "before": {
+      "from": "2026-09-15",
+      "to": "2026-12-15",
+      "decision": "33350 ΕΞ/15-09-2026",
+      "status": "Ενεργή"
+     },
+     "after": {
+      "from": "2026-09-11",
+      "to": "2026-12-11",
+      "decision": "32930 ΕΞ/11-09-2026",
+      "status": "Ενεργή"
+     },
+     "inCsv": true
+    },
+    {
+     "value": "itrgov.lol",
+     "before": {
+      "from": "2026-11-10",
+      "to": "2027-02-10",
+      "decision": "36904 ΕΞ/10-11-2026",
+      "status": "Ενεργή"
+     },
+     "after": {
+      "from": "2026-11-03",
+      "to": "2027-02-03",
+      "decision": "36680 ΕΞ/03-11-2026",
+      "status": "Ενεργή"
+     },
+     "inCsv": true
+    },
+    {
+     "value": "myaade-eb.web.app",
+     "before": {
+      "from": "2026-12-10",
+      "to": "2027-03-10",
+      "decision": "37840 ΕΞ/10-12-2026",
+      "status": "Ενεργή"
+     },
+     "after": {
+      "from": "2026-12-23",
+      "to": "2027-03-23",
+      "decision": "38269 ΕΞ/23-12-2026",
+      "status": "Ενεργή"
+     },
+     "inCsv": true
+    }
+   ]
+  },
   {
    "detected": "2026-12-22T14:49:43+0200",
    "catalogUpdated": "2026-12-22 12:58:00",
