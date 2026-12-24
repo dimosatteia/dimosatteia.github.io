@@ -51,6 +51,16 @@ items:
     source: "https://learn.microsoft.com/en-us/defender-endpoint/network-protection-linux#deprecation-of-the-legacy-network-protection-feature"
     updated: 2026-12-17
 
+  - id: mdc-sql-machines-mma-2027-02-23
+    date: 2027-02-23
+    type: retirement
+    product: "Microsoft Defender for Cloud"
+    title: "Τέλος της προστασίας του Defender for SQL on Machines μέσω MMA"
+    summary: "Οι SQL Server εκτός Azure που προστατεύονται ακόμα μέσω MMA χάνουν την προστασία του plan. Σύνδεσε κάθε μηχάνημα με Azure Arc πριν από την ημερομηνία. Η χρέωση αλλάζει από ανά vCore σε ανά instance."
+    article: "/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w52/"
+    source: "https://learn.microsoft.com/en-us/azure/defender-for-cloud/identify-sql-servers-protected-by-monitor-agent"
+    updated: 2026-12-24
+
   - id: sentinel-azure-portal-2027-03-31
     date: 2027-03-31
     type: end-of-support
