@@ -2,9 +2,9 @@
 title: "Preview: Remote Registry Hardening στο predictive shielding"
 seoTitle: "Preview: Remote Registry Hardening στο Defender"
 slug: "defender-endpoint-remote-registry-hardening"
-date: 2026-12-25T08:10:00+02:00
-lastmod: 2026-12-25T08:10:00+02:00
-draft: true
+date: 2026-12-27T19:10:00+02:00
+lastmod: 2026-12-27T19:10:00+02:00
+draft: false
 keywords:
   - Remote Registry Hardening
   - predictive shielding
@@ -40,12 +40,12 @@ verification:
     status: "Public Preview"
     license: "Άδεια Defender for Endpoint"
     source: "https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts#remote-registry-hardening"
-    verified: 2026-12-24
+    verified: 2026-12-27
   - feature: "Γεγονότα RemoteRegistryHardening στο DisruptionAndResponseEvents"
     status: "Public Preview"
     license: "Δεν αναφέρεται"
     source: "https://learn.microsoft.com/en-us/defender-xdr/shield-predict-threats-manage#investigate-remote-registry-hardening"
-    verified: 2026-12-24
+    verified: 2026-12-27
 # MITRE ATT&CK®: ονόματα στο data/mitre.yaml
 mitre: ["T1021", "M1035", "M1043"]
 ---
@@ -123,6 +123,6 @@ DisruptionAndResponseEvents
 
 {{< verification >}}
 
-Επιπλέον πηγές: [Predictive shielding in Microsoft Defender (Preview)](https://learn.microsoft.com/en-us/defender-xdr/shield-predict-threats) · [Manage predictive shielding in Microsoft Defender (Preview)](https://learn.microsoft.com/en-us/defender-xdr/shield-predict-threats-manage) · [New features in Microsoft Defender for Endpoint](https://learn.microsoft.com/en-us/defender-endpoint/whats-new-in-microsoft-defender-endpoint). Η εικόνα του άρθρου είναι από τη σελίδα Manage predictive shielding και δείχνει ενέργειες του predictive shielding γενικά, όχι ειδικά το Remote Registry Hardening. Το αρχείο mc.merill.net δεν ήταν προσβάσιμο στον έλεγχο αυτής της εβδομάδας, οπότε δεν ελέγχθηκε αν υπάρχει ανακοίνωση του Message Center. Το θέμα πρωτοεμφανίστηκε στο [Microsoft 365 Security: τι άλλαξε (εβδομάδα 52/2026)](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w52/).
+Επιπλέον πηγές: [Predictive shielding in Microsoft Defender (Preview)](https://learn.microsoft.com/en-us/defender-xdr/shield-predict-threats) · [Manage predictive shielding in Microsoft Defender (Preview)](https://learn.microsoft.com/en-us/defender-xdr/shield-predict-threats-manage) · [New features in Microsoft Defender for Endpoint](https://learn.microsoft.com/en-us/defender-endpoint/whats-new-in-microsoft-defender-endpoint). Η εικόνα του άρθρου είναι από τη σελίδα Manage predictive shielding και δείχνει ενέργειες του predictive shielding γενικά, όχι ειδικά το Remote Registry Hardening. Στο αρχείο mc.merill.net, οι αναρτήσεις από τις 19 έως τις 25 Δεκεμβρίου δεν έχουν σχετική ανακοίνωση του Message Center. Το θέμα πρωτοεμφανίστηκε στο [Microsoft 365 Security: τι άλλαξε (εβδομάδα 52/2026)](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w52/).
 
-Τελευταίος έλεγχος στοιχείων: 24 Δεκ 2026.
+Τελευταίος έλεγχος στοιχείων: 27 Δεκ 2026.

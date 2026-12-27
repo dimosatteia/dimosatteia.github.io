@@ -1,9 +1,9 @@
 ---
 title: "Microsoft 365 Security: τι άλλαξε (εβδομάδα 52/2026)"
 slug: "microsoft-365-security-ti-allaxe-2026-w52"
-date: 2026-12-25T08:00:00+02:00
-lastmod: 2026-12-25T08:00:00+02:00
-draft: true
+date: 2026-12-27T19:20:00+02:00
+lastmod: 2026-12-27T19:20:00+02:00
+draft: false
 keywords:
   - Microsoft Defender νέα
   - Defender for SQL on Machines MMA
@@ -28,7 +28,7 @@ mitre: ["T1021", "M1035", "M1043", "M1047"]
 series: ["Microsoft 365 Security Weekly"]
 ShowToc: true
 TocOpen: false
-weight: -6
+weight: -37
 cover:
   image: "/images/WSUM365.webp"
   alt: "Weekly Security Update: εβδομαδιαία ενημέρωση για το Microsoft 365 Security"
@@ -41,22 +41,22 @@ verification:
     status: "Retirement"
     license: "Plan Defender for SQL on Machines"
     source: "https://learn.microsoft.com/en-us/azure/defender-for-cloud/identify-sql-servers-protected-by-monitor-agent"
-    verified: 2026-12-24
+    verified: 2026-12-27
   - feature: "Defender for Endpoint: Remote Registry Hardening στο predictive shielding"
     status: "Public Preview"
     license: "Άδεια Defender for Endpoint"
     source: "https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts#remote-registry-hardening"
-    verified: 2026-12-24
+    verified: 2026-12-27
   - feature: "Defender XDR: ο πίνακας SOCHealth για την υγεία των αυτοματισμών"
     status: "Public Preview"
     license: "Δεν αναφέρεται"
     source: "https://learn.microsoft.com/en-us/defender-xdr/sochealth-overview"
-    verified: 2026-12-24
+    verified: 2026-12-27
   - feature: "Microsoft Sentinel: τέλος στο διπλό ingestion ανά πίνακα του Defender XDR και export των συστάσεων"
     status: "Not stated"
     license: "Δεν αναφέρεται"
     source: "https://learn.microsoft.com/en-us/azure/sentinel/manage-table-tiers-retention-isoc#stop-duplicate-ingestion-for-one-defender-xdr-table"
-    verified: 2026-12-24
+    verified: 2026-12-27
 ---
 
 ## Με μια ματιά
@@ -111,6 +111,8 @@ verification:
 
 ## Προσοχή αυτή την εβδομάδα
 
+**iOS 27, Defender for Endpoint.** Ένα site που μπλοκάρει το Web Protection μπορεί να ανοίξει σε iPhone με iOS 27, επειδή το Connectivity Assist της Apple περνά την κίνηση από το Wi-Fi στα δεδομένα κινητής. Διόρθωση δεν έχει ανακοινωθεί. Κράτα το Web Protection ενεργό και ζήτησε από τους χρήστες να κλείσουν το Connectivity Assist στο **Settings → Wi-Fi**, για τη συσκευή και για κάθε δίκτυο από το ⓘ. Πηγή: [MC1603750](https://mc.merill.net/message/MC1603750).
+
 **6 Ιανουαρίου 2027, Defender for Cloud Apps.** Αποσύρονται τα DLP file policies για SharePoint και OneDrive, σε λιγότερο από δύο εβδομάδες. Για εφαρμογές εκτός Microsoft η ημερομηνία είναι η 30ή Απριλίου 2027. Τα βήματα της μετάβασης στο Microsoft Purview είναι στο [τεύχος 50](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w50/). Πηγή: [Migrate file policies to Microsoft Purview](https://learn.microsoft.com/en-us/defender-cloud-apps/migrate-file-policies-to-purview).
 
 **31 Ιανουαρίου 2027, Defender for Endpoint για Linux.** Ως αυτή την ημερομηνία η Microsoft κλείνει το παλιό network protection στις συσκευές όπου το είχε ανοίξει η ίδια. Αν το άνοιξες εσύ με JSON, βγάλε τη ρύθμιση πριν από την έκδοση `101.27012.*`, όπως γράψαμε στο [τεύχος 51](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w51/). Πηγή: [Network protection for Linux (preview)](https://learn.microsoft.com/en-us/defender-endpoint/network-protection-linux#deprecation-of-the-legacy-network-protection-feature).
@@ -139,8 +141,8 @@ verification:
 
 Για αυτό το τεύχος ελέγχθηκαν μέσω του Microsoft Learn οι σελίδες «What's new» των Defender XDR, Defender for Endpoint, Defender for Office 365, Defender for Identity, Defender for Cloud Apps, Defender for Cloud και Microsoft Sentinel, και οι σελίδες λεπτομερειών για κάθε αλλαγή.
 
-Το αρχείο mc.merill.net δεν ήταν προσβάσιμο σε αυτόν τον έλεγχο, οπότε το τεύχος δεν έχει ανακοινώσεις του Message Center και καμία αλλαγή δεν αναφέρει MC. Έλεγξε το Message Center του δικού σου tenant για ανακοινώσεις του Defender και του Sentinel από τις 19 έως τις 25 Δεκεμβρίου. Η αναζήτηση στα blogs του Microsoft Defender XDR και του Microsoft Sentinel στο Tech Community δεν έδωσε αναρτήσεις αυτής της εβδομάδας.
+Στο αρχείο mc.merill.net, οι αναρτήσεις από τις 19 έως τις 25 Δεκεμβρίου έχουν μία ανακοίνωση για το Defender, την MC1603750 για το iOS 27, και καμία για το Sentinel. Για τις αλλαγές 1 έως 4 δεν βρέθηκε ανακοίνωση. Το mc.merill.net είναι ένα δημόσιο αρχείο του Microsoft 365 Message Center που το συντηρεί ο Merill Fernando και όχι η Microsoft. Οι ανακοινώσεις διαφέρουν από tenant σε tenant, γι' αυτό σύγκρινέ τες με το δικό σου Message Center. Η αναζήτηση στα blogs του Microsoft Defender XDR και του Microsoft Sentinel στο Tech Community δεν έδωσε αναρτήσεις αυτής της εβδομάδας.
 
 Τι βρέθηκε στις σελίδες «What's new»: του Defender for Cloud έχει την αλλαγή 1, με ημερομηνία 23 Δεκεμβρίου 2026. Του Defender for Endpoint έχει για τον Δεκέμβριο την αλλαγή 2, νέα από το προηγούμενο τεύχος. Τα υπόλοιπα του Δεκεμβρίου τα καλύψαμε στα [τεύχη 49](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w49/), [50](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w50/) και [51](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w51/). Του Defender XDR έχει για τον Δεκέμβριο την αλλαγή 3 και το `DisruptionAndResponseEvents` του τεύχους 51. Του Microsoft Sentinel έχει για τον Δεκέμβριο τις δύο δυνατότητες της αλλαγής 4. Του Defender for Cloud Apps και του Defender for Office 365 δεν έχουν κάτι νέο μετά το τεύχος 50, και του Defender for Identity η νεότερη ενότητα είναι του Νοεμβρίου.
 
-Τελευταίος έλεγχος αδειών και στοιχείων: 24 Δεκ 2026.
+Τελευταίος έλεγχος αδειών και στοιχείων: 27 Δεκ 2026.

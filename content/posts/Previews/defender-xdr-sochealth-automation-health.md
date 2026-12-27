@@ -2,9 +2,9 @@
 title: "Preview: SOCHealth, η υγεία των αυτοματισμών στο Defender"
 seoTitle: "Preview: SOCHealth για την υγεία των αυτοματισμών"
 slug: "defender-xdr-sochealth-automation-health"
-date: 2026-12-25T08:20:00+02:00
-lastmod: 2026-12-25T08:20:00+02:00
-draft: true
+date: 2026-12-27T19:15:00+02:00
+lastmod: 2026-12-27T19:15:00+02:00
+draft: false
 keywords:
   - SOCHealth
   - Microsoft Defender XDR advanced hunting
@@ -40,12 +40,12 @@ verification:
     status: "Public Preview"
     license: "Δεν αναφέρεται"
     source: "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-sochealth-table"
-    verified: 2026-12-24
+    verified: 2026-12-27
   - feature: "Παρακολούθηση της υγείας των αυτοματισμών και alert για τις αποτυχίες"
     status: "Public Preview"
     license: "Δεν αναφέρεται"
     source: "https://learn.microsoft.com/en-us/defender-xdr/sochealth-monitor-automation"
-    verified: 2026-12-24
+    verified: 2026-12-27
 # MITRE ATT&CK®: ονόματα στο data/mitre.yaml
 mitre: ["M1047"]
 ---
@@ -128,6 +128,6 @@ SOCHealth
 
 {{< verification >}}
 
-Επιπλέον πηγές: [Monitor SOCHealth in the Microsoft Defender portal (preview)](https://learn.microsoft.com/en-us/defender-xdr/sochealth-overview) · [Create custom detection rules in Microsoft Defender XDR](https://learn.microsoft.com/en-us/defender-xdr/custom-detection-rules) · [What's new in Microsoft Defender XDR](https://learn.microsoft.com/en-us/defender-xdr/whats-new). Οι σελίδες του SOCHealth δεν έχουν εικόνα. Η εικόνα του άρθρου είναι από τη σελίδα Create custom detection rules και δείχνει τα πεδία του δυναμικού τίτλου του alert, που χρησιμοποιεί το βήμα 3. Το αρχείο mc.merill.net δεν ήταν προσβάσιμο στον έλεγχο αυτής της εβδομάδας, οπότε δεν ελέγχθηκε αν υπάρχει ανακοίνωση του Message Center. Το θέμα πρωτοεμφανίστηκε στο [Microsoft 365 Security: τι άλλαξε (εβδομάδα 52/2026)](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w52/).
+Επιπλέον πηγές: [Monitor SOCHealth in the Microsoft Defender portal (preview)](https://learn.microsoft.com/en-us/defender-xdr/sochealth-overview) · [Create custom detection rules in Microsoft Defender XDR](https://learn.microsoft.com/en-us/defender-xdr/custom-detection-rules) · [What's new in Microsoft Defender XDR](https://learn.microsoft.com/en-us/defender-xdr/whats-new). Οι σελίδες του SOCHealth δεν έχουν εικόνα. Η εικόνα του άρθρου είναι από τη σελίδα Create custom detection rules και δείχνει τα πεδία του δυναμικού τίτλου του alert, που χρησιμοποιεί το βήμα 3. Στο αρχείο mc.merill.net, οι αναρτήσεις από τις 19 έως τις 25 Δεκεμβρίου δεν έχουν σχετική ανακοίνωση του Message Center. Το θέμα πρωτοεμφανίστηκε στο [Microsoft 365 Security: τι άλλαξε (εβδομάδα 52/2026)](/posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w52/).
 
-Τελευταίος έλεγχος στοιχείων: 24 Δεκ 2026.
+Τελευταίος έλεγχος στοιχείων: 27 Δεκ 2026.

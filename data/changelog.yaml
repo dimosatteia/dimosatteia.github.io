@@ -11,6 +11,20 @@
 # commit:  προαιρετικό. Το SHA του main για το tag, όταν η έκδοση γράφεται στο changelog μετά το push της.
 
 releases:
+  - version: "27.12.2026.9"
+    date: 2026-12-27T19:20:00+02:00
+    items:
+      - type: new
+        text: "Microsoft 365 Security: τι άλλαξε (εβδομάδα 52/2026)."
+        url: /posts/weekly-security-update/microsoft-365-security-ti-allaxe-2026-w52/
+      - type: new
+        text: "Preview: SOCHealth, η υγεία των αυτοματισμών στο Defender."
+        url: /posts/previews/defender-xdr-sochealth-automation-health/
+      - type: new
+        text: "Preview: Remote Registry Hardening στο predictive shielding."
+        url: /posts/previews/defender-endpoint-remote-registry-hardening/
+      - type: internal
+        text: "Popup «Νέα στο blog»: τεύχος 52, Ημέρα 10, Μέρος 6 (STORAGE_KEY announce_two_articles_53_v1)."
   - version: "22.12.2026.8"
     date: 2026-12-22T15:30:00+02:00
     items:
