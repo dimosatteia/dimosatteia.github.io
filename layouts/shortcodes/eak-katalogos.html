@@ -28,10 +28,12 @@
             <p class="text-2xl font-semibold text-slate-100">{{ $d.ips }}</p>
             <p class="text-xs text-slate-400 mt-1">IP στο CSV για την καρτέλα IP addresses</p>
         </div>
+        {{- if gt $d.noExpiry 0 }}
         <div class="rounded-lg border border-amber-500/40 bg-amber-500/5 p-4">
             <p class="text-2xl font-semibold text-amber-200">{{ $d.noExpiry }}</p>
             <p class="text-xs text-slate-400 mt-1">χωρίς ημερομηνία λήξης στο Defender, γιατί το «Έως» της ΕΑΚ έχει περάσει</p>
         </div>
+        {{- end }}
     </div>
 
     <div class="mt-6">
@@ -57,7 +59,9 @@
             {{- $t := time.AsTime (replace .catalogUpdated " " "T") }}
             {{- $p := time.AsTime (replace .previousUpdated " " "T") }}
             <li class="rounded-lg border border-slate-700 bg-slate-900/60 p-4 text-sm text-slate-300">
-                <p class="text-xs font-mono text-slate-400">Έκδοση {{ $t.Format "02/01/2006 15:04" }}, σε σύγκριση με {{ $p.Format "02/01/2006 15:04" }} · ενεργές εγγραφές: {{ .activeBefore }} → {{ .activeAfter }}</p>
+                <p class="text-xs font-mono text-slate-400">{{ if eq .catalogUpdated .previousUpdated }}Αλλαγή που εντοπίστηκε στις {{ (time.AsTime .detected).Format "02/01/2006 15:04" }}, στην έκδοση {{ $t.Format "02/01/2006 15:04" }}{{ else }}Έκδοση {{ $t.Format "02/01/2006 15:04" }}, σε σύγκριση με {{ $p.Format "02/01/2006 15:04" }}{{ end }} · ενεργές εγγραφές: {{ .activeBefore }} → {{ .activeAfter }}</p>
+                {{- if eq (.statusColumn | default "") "removed" }}<p class="mt-2">Η ΕΑΚ αφαίρεσε από τον πίνακα τη στήλη «Κατάσταση» και δεν δείχνει πια εγγραφές που έχουν λήξει.</p>{{ end }}
+                {{- if eq (.statusColumn | default "") "added" }}<p class="mt-2">Η ΕΑΚ πρόσθεσε στον πίνακα τη στήλη «Κατάσταση».</p>{{ end }}
                 {{- with .added }}
                 <details class="mt-2"{{ if le (len .) 10 }} open{{ end }}>
                     <summary class="cursor-pointer font-semibold text-emerald-300">Προστέθηκαν: {{ len . }}</summary>
@@ -69,7 +73,7 @@
                 {{- end }}
                 {{- with .removed }}
                 <details class="mt-2"{{ if le (len .) 10 }} open{{ end }}>
-                    <summary class="cursor-pointer font-semibold text-orange-300">Αφαιρέθηκαν: {{ len . }}</summary>
+                    <summary class="cursor-pointer font-semibold text-orange-300">Αφαιρέθηκαν: {{ len . }}{{ with where . "expired" true }}, από αυτές {{ len . }} επειδή έληξαν{{ end }}</summary>
                     <ul class="mt-2 flex flex-col gap-1">
                         {{- range . }}<li><span class="font-mono text-xs break-all">{{ replace .value "." "[.]" }}</span> <span class="text-xs text-slate-400">· Απόφαση {{ .decision }}{{ if not .inCsv }} · δεν ήταν στα CSV, δεν χρειάζεται ενέργεια{{ end }}</span></li>{{ end }}
                     </ul>
@@ -106,7 +110,11 @@
     {{- with $d.revoked }}
     <div class="mt-6">
         <p class="text-sm font-semibold text-slate-100 mb-2">Ανακληθείσες εγγραφές</p>
+        {{- if $d.hasStatus | default false }}
         <p class="text-xs text-slate-400 mb-3">Η ΕΑΚ τις έχει βγάλει από τον αποκλεισμό, οπότε δεν μπαίνουν στα CSV. Αν τις είχες περάσει παλιότερα στο Defender, σβήσε τις από τα Indicators.</p>
+        {{- else }}
+        <p class="text-xs text-slate-400 mb-3">Η ΕΑΚ τις είχε δείξει ως «Ανακληθείσα», όσο ο πίνακας είχε στήλη «Κατάσταση». Σήμερα εμφανίζονται στον πίνακα χωρίς ένδειξη. Μένουν εκτός CSV μέχρι να διευκρινιστεί. Αν τις είχες περάσει παλιότερα στο Defender, σβήσε τις από τα Indicators.</p>
+        {{- end }}
         <ul class="flex flex-col gap-1 text-sm text-slate-300">
             {{- range . }}<li><span class="font-mono">{{ .value }}</span> <span class="text-xs text-slate-400">· {{ .status }} · Απόφαση {{ .decision }}</span></li>{{ end }}
         </ul>
@@ -123,6 +131,6 @@
     </div>
     {{- end }}
 
-    <p class="mt-6 text-xs text-slate-400 leading-relaxed">Πηγή: <a href="{{ $d.source }}" target="_blank" rel="noopener" class="text-blue-400 hover:text-blue-300 underline underline-offset-2">Εθνικός Κατάλογος Αποκλεισμού Κακόβουλων Ιστοτόπων, Εθνική Αρχή Κυβερνοασφάλειας</a>, με τους <a href="https://cyber.gov.gr/oroi-chrisis/" target="_blank" rel="noopener" class="text-blue-400 hover:text-blue-300 underline underline-offset-2">όρους χρήσης</a> της ΕΑΚ ({{ $d.license }}). Ο κατάλογος μεταφέρεται αναλλοίωτος σε μορφή CSV για το Microsoft Defender. Η επίσημη και νομικά δεσμευτική έκδοση είναι μόνο αυτή στο cyber.gov.gr.</p>
+    <p class="mt-6 text-xs text-slate-400 leading-relaxed">Πηγή: <a href="{{ $d.source }}" target="_blank" rel="noopener" class="text-blue-400 hover:text-blue-300 underline underline-offset-2">Εθνικός Κατάλογος Αποκλεισμού Κακόβουλων Ιστοτόπων, Εθνική Αρχή Κυβερνοασφάλειας</a>, με τους <a href="https://cyber.gov.gr/oroi-chrisis/" target="_blank" rel="noopener" class="text-blue-400 hover:text-blue-300 underline underline-offset-2">όρους χρήσης</a> της ΕΑΚ ({{ $d.license }}). Οι εγγραφές μεταφέρονται χωρίς αλλαγές σε μορφή CSV για το Microsoft Defender{{ if $d.revoked }}, εκτός από όσες αναφέρονται πιο πάνω ως ανακληθείσες{{ end }}. Η επίσημη και νομικά δεσμευτική έκδοση είναι μόνο αυτή στο cyber.gov.gr.</p>
 </div>
 {{- end -}}

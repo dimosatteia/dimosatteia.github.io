@@ -9,6 +9,9 @@ https://cyber.gov.gr/wp-json/cyber/v1/datatable/12). Όροι χρήσης ΕΑ�
   - ExpirationTime = η ημερομηνία «Έως» στις 23:59:59 ώρα Ελλάδας, αν είναι στο μέλλον. Αν έχει περάσει, κενό
     (ο Defender δεν δέχεται λήξη στο παρελθόν, οπότε το indicator δεν λήγει).
   - Ό,τι δεν είναι «Ενεργή» (π.χ. «Ανακληθείσα») δεν μπαίνει στα CSV και εμφανίζεται στη σελίδα ως ανάκληση.
+  - Από 24/12/2026 ο πίνακας της ΕΑΚ δεν έχει στήλη «Κατάσταση». Τότε κάθε εγγραφή του πίνακα θεωρείται «Ενεργή»,
+    εκτός από όσες η ΕΑΚ είχε δείξει ως ανακληθείσες με την ίδια απόφαση (πεδίο knownRevoked, απόφαση του
+    Δημοσθένη 27/12/2026). Με νέα απόφαση η εγγραφή ξαναμπαίνει. Αν η στήλη επιστρέψει, χρησιμοποιείται πάλι.
   - IP διευθύνσεις σε ξεχωριστό CSV (καρτέλα IP addresses του Defender), domains στο άλλο (URLs/Domains).
   - Τιμές που δεν είναι έγκυρο domain ή IP δεν μπαίνουν (ο Defender θα τις απέρριπτε) και φαίνονται στη σελίδα.
   - Έως 500 γραμμές ανά αρχείο (όριο του Defender ανά import).
@@ -38,7 +41,11 @@ RECOMMENDED = ("Phishing or online fraud site listed by the Greek National Cyber
 DOMAIN_RE = re.compile(r"(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,62}")
 FIELDS = {"value": "udomainsubdomain", "from": "wdtcolumn", "to": "wdtcolumn1", "status": "wdtcolumn2",
           "decision": "wdtcolumn3"}
+# Οι στήλες αναγνωρίζονται πρώτα από τον τίτλο τους, γιατί τα ονόματα wdtcolumnN αλλάζουν θέση όταν η ΕΑΚ αλλάζει τον πίνακα.
+TITLES = {"value": lambda t: "domain" in t, "from": lambda t: t == "από", "to": lambda t: t == "έως",
+          "status": lambda t: t.startswith("κατάσταση"), "decision": lambda t: t.startswith("απόφαση")}
 ACTIVE = "Ενεργή"
+REVOKED = "Ανακληθείσα"
 CHUNK = 500
 HISTORY = 20
 
@@ -46,6 +53,36 @@ HISTORY = 20
 def fail(msg):
     print(f"::error::{msg}")
     sys.exit(1)
+
+
+def map_columns(columns):
+    """Βρίσκει το field κάθε στήλης. Η «Κατάσταση» είναι προαιρετική, όλες οι άλλες υποχρεωτικές."""
+    titles = {c.get("field"): str(c.get("title") or "").strip().lower() for c in columns}
+    print("Στήλες ΕΑΚ:", titles)
+    cols = {}
+    for key, match in TITLES.items():
+        found = [f for f, t in titles.items() if match(t)]
+        if len(found) == 1:
+            cols[key] = found[0]
+    for key, field in FIELDS.items():
+        if key not in cols and field in titles and not titles[field]:
+            cols[key] = field
+    for key in FIELDS:
+        if key != "status" and key not in cols:
+            fail(f"Δεν βρέθηκε η στήλη «{key}» στον πίνακα της ΕΑΚ: άλλαξε η μορφή του. Στήλες: {titles}")
+    return cols
+
+
+def is_date(s):
+    try:
+        datetime.date.fromisoformat(str(s))
+        return True
+    except ValueError:
+        return False
+
+
+def clean_decision(s):
+    return re.sub(r"\s*/\s*", "/", str(s or "").strip())
 
 
 def diff_entries(old, new, csv_old, csv_new):
@@ -73,13 +110,14 @@ def main(raw_path, data_path, out_dir):
         fail(f"Η απάντηση της ΕΑΚ δεν είναι JSON ({e}).")
     if not isinstance(raw, dict) or raw.get("table_id") != 12 or not isinstance(raw.get("data"), list):
         fail("Η απάντηση της ΕΑΚ δεν είναι ο πίνακας 12 του Εθνικού Καταλόγου.")
-    titles = {c.get("field"): c.get("title") for c in raw.get("columns", [])}
-    for f in FIELDS.values():
-        if f not in titles:
-            fail(f"Λείπει η στήλη {f} από τον πίνακα της ΕΑΚ: άλλαξε η μορφή του.")
+    cols = map_columns(raw.get("columns", []))
+    has_status = "status" in cols
     rows = raw["data"]
     if not rows:
         fail("Ο πίνακας της ΕΑΚ ήρθε χωρίς εγγραφές.")
+    dated = sum(1 for r in rows if is_date(r.get(cols["from"])) and is_date(r.get(cols["to"])))
+    if dated < len(rows) * 0.9:
+        fail(f"Μόνο {dated} από τις {len(rows)} εγγραφές έχουν ημερομηνίες Από/Έως: άλλαξε η μορφή του πίνακα.")
 
     prev = {}
     if os.path.exists(data_path):
@@ -87,16 +125,29 @@ def main(raw_path, data_path, out_dir):
     if prev.get("total") and len(rows) < prev["total"] * 0.5:
         fail(f"Οι εγγραφές έπεσαν από {prev['total']} σε {len(rows)}. Πιθανό πρόβλημα στην πηγή, δεν αλλάζει τίποτα.")
 
+    # Όσες εγγραφές έχει δείξει η ΕΑΚ ως ανακληθείσες: τιμή -> απόφαση.
+    known_revoked = prev.get("knownRevoked")
+    if known_revoked is None:
+        known_revoked = {it["value"]: it["decision"] for it in prev.get("revoked", [])}
+
     now = datetime.datetime.now(ATH)
     today = now.date()
     domains, ips, invalid, revoked = {}, {}, [], []
     statuses = {}
     for r in rows:
-        value = str(r.get(FIELDS["value"], "")).strip().lower()
-        status = str(r.get(FIELDS["status"], "")).strip()
+        value = str(r.get(cols["value"]) or "").strip().lower()
+        decision = clean_decision(r.get(cols["decision"]))
+        if has_status:
+            status = str(r.get(cols["status"]) or "").strip()
+            if status == ACTIVE:
+                known_revoked.pop(value, None)
+            else:
+                known_revoked[value] = decision
+        else:
+            status = REVOKED if known_revoked.get(value) == decision else ACTIVE
         statuses[status] = statuses.get(status, 0) + 1
-        item = {"value": value, "from": r.get(FIELDS["from"]) or "", "to": r.get(FIELDS["to"]) or "",
-                "decision": re.sub(r"\s*/\s*", "/", str(r.get(FIELDS["decision"], "")).strip()), "status": status}
+        item = {"value": value, "from": r.get(cols["from"]) or "", "to": r.get(cols["to"]) or "",
+                "decision": decision, "status": status}
         if status != ACTIVE:
             revoked.append(item)
             continue
@@ -110,6 +161,9 @@ def main(raw_path, data_path, out_dir):
             target = domains
         if value not in target or item["to"] > target[value]["to"]:
             target[value] = item
+
+    if not domains and not ips:
+        fail("Δεν βρέθηκε καμία ενεργή εγγραφή στον πίνακα της ΕΑΚ. Δεν αλλάζει τίποτα.")
 
     def csv_row(typ, it):
         exp = ""
@@ -159,10 +213,14 @@ def main(raw_path, data_path, out_dir):
     entries = dict(sorted(entries.items()))
     changes = prev.get("changes", [])
     diff = diff_entries(prev.get("entries") or {}, entries, set(prev.get("activeValues", [])), active_now)
+    for it in diff["removed"]:
+        it["expired"] = is_date(it["to"]) and it["to"] < today.isoformat()
     n_changes = sum(len(v) for v in diff.values())
+    had_status = prev.get("hasStatus", True)
     if prev.get("entries") and (n_changes or raw.get("updated_at", "") != prev.get("catalogUpdated")):
         changes = [{"detected": now.strftime("%Y-%m-%dT%H:%M:%S%z"), "catalogUpdated": raw.get("updated_at", ""),
                     "previousUpdated": prev.get("catalogUpdated", ""),
+                    "statusColumn": "" if had_status == has_status else ("added" if has_status else "removed"),
                     "activeBefore": prev.get("statuses", {}).get(ACTIVE, 0), "activeAfter": statuses.get(ACTIVE, 0),
                     **diff}] + changes
     changes = changes[:HISTORY]
@@ -179,7 +237,9 @@ def main(raw_path, data_path, out_dir):
         "ips": len(ips),
         "noExpiry": no_expiry,
         "files": files,
+        "hasStatus": has_status,
         "revoked": revoked,
+        "knownRevoked": dict(sorted(known_revoked.items())),
         "invalid": invalid,
         "activeValues": sorted(active_now),
         "revokedValues": sorted(revoked_now),
