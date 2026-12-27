@@ -73,7 +73,7 @@
                 {{- end }}
                 {{- with .removed }}
                 <details class="mt-2"{{ if le (len .) 10 }} open{{ end }}>
-                    <summary class="cursor-pointer font-semibold text-orange-300">Αφαιρέθηκαν: {{ len . }}{{ with where . "expired" true }}, από αυτές {{ len . }} επειδή έληξαν{{ end }}</summary>
+                    <summary class="cursor-pointer font-semibold text-orange-300">Αφαιρέθηκαν: {{ $n := len . }}{{ $n }}{{ with where . "expired" true }}{{ if eq (len .) $n }}{{ if gt $n 1 }}, όλες επειδή έληξαν{{ else }}, επειδή έληξε{{ end }}{{ else }}, οι {{ len . }} επειδή έληξαν{{ end }}{{ end }}</summary>
                     <ul class="mt-2 flex flex-col gap-1">
                         {{- range . }}<li><span class="font-mono text-xs break-all">{{ replace .value "." "[.]" }}</span> <span class="text-xs text-slate-400">· Απόφαση {{ .decision }}{{ if not .inCsv }} · δεν ήταν στα CSV, δεν χρειάζεται ενέργεια{{ end }}</span></li>{{ end }}
                     </ul>
