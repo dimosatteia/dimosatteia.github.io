@@ -3,7 +3,7 @@
 # date: yyyy-mm-dd (για ταξινόμηση). Κενό όταν η Microsoft δεν δίνει ημερομηνία.
 # delivery: auto (αυτόματη ενημέρωση) | wu-restart (Windows Update, με restart) | hotpatch (Windows Update, χωρίς restart) | manual (μόνο χειροκίνητη λήψη) | mixed (λήψη, auto-upgrade μόνο σε επιλεγμένες εκδόσεις) | gallery (PowerShell Gallery) | portal (νέα έκδοση στο admin center)
 # date: πλήρης (yyyy-mm-dd), μόνο μήνας (yyyy-mm) ή κενό
-# Last verified: 20/12/2026
+# Last verified: 27/12/2026
 
 categories:
   - id: agents
@@ -26,6 +26,15 @@ products:
     name: "Microsoft Entra private network connector"
     source: "https://learn.microsoft.com/en-us/entra/global-secure-access/reference-version-history"
     releases:
+      - version: "1.5.5193.0"
+        date: "2026-12-21"
+        delivery: manual
+        summary: >-
+          Το diagnostics δείχνει πλέον CPU, μνήμη και χρήση TCP και UDP ports, με καλύτερους
+          ελέγχους συνδεσιμότητας και απλούστερη συλλογή logs. Νέα metrics για dynamic ports και
+          TCP port reuse, και σωστότερη εφαρμογή των Windows DNS suffix search list policies.
+          Ενισχυμένη ασφάλεια, καλύτερος έλεγχος των updates και προστασία των diagnostic data.
+          Δεν έρχεται με auto-update: το κατεβάζεις από το Microsoft Entra admin center.
       - version: "1.5.5130.0"
         date: "2026-11-09"
         delivery: manual

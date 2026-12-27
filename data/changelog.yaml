@@ -11,6 +11,12 @@
 # commit:  προαιρετικό. Το SHA του main για το tag, όταν η έκδοση γράφεται στο changelog μετά το push της.
 
 releases:
+  - version: "27.12.2026.12"
+    date: 2026-12-27T19:54:00+02:00
+    items:
+      - type: update
+        text: "Εκδόσεις: νέο Microsoft Entra private network connector 1.5.5193.0, μόνο με χειροκίνητη λήψη."
+        url: /ekdoseis/
   - version: "27.12.2026.11"
     date: 2026-12-27T19:41:00+02:00
     items:
