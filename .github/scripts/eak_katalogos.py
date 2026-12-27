@@ -11,7 +11,8 @@ https://cyber.gov.gr/wp-json/cyber/v1/datatable/12). Όροι χρήσης ΕΑ�
   - Ό,τι δεν είναι «Ενεργή» (π.χ. «Ανακληθείσα») δεν μπαίνει στα CSV και εμφανίζεται στη σελίδα ως ανάκληση.
   - Από 24/12/2026 ο πίνακας της ΕΑΚ δεν έχει στήλη «Κατάσταση». Τότε κάθε εγγραφή του πίνακα θεωρείται «Ενεργή»,
     εκτός από όσες η ΕΑΚ είχε δείξει ως ανακληθείσες με την ίδια απόφαση (πεδίο knownRevoked, απόφαση του
-    Δημοσθένη 27/12/2026). Με νέα απόφαση η εγγραφή ξαναμπαίνει. Αν η στήλη επιστρέψει, χρησιμοποιείται πάλι.
+    Δημοσθένη 27/12/2026). Οι εγγραφές με «Έως» πριν από σήμερα μένουν έξω: το JSON τις στέλνει ακόμα, αλλά η
+    σελίδα της ΕΑΚ δεν τις δείχνει. Με νέα απόφαση η εγγραφή ξαναμπαίνει. Αν η στήλη επιστρέψει, χρησιμοποιείται πάλι.
   - IP διευθύνσεις σε ξεχωριστό CSV (καρτέλα IP addresses του Defender), domains στο άλλο (URLs/Domains).
   - Τιμές που δεν είναι έγκυρο domain ή IP δεν μπαίνουν (ο Defender θα τις απέρριπτε) και φαίνονται στη σελίδα.
   - Έως 500 γραμμές ανά αρχείο (όριο του Defender ανά import).
@@ -122,8 +123,10 @@ def main(raw_path, data_path, out_dir):
     prev = {}
     if os.path.exists(data_path):
         prev = json.load(open(data_path, encoding="utf-8"))
-    if prev.get("total") and len(rows) < prev["total"] * 0.5:
-        fail(f"Οι εγγραφές έπεσαν από {prev['total']} σε {len(rows)}. Πιθανό πρόβλημα στην πηγή, δεν αλλάζει τίποτα.")
+    raw_total = len(rows)
+    prev_raw = prev.get("rawTotal") or prev.get("total")
+    if prev_raw and raw_total < prev_raw * 0.5:
+        fail(f"Οι εγγραφές έπεσαν από {prev_raw} σε {len(rows)}. Πιθανό πρόβλημα στην πηγή, δεν αλλάζει τίποτα.")
 
     # Όσες εγγραφές έχει δείξει η ΕΑΚ ως ανακληθείσες: τιμή -> απόφαση.
     known_revoked = prev.get("knownRevoked")
@@ -132,6 +135,8 @@ def main(raw_path, data_path, out_dir):
 
     now = datetime.datetime.now(ATH)
     today = now.date()
+    if not has_status:
+        rows = [r for r in rows if not (is_date(r.get(cols["to"])) and r[cols["to"]] < today.isoformat())]
     domains, ips, invalid, revoked = {}, {}, [], []
     statuses = {}
     for r in rows:
@@ -215,6 +220,8 @@ def main(raw_path, data_path, out_dir):
     diff = diff_entries(prev.get("entries") or {}, entries, set(prev.get("activeValues", [])), active_now)
     for it in diff["removed"]:
         it["expired"] = is_date(it["to"]) and it["to"] < today.isoformat()
+        # Αν το «Έως» δεν είχε περάσει στον προηγούμενο έλεγχο, το indicator είχε λήξη και ο Defender το σβήνει μόνος του.
+        it["selfExpires"] = it["expired"] and it["to"] >= str(prev.get("checked", ""))[:10]
     n_changes = sum(len(v) for v in diff.values())
     had_status = prev.get("hasStatus", True)
     if prev.get("entries") and (n_changes or raw.get("updated_at", "") != prev.get("catalogUpdated")):
@@ -232,6 +239,7 @@ def main(raw_path, data_path, out_dir):
         "catalogUpdated": raw.get("updated_at", ""),
         "checked": now.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "total": len(rows),
+        "rawTotal": raw_total,
         "statuses": statuses,
         "domains": len(domains),
         "ips": len(ips),

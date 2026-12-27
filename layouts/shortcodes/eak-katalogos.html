@@ -77,7 +77,9 @@
                     <ul class="mt-2 flex flex-col gap-1">
                         {{- range . }}<li><span class="font-mono text-xs break-all">{{ replace .value "." "[.]" }}</span> <span class="text-xs text-slate-400">· Απόφαση {{ .decision }}{{ if not .inCsv }} · δεν ήταν στα CSV, δεν χρειάζεται ενέργεια{{ end }}</span></li>{{ end }}
                     </ul>
-                    {{- if where . "inCsv" true }}<p class="mt-2 text-xs text-slate-400">Όσες είχες περάσει στο Defender, σβήσε τις από τα Indicators.</p>{{ end }}
+                    {{- $self := len (where . "selfExpires" true) }}
+                    {{- with $self }}<p class="mt-2 text-xs text-slate-400">Σε {{ . }} από αυτές το CSV είχε ημερομηνία λήξης, οπότε ο Defender τις σβήνει μόνος του.</p>{{ end }}
+                    {{- if and (where . "inCsv" true) (gt (len .) $self) }}<p class="mt-2 text-xs text-slate-400">{{ if $self }}Τις υπόλοιπες{{ else }}Όσες είχες περάσει στο Defender{{ end }}, σβήσε τις εσύ από τα Indicators.</p>{{ end }}
                 </details>
                 {{- end }}
                 {{- with .revoked }}
