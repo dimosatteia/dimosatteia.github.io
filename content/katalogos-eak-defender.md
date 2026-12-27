@@ -3,10 +3,12 @@ title: "Ο Εθνικός Κατάλογος Αποκλεισμού Κακόβο
 slug: "katalogos-eak-defender"
 url: "/katalogos-eak-defender/"
 date: 2026-12-20T22:46:00+02:00
-lastmod: 2026-12-22T15:30:00+02:00
+lastmod: 2026-12-27T19:41:00+02:00
 draft: false
 # Αρχική: «🆕 Νέο εργαλείο:» για 7 ημέρες μετά το date (layouts/_default/list.html). Μετά φεύγει μόνο του.
 homeNewTool: true
+# Αρχική: «Ενημέρωση:» για 7 ημέρες μετά από κάθε αλλαγή του lastmod.
+homeUpdate: true
 # Δεδομένα: data/eak_katalogos.json και static/downloads/eak/*.csv, από το .github/workflows/eak-katalogos.yml
 # (δύο φορές την ημέρα από το cyber.gov.gr). Ο πίνακας: layouts/shortcodes/eak-katalogos.html.
 # Το link στο μενού ορίζεται εδώ, ώστε να εμφανίζεται μόνο όταν η σελίδα είναι δημοσιευμένη.

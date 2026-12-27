@@ -11,6 +11,14 @@
 # commit:  προαιρετικό. Το SHA του main για το tag, όταν η έκδοση γράφεται στο changelog μετά το push της.
 
 releases:
+  - version: "27.12.2026.11"
+    date: 2026-12-27T19:41:00+02:00
+    items:
+      - type: fix
+        text: "Κατάλογος ΕΑΚ στο Microsoft Defender: η ενημέρωση δουλεύει ξανά, μετά την αλλαγή στον πίνακα της ΕΑΚ. Οι εγγραφές που έχουν λήξει δεν μπαίνουν πια στα CSV."
+        url: /katalogos-eak-defender/
+      - type: internal
+        text: "eak_katalogos.py: αναγνώριση στηλών από τον τίτλο, προαιρετική στήλη «Κατάσταση», μνήμη ανακληθεισών (knownRevoked)."
   - version: "27.12.2026.10"
     date: 2026-12-27T19:30:00+02:00
     items:
