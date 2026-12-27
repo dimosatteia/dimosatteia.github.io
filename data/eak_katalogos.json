@@ -3,7 +3,7 @@
  "endpoint": "https://cyber.gov.gr/wp-json/cyber/v1/datatable/12",
  "license": "CC BY-ND 4.0",
  "catalogUpdated": "2026-12-23 17:12:00",
- "checked": "2026-12-23T23:59:32+0200",
+ "checked": "2026-12-27T19:39:18+0200",
  "total": 428,
  "statuses": {
   "Ενεργή": 427,
@@ -11,7 +11,7 @@
  },
  "domains": 415,
  "ips": 11,
- "noExpiry": 93,
+ "noExpiry": 109,
  "files": [
   {
    "file": "eak-katalogos-defender-domains.csv",
@@ -24,6 +24,7 @@
    "rows": 11
   }
  ],
+ "hasStatus": false,
  "revoked": [
   {
    "value": "stem-toys.gr",
@@ -33,6 +34,9 @@
    "status": "Ανακληθείσα"
   }
  ],
+ "knownRevoked": {
+  "stem-toys.gr": "37086 ΕΞ/18-11-2026"
+ },
  "invalid": [],
  "activeValues": [
   "002myaade-port6373.xyz",
