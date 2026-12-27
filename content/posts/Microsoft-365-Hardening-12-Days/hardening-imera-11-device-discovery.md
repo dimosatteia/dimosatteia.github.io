@@ -2,9 +2,9 @@
 title: "12 ημέρες hardening, Ημέρα 11: Βρες τις συσκευές που δεν ξέρεις ότι έχεις"
 seoTitle: "Hardening Ημέρα 11: Device discovery στο Defender"
 slug: "hardening-imera-11-device-discovery"
-date: 2026-12-23T08:00:00+02:00
-lastmod: 2026-12-23T08:00:00+02:00
-draft: true
+date: 2026-12-27T19:30:00+02:00
+lastmod: 2026-12-27T19:30:00+02:00
+draft: false
 homeHighlight: true
 weight: -38
 keywords:
@@ -38,7 +38,7 @@ verification:
     status: "Generally Available"
     license: "Microsoft Defender for Endpoint Plan 2"
     source: "https://learn.microsoft.com/en-us/defender-endpoint/configure-device-discovery"
-    verified: 2026-12-11
+    verified: 2026-12-27
 mitre: ["M1016", "M1047", "T1133"]
 ---
 
@@ -51,7 +51,7 @@ mitre: ["M1016", "M1047", "T1133"]
 ## Τι χρειάζεσαι
 
 - **Άδεια:** Microsoft Defender for Endpoint Plan 2.
-- **Τουλάχιστον μία συσκευή onboarded** σε κάθε δίκτυο που θέλεις να δεις, με λειτουργικό που υποστηρίζεται για discovery: Windows 10 και νεότερα, Windows Server 2019 και νεότερα.
+- **Τουλάχιστον μία συσκευή onboarded** σε κάθε δίκτυο που θέλεις να δεις, με λειτουργικό που υποστηρίζεται για discovery: Windows 10 έκδοση 1809 ή νεότερη, Windows 11, Windows Server 2019 και νεότερα.
 - **Ρόλος:** δικαίωμα διαχείρισης των ρυθμίσεων ασφαλείας του Defender for Endpoint.
 - **Μια απόφαση για τα ευαίσθητα δίκτυα.** Το standard discovery κάνει ενεργή σάρωση. Σε δίκτυα παραγωγής ή OT, όπου μια σάρωση μπορεί να ενοχλήσει παλιό εξοπλισμό, βάζεις εξαίρεση ή χρησιμοποιείς basic discovery.
 
@@ -81,11 +81,11 @@ mitre: ["M1016", "M1047", "T1133"]
 
 1. Πήγαινε στο **Assets → Devices**.
 2. Πρόσθεσε φίλτρο **Onboarding status** και διάλεξε **Can be onboarded**. Αυτές είναι συσκευές με λειτουργικό που υποστηρίζει το Defender for Endpoint, αλλά χωρίς agent. Η Microsoft προτείνει να τις κάνεις onboard.
-3. Κοίτα και τα **Unsupported** και **Insufficient info**. Είναι οι εκτυπωτές, τα switches και ό,τι άλλο δεν παίρνει agent.
+3. Κοίτα και τα **Unsupported**: είναι οι εκτυπωτές, τα switches και ό,τι άλλο δεν παίρνει agent. Στα **Insufficient info** το Defender δεν μπόρεσε να καταλάβει αν η συσκευή υποστηρίζεται. Για να πάρει περισσότερα στοιχεία, άνοιξε το standard discovery σε περισσότερες συσκευές του ίδιου δικτύου.
 4. Για κάθε συσκευή αποφασίζεις: onboard, απόσυρση από το δίκτυο, ή καταγραφή στον κατάλογο αγαθών με τον υπεύθυνό της και τα αντισταθμιστικά μέτρα.
 
 [![Το Device inventory με φίλτρο Onboarding status Can be onboarded](/images/Hardening-12-Days/hardening-11-defender-device-inventory-can-be-onboarded.webp)](/images/Hardening-12-Days/hardening-11-defender-device-inventory-can-be-onboarded.webp)
-> 📷 **Εικόνα 2:** Το **Device inventory** με φίλτρο **Onboarding status: Can be onboarded**. Κρύψε ονόματα συσκευών και διευθύνσεις IP πριν το δημοσιεύσεις.
+> 📷 **Εικόνα 2:** Το **Device inventory** με φίλτρο **Onboarding status: Can be onboarded**. Τα ονόματα, οι διευθύνσεις IP και οι αριθμοί συσκευών έχουν αποκρυφτεί ή μηδενιστεί.
 
 ## Πώς ελέγχεις ότι δουλεύει
 
@@ -102,7 +102,7 @@ mitre: ["M1016", "M1047", "T1133"]
 
 Τεκμήρια για τον ελεγκτή: screenshot της ρύθμισης discovery και των εξαιρέσεων, export του device inventory με το onboarding status, και η απόφαση για κάθε συσκευή χωρίς agent.
 
-**Αύριο, Ημέρα 12:** δοκιμάζεις τους break-glass λογαριασμούς πριν κλείσεις για τις γιορτές.
+**Επόμενη, Ημέρα 12:** δοκιμάζεις τους break-glass λογαριασμούς.
 
 ---
 
@@ -112,4 +112,4 @@ mitre: ["M1016", "M1047", "T1133"]
 
 Επιπλέον πηγές: [Microsoft Defender for Endpoint device discovery overview](https://learn.microsoft.com/en-us/defender-endpoint/device-discovery) · [Review and assess devices in Microsoft Defender for Endpoint](https://learn.microsoft.com/en-us/defender-endpoint/assess-devices) · [Devices in Microsoft Defender for Endpoint](https://learn.microsoft.com/en-us/defender-endpoint/devices-overview).
 
-Τελευταίος έλεγχος στοιχείων: 11 Δεκ 2026.
+Τελευταίος έλεγχος στοιχείων: 27 Δεκ 2026.
