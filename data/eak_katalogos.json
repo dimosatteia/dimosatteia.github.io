@@ -2,22 +2,22 @@
  "source": "https://cyber.gov.gr/ethnikos-katalogos-apokleismoy-kakovoylon-istotopon/",
  "endpoint": "https://cyber.gov.gr/wp-json/cyber/v1/datatable/12",
  "license": "CC BY-ND 4.0",
- "catalogUpdated": "2026-12-23 17:12:00",
- "checked": "2026-12-27T19:40:21+0200",
- "total": 319,
- "rawTotal": 428,
+ "catalogUpdated": "2026-12-30 15:52:00",
+ "checked": "2026-12-31T00:49:19+0200",
+ "total": 379,
+ "rawTotal": 499,
  "statuses": {
-  "Ενεργή": 318,
+  "Ενεργή": 378,
   "Ανακληθείσα": 1
  },
- "domains": 307,
+ "domains": 367,
  "ips": 10,
  "noExpiry": 0,
  "files": [
   {
    "file": "eak-katalogos-defender-domains.csv",
    "type": "domains",
-   "rows": 307
+   "rows": 367
   },
   {
    "file": "eak-katalogos-defender-ip.csv",
@@ -69,13 +69,18 @@
   "acsersc.eu.cc",
   "admin-support-update-com.weebly.com",
   "admin-update-com.weebly.com",
+  "agorapill.com",
   "alfafarmakeio.com",
   "alpha-gr-update.com",
   "alpha-gr.netlify.app",
   "alphabank-online-banking.vercel.app",
+  "alphagr-epalithefsi-eksynchronizo.com",
   "alpnbgr.com",
   "andrikofarmakeio.com",
+  "aoevzst.click",
   "appfkaforma.web.app",
+  "appkefla.web.app",
+  "asfalesfarmako.gr",
   "astyn.gr",
   "astynomai.com",
   "astynomia.org",
@@ -90,6 +95,7 @@
   "auth-free.s-host.net",
   "autoescolaexpress.com.br",
   "axilonp999.vip",
+  "bang.powr.io",
   "bureau.international",
   "cargov.top",
   "carolinemeza.com.br",
@@ -104,8 +110,12 @@
   "cointrackerreport.com",
   "concursoibge.click",
   "cosmassportsaleshop.com",
+  "covid-free-gr-wallet.apk.cafe",
+  "covid-free-gr-wallet.apk.watch",
   "covid-free-gr-wallet.apkcafe.in",
+  "covid-free-gr.apk.cafe",
   "covid-free-gr.apk.gold",
+  "covid-free-gr.apk.watch",
   "covid-free-gr.apkcafe.in",
   "cyprusinformasions.com",
   "dcshoes-greece.com",
@@ -113,6 +123,7 @@
   "dfc.rs",
   "dfynesgreece.gr",
   "dhlagrs.gu.cc",
+  "dikofarmakeio.com",
   "dilosi.services.govgr.work",
   "dilosiservicesgovgr.online",
   "dom.sh8.no",
@@ -121,10 +132,16 @@
   "ebanking-crediabank.app-laden.online",
   "ebanking-update-details.gr-login.com.es",
   "eeservisefk.web.app",
+  "efk-app.web.app",
+  "efka-app.web.app",
+  "efka-apps.web.app",
+  "efkaapp.web.app",
   "efkakritiki.web.app",
   "efkappforma.web.app",
   "efkaserviso.web.app",
   "efkasoapp.web.app",
+  "efkasrvis.web.app",
+  "efkeservice.web.app",
   "efkrform.web.app",
   "egovcar.com",
   "egovelas.com",
@@ -139,24 +156,34 @@
   "electrolytesgreece.com",
   "elgov.top",
   "ellada-farmakeio.com",
+  "elladafarmakeio.com",
   "ellinikoschronos.com",
   "elsaegr.com",
   "elsagr.com",
   "en.ypes.net",
   "enimerosi-gr.com",
   "ep6r42ljicislunkffewtfphaq0getql.lambda-url.eu-south-1.on.aws",
+  "epikairopoiisigov.com",
+  "eu-meds.online",
+  "eu-pharm24.com",
+  "eu-pharmacy.online",
   "eue7mjt7uadjf3ay7d5i6uogyq0wxbqs.lambda-url.eu-south-2.on.aws",
-  "facredial.com",
+  "ewlifewilufhieufhiweuhfiuwhfiuwhiuwehfiulwehfqiuehqeliwufhlq.bcdn.net",
+  "exptablets.com",
+  "farmakeio-heraklion.com",
   "farmakeio-patras.com",
   "farmakeio-thessaloniki.com",
   "farmakeioena.com",
+  "farmakeiogreece.com",
   "farmakeioonline24.com",
+  "farmakeiopatras.com",
   "farmakeiothessaloniki.com",
   "flixvoitha-logariasmos.com",
   "formaappfka.web.app",
   "formaefk.web.app",
   "formakfka.web.app",
   "ggvgov.top",
+  "gov-cy.online",
   "gov-gr.apk.cafe",
   "gov-gr.apk.watch",
   "gov-gr.apkcafe.in",
@@ -164,7 +191,9 @@
   "gov-gr.org",
   "gov-gr.top",
   "gov.architektwienstest.de",
+  "govc.cc",
   "govcargr.cam",
+  "govcargr.com",
   "govcat.cc",
   "govgov.top",
   "govgr.cc",
@@ -172,6 +201,7 @@
   "govgr.lat",
   "govgr.lol",
   "govgr.net",
+  "govgra.click",
   "govgrc.lol",
   "govgrcar.com",
   "govgrd.lol",
@@ -183,17 +213,22 @@
   "govgrt.lol",
   "govgrx.top",
   "govgry.top",
+  "govorgrl.shop",
   "gr-1t3e-ebanking-nbg.psifiakes-lyseis.com",
   "gr-2n1k-business-ebanking-nbg.elektronikes-ypiresies.com",
   "gr-7a5w-ebanking-nbg.psifiakes-lyseis.com",
+  "gr-aiapp-power.com",
   "gr-gov.lol",
   "gr-nef-nef.shop",
   "gr.ofarmakopoiosmogr.com",
   "gr.ofarmakopoiosmou-gr.com",
+  "gr853728.blogspot.com",
+  "greeceonlineshops.com",
   "grgov.lol",
   "grgov.top",
   "grgov.tor",
   "grigorofarmako.gr",
+  "grisrgov.shop",
   "grkgov.lol",
   "grvgov.lol",
   "health.outletszone.org",
@@ -209,7 +244,9 @@
   "je4ft3gn8vxudum.icu",
   "jhfeletronica.com.br",
   "joinclub44.com",
+  "joytrekpro.com",
   "kahgov.lol",
+  "katalagosfarmakeio.gr",
   "kerdion-ai.io",
   "kkbgov.top",
   "kkcgov.top",
@@ -226,10 +263,16 @@
   "lambronze.com",
   "laufen57.de",
   "lgovgr.lat",
+  "lhg.sab.mybluehost.me",
   "llxgov.top",
+  "logariasmo-voithas.com",
   "logariasmos-voithasflixs.com",
+  "logariasmosflix-voitha.com",
+  "logariasmosflix-voithas.com",
+  "logic-edex-ark.com",
   "login-nbg-gr-ibank.i1ii.es",
   "lovefarmakeio.com",
+  "medicsoftware.com.my",
   "mmggov.top",
   "mmgov.top",
   "mobilecryptowallet.net",
@@ -244,7 +287,9 @@
   "myalpha-online-secure.vercel.app",
   "mycoast1.apk.cafe",
   "mycoast1.apk.watch",
+  "mycoast1.apkcafe.in",
   "mycoast1.apkgold.in",
+  "myhealth1.apk.watch",
   "myhealth1.apkcafe.in",
   "mynewalpa.photo-frame.com",
   "n55jqo6kv6ox4v553opk5w4qye0xulhd.lambda-url.eu-south-1.on.aws",
@@ -280,8 +325,11 @@
   "paradosifarmakou.gr",
   "parkpala.com",
   "parkpla.com",
+  "patrasfarmakeio.com",
   "pharmacy-chatzinikolaou.com",
   "pharmacy-sell.top",
+  "pharmacybonus.gr",
+  "pil808.com",
   "plk-nameless-sun-6791.fly.dev",
   "politeianet-gr.shop",
   "portal.re-dir.online",
@@ -291,8 +339,10 @@
   "publishbychapter.org",
   "qergov.lol",
   "qqvgov.top",
+  "rabelpharmacy.com",
   "realgroup.pw",
   "recephdetailsguest-prestayconfirmation.com",
+  "repolika-public-html-opmitagronline.replit.app",
   "rmkua45nrmfkyenamvdw4ldoaq0tgquw.lambda-url.eu-south-1.on.aws",
   "roblox.com.gr",
   "sale.ofarmakopoiosmogr.com",
@@ -300,6 +350,8 @@
   "secure.profile-nbg.online",
   "servisappefkra.web.app",
   "servisefkapp.web.app",
+  "shadowmystd.top",
+  "shopommo.com",
   "simens.it.com",
   "simplecareerguide.com",
   "sklavenitis.8g9cv.top",
@@ -313,6 +365,7 @@
   "statist.site",
   "store.ypes.net",
   "teamdocshare.org",
+  "tedxuthlarissa.com",
   "ter62lpg08mjc.s3.eu-south-2.amazonaws.com",
   "terminateryt.com",
   "test.gwpedu.com",
@@ -320,10 +373,14 @@
   "timgov.lol",
   "tklgov.lol",
   "tkogov.lol",
+  "tomin.shop",
   "tonomeds.com",
   "totoloworld.com",
   "toweks.com",
   "tracker.applooms.com",
+  "triuinl.shop",
+  "triuor.shop",
+  "trustcardcoin.com",
   "tsakiris-mallas.club",
   "tsakirishoe.shop",
   "tsakirism.shop",
@@ -336,9 +393,11 @@
   "vekchrysa-cmd.github.io",
   "vickosale.shop",
   "victorinox-greece.com",
+  "viva-epanenergosi.com",
   "vocherm.com",
   "voithas-logariasmoflixs.com",
   "vouchers.my-gcv.gr",
+  "wealthy-teal-5aryujrm.edgeone.dev",
   "webshell.lol",
   "ww1.gsis.ph",
   "ww1.nfa.ph",
@@ -354,6 +413,7 @@
   "yfood-greece.com",
   "yorkdrawingclasses.com",
   "yoursecure-nbg.gr",
+  "ypiresias-pelatis.com",
   "ypiresies-elektronikes.com",
   "zcgov.top",
   "zymisetoforeseto.com"
@@ -536,6 +596,12 @@
    "decision": "36680 ΕΞ/03-11-2026",
    "status": "Ενεργή"
   },
+  "agorapill.com": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
   "alfafarmakeio.com": {
    "from": "2026-11-30",
    "to": "2027-02-28",
@@ -555,9 +621,15 @@
    "status": "Ενεργή"
   },
   "alphabank-online-banking.vercel.app": {
-   "from": "2026-09-30",
-   "to": "2026-12-30",
-   "decision": "35409 ΕΞ2026/30-09-2026",
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
+  "alphagr-epalithefsi-eksynchronizo.com": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
   "alpnbgr.com": {
@@ -572,10 +644,28 @@
    "decision": "37415 ΕΞ/30-11-2026",
    "status": "Ενεργή"
   },
+  "aoevzst.click": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
   "appfkaforma.web.app": {
    "from": "2026-11-30",
    "to": "2027-02-28",
    "decision": "37415 ΕΞ/30-11-2026",
+   "status": "Ενεργή"
+  },
+  "appkefla.web.app": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
+  "asfalesfarmako.gr": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
   "astyn.gr": {
@@ -662,6 +752,12 @@
    "decision": "36620 ΕΞ/30-10-2026",
    "status": "Ενεργή"
   },
+  "bang.powr.io": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
   "bureau.international": {
    "from": "2026-10-21",
    "to": "2027-01-21",
@@ -746,16 +842,40 @@
    "decision": "36620 ΕΞ/30-10-2026",
    "status": "Ενεργή"
   },
+  "covid-free-gr-wallet.apk.cafe": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-10-2026",
+   "status": "Ενεργή"
+  },
+  "covid-free-gr-wallet.apk.watch": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
   "covid-free-gr-wallet.apkcafe.in": {
    "from": "2026-10-05",
    "to": "2027-01-05",
    "decision": "35999 ΕΞ/05-10-2026",
    "status": "Ενεργή"
   },
+  "covid-free-gr.apk.cafe": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
   "covid-free-gr.apk.gold": {
    "from": "2026-10-05",
    "to": "2027-01-05",
    "decision": "35999 ΕΞ/05-10-2026",
+   "status": "Ενεργή"
+  },
+  "covid-free-gr.apk.watch": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
   "covid-free-gr.apkcafe.in": {
@@ -800,6 +920,12 @@
    "decision": "37840 ΕΞ/10-12-2026",
    "status": "Ενεργή"
   },
+  "dikofarmakeio.com": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
   "dilosi.services.govgr.work": {
    "from": "2026-12-07",
    "to": "2027-03-07",
@@ -819,9 +945,9 @@
    "status": "Ενεργή"
   },
   "download.lovebayehks.top": {
-   "from": "2026-09-30",
-   "to": "2026-12-30",
-   "decision": "35409 ΕΞ2026/30-09-2026",
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
   "drsergiobarrichello.com.br": {
@@ -848,6 +974,30 @@
    "decision": "36214 ΕΞ/14-10-2026",
    "status": "Ενεργή"
   },
+  "efk-app.web.app": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
+  "efka-app.web.app": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
+  "efka-apps.web.app": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
+  "efkaapp.web.app": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
   "efkakritiki.web.app": {
    "from": "2026-12-10",
    "to": "2027-03-10",
@@ -867,9 +1017,21 @@
    "status": "Ενεργή"
   },
   "efkasoapp.web.app": {
-   "from": "2026-09-30",
-   "to": "2026-12-30",
-   "decision": "35409 ΕΞ2026/30-09-2026",
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
+  "efkasrvis.web.app": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
+  "efkeservice.web.app": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
   "efkrform.web.app": {
@@ -956,6 +1118,12 @@
    "decision": "37086 ΕΞ/18-11-2026",
    "status": "Ενεργή"
   },
+  "elladafarmakeio.com": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
   "ellinikoschronos.com": {
    "from": "2026-10-30",
    "to": "2027-01-30",
@@ -992,16 +1160,52 @@
    "decision": "37415 ΕΞ/30-11-2026",
    "status": "Ενεργή"
   },
-  "eue7mjt7uadjf3ay7d5i6uogyq0wxbqs.lambda-url.eu-south-2.on.aws": {
-   "from": "2026-09-30",
-   "to": "2026-12-30",
-   "decision": "35409 ΕΞ2026/30-09-2026",
+  "epikairopoiisigov.com": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
-  "facredial.com": {
-   "from": "2026-09-30",
-   "to": "2026-12-30",
-   "decision": "35409 ΕΞ2026/30-09-2026",
+  "eu-meds.online": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
+  "eu-pharm24.com": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
+  "eu-pharmacy.online": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
+  "eue7mjt7uadjf3ay7d5i6uogyq0wxbqs.lambda-url.eu-south-2.on.aws": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
+  "ewlifewilufhieufhiweuhfiuwhfiuwhiuwehfiulwehfqiuehqeliwufhlq.bcdn.net": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
+  "exptablets.com": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
+  "farmakeio-heraklion.com": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
   "farmakeio-patras.com": {
@@ -1022,10 +1226,22 @@
    "decision": "37415 ΕΞ/30-11-2026",
    "status": "Ενεργή"
   },
+  "farmakeiogreece.com": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
   "farmakeioonline24.com": {
    "from": "2026-11-30",
    "to": "2027-02-28",
    "decision": "37415 ΕΞ/30-11-2026",
+   "status": "Ενεργή"
+  },
+  "farmakeiopatras.com": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
   "farmakeiothessaloniki.com": {
@@ -1062,6 +1278,12 @@
    "from": "2026-11-03",
    "to": "2027-02-03",
    "decision": "36680 ΕΞ/03-11-2026",
+   "status": "Ενεργή"
+  },
+  "gov-cy.online": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
   "gov-gr.apk.cafe": {
@@ -1106,10 +1328,22 @@
    "decision": "37696 ΕΞ/07-12-2026",
    "status": "Ενεργή"
   },
+  "govc.cc": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
   "govcargr.cam": {
    "from": "2026-11-24",
    "to": "2027-02-24",
    "decision": "37259 ΕΞ/24-11-2026",
+   "status": "Ενεργή"
+  },
+  "govcargr.com": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
   "govcat.cc": {
@@ -1152,6 +1386,12 @@
    "from": "2026-12-23",
    "to": "2027-03-23",
    "decision": "38269 ΕΞ/23-12-2026",
+   "status": "Ενεργή"
+  },
+  "govgra.click": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
   "govgrc.lol": {
@@ -1220,6 +1460,12 @@
    "decision": "37259 ΕΞ/24-11-2026",
    "status": "Ενεργή"
   },
+  "govorgrl.shop": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
   "gr-1t3e-ebanking-nbg.psifiakes-lyseis.com": {
    "from": "2026-11-30",
    "to": "2027-02-28",
@@ -1236,6 +1482,12 @@
    "from": "2026-11-30",
    "to": "2027-02-28",
    "decision": "37415 ΕΞ/30-11-2026",
+   "status": "Ενεργή"
+  },
+  "gr-aiapp-power.com": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
   "gr-gov.lol": {
@@ -1262,6 +1514,18 @@
    "decision": "36288 ΕΞ/19-10-2026",
    "status": "Ενεργή"
   },
+  "gr853728.blogspot.com": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
+  "greeceonlineshops.com": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
   "grgov.lol": {
    "from": "2026-11-24",
    "to": "2027-02-24",
@@ -1284,6 +1548,12 @@
    "from": "2026-11-18",
    "to": "2027-02-18",
    "decision": "37086 ΕΞ/18-11-2026",
+   "status": "Ενεργή"
+  },
+  "grisrgov.shop": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
   "grkgov.lol": {
@@ -1341,9 +1611,9 @@
    "status": "Ενεργή"
   },
   "indagowrenk.info": {
-   "from": "2026-09-30",
-   "to": "2026-12-30",
-   "decision": "35409 ΕΞ2026/30-09-2026",
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
   "itrgov.lol": {
@@ -1376,10 +1646,22 @@
    "decision": "36381 ΕΞ/21-10-2026",
    "status": "Ενεργή"
   },
+  "joytrekpro.com": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
   "kahgov.lol": {
    "from": "2026-10-19",
    "to": "2027-01-19",
    "decision": "36288 ΕΞ/19-10-2026",
+   "status": "Ενεργή"
+  },
+  "katalagosfarmakeio.gr": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
   "kerdion-ai.io": {
@@ -1478,16 +1760,46 @@
    "decision": "37086 ΕΞ/18-11-2026",
    "status": "Ενεργή"
   },
+  "lhg.sab.mybluehost.me": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
   "llxgov.top": {
    "from": "2026-11-03",
    "to": "2027-02-03",
    "decision": "36680 ΕΞ/03-11-2026",
    "status": "Ενεργή"
   },
+  "logariasmo-voithas.com": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
   "logariasmos-voithasflixs.com": {
    "from": "2026-11-18",
    "to": "2027-02-18",
    "decision": "37086 ΕΞ/18-11-2026",
+   "status": "Ενεργή"
+  },
+  "logariasmosflix-voitha.com": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
+  "logariasmosflix-voithas.com": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
+  "logic-edex-ark.com": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
   "login-nbg-gr-ibank.i1ii.es": {
@@ -1500,6 +1812,12 @@
    "from": "2026-11-30",
    "to": "2027-02-28",
    "decision": "37415 ΕΞ/30-11-2026",
+   "status": "Ενεργή"
+  },
+  "medicsoftware.com.my": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
   "mmggov.top": {
@@ -1575,9 +1893,9 @@
    "status": "Ενεργή"
   },
   "mycoast1.apk.cafe": {
-   "from": "2026-09-30",
-   "to": "2026-12-30",
-   "decision": "35409 ΕΞ2026/30-09-2026",
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
   "mycoast1.apk.watch": {
@@ -1586,10 +1904,22 @@
    "decision": "36214 ΕΞ/14-10-2026",
    "status": "Ενεργή"
   },
+  "mycoast1.apkcafe.in": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
   "mycoast1.apkgold.in": {
-   "from": "2026-09-30",
-   "to": "2026-12-30",
-   "decision": "35409 ΕΞ2026/30-09-2026",
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
+  "myhealth1.apk.watch": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
   "myhealth1.apkcafe.in": {
@@ -1683,9 +2013,9 @@
    "status": "Ενεργή"
   },
   "nyddyi-kp.myshopify.com": {
-   "from": "2026-09-30",
-   "to": "2026-12-30",
-   "decision": "35409 ΕΞ2026/30-09-2026",
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
   "ofarmakopoiosmogr.com": {
@@ -1802,6 +2132,12 @@
    "decision": "37840 ΕΞ/10-12-2026",
    "status": "Ενεργή"
   },
+  "patrasfarmakeio.com": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
   "pharmacy-chatzinikolaou.com": {
    "from": "2026-11-30",
    "to": "2027-02-28",
@@ -1812,6 +2148,18 @@
    "from": "2026-10-19",
    "to": "2027-01-19",
    "decision": "36288 ΕΞ/19-10-2026",
+   "status": "Ενεργή"
+  },
+  "pharmacybonus.gr": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
+  "pil808.com": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
   "plk-nameless-sun-6791.fly.dev": {
@@ -1868,6 +2216,12 @@
    "decision": "36904 ΕΞ/10-11-2026",
    "status": "Ενεργή"
   },
+  "rabelpharmacy.com": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
   "realgroup.pw": {
    "from": "2026-10-21",
    "to": "2027-01-21",
@@ -1878,6 +2232,12 @@
    "from": "2026-11-20",
    "to": "2027-02-20",
    "decision": "37201 ΕΞ/20-11-2026",
+   "status": "Ενεργή"
+  },
+  "repolika-public-html-opmitagronline.replit.app": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
   "rmkua45nrmfkyenamvdw4ldoaq0tgquw.lambda-url.eu-south-1.on.aws": {
@@ -1920,6 +2280,18 @@
    "from": "2026-10-05",
    "to": "2027-01-05",
    "decision": "35999 ΕΞ/05-10-2026",
+   "status": "Ενεργή"
+  },
+  "shadowmystd.top": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
+  "shopommo.com": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
   "simens.it.com": {
@@ -2006,10 +2378,16 @@
    "decision": "37415 ΕΞ/30-11-2026",
    "status": "Ενεργή"
   },
+  "tedxuthlarissa.com": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
   "ter62lpg08mjc.s3.eu-south-2.amazonaws.com": {
-   "from": "2026-09-30",
-   "to": "2026-12-30",
-   "decision": "35409 ΕΞ2026/30-09-2026",
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
   "terminateryt.com": {
@@ -2048,6 +2426,12 @@
    "decision": "36381 ΕΞ/21-10-2026",
    "status": "Ενεργή"
   },
+  "tomin.shop": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
   "tonomeds.com": {
    "from": "2026-11-30",
    "to": "2027-02-28",
@@ -2070,6 +2454,24 @@
    "from": "2026-10-08",
    "to": "2027-01-08",
    "decision": "36093 ΕΞ/08-10-2026",
+   "status": "Ενεργή"
+  },
+  "triuinl.shop": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
+  "triuor.shop": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
+  "trustcardcoin.com": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
   "tsakiris-mallas.club": {
@@ -2127,9 +2529,9 @@
    "status": "Ενεργή"
   },
   "vekchrysa-cmd.github.io": {
-   "from": "2026-09-30",
-   "to": "2026-12-30",
-   "decision": "35409 ΕΞ2026/30-09-2026",
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
   "vickosale.shop": {
@@ -2142,6 +2544,12 @@
    "from": "2026-12-07",
    "to": "2027-03-07",
    "decision": "37696 ΕΞ/07-12-2026",
+   "status": "Ενεργή"
+  },
+  "viva-epanenergosi.com": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
   "vocherm.com": {
@@ -2160,6 +2568,12 @@
    "from": "2026-12-07",
    "to": "2027-03-07",
    "decision": "37696 ΕΞ/07-12-2026",
+   "status": "Ενεργή"
+  },
+  "wealthy-teal-5aryujrm.edgeone.dev": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
   "webshell.lol": {
@@ -2252,6 +2666,12 @@
    "decision": "37991 ΕΞ/15-12-2026",
    "status": "Ενεργή"
   },
+  "ypiresias-pelatis.com": {
+   "from": "2026-12-29",
+   "to": "2027-03-29",
+   "decision": "38390 ΕΞ/29-12-2026",
+   "status": "Ενεργή"
+  },
   "ypiresies-elektronikes.com": {
    "from": "2026-11-30",
    "to": "2027-02-28",
@@ -2272,6 +2692,679 @@
   }
  },
  "changes": [
+  {
+   "detected": "2026-12-31T00:49:19+0200",
+   "catalogUpdated": "2026-12-30 15:52:00",
+   "previousUpdated": "2026-12-23 17:12:00",
+   "statusColumn": "",
+   "activeBefore": 318,
+   "activeAfter": 378,
+   "added": [
+    {
+     "value": "agorapill.com",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "alphagr-epalithefsi-eksynchronizo.com",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "aoevzst.click",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "appkefla.web.app",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "asfalesfarmako.gr",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "bang.powr.io",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "covid-free-gr-wallet.apk.cafe",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-10-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "covid-free-gr-wallet.apk.watch",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "covid-free-gr.apk.cafe",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "covid-free-gr.apk.watch",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "dikofarmakeio.com",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "efk-app.web.app",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "efka-app.web.app",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "efka-apps.web.app",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "efkaapp.web.app",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "efkasrvis.web.app",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "efkeservice.web.app",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "elladafarmakeio.com",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "epikairopoiisigov.com",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "eu-meds.online",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "eu-pharm24.com",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "eu-pharmacy.online",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "ewlifewilufhieufhiweuhfiuwhfiuwhiuwehfiulwehfqiuehqeliwufhlq.bcdn.net",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "exptablets.com",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "farmakeio-heraklion.com",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "farmakeiogreece.com",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "farmakeiopatras.com",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "gov-cy.online",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "govc.cc",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "govcargr.com",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "govgra.click",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "govorgrl.shop",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "gr-aiapp-power.com",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "gr853728.blogspot.com",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "greeceonlineshops.com",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "grisrgov.shop",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "joytrekpro.com",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "katalagosfarmakeio.gr",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "lhg.sab.mybluehost.me",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "logariasmo-voithas.com",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "logariasmosflix-voitha.com",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "logariasmosflix-voithas.com",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "logic-edex-ark.com",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "medicsoftware.com.my",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "mycoast1.apkcafe.in",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "myhealth1.apk.watch",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "patrasfarmakeio.com",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "pharmacybonus.gr",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "pil808.com",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "rabelpharmacy.com",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "repolika-public-html-opmitagronline.replit.app",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "shadowmystd.top",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "shopommo.com",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "tedxuthlarissa.com",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "tomin.shop",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "triuinl.shop",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "triuor.shop",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "trustcardcoin.com",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "viva-epanenergosi.com",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "wealthy-teal-5aryujrm.edgeone.dev",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    },
+    {
+     "value": "ypiresias-pelatis.com",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    }
+   ],
+   "removed": [
+    {
+     "value": "facredial.com",
+     "from": "2026-09-30",
+     "to": "2026-12-30",
+     "decision": "35409 ΕΞ2026/30-09-2026",
+     "status": "Ενεργή",
+     "inCsv": true,
+     "expired": true,
+     "selfExpires": true
+    }
+   ],
+   "revoked": [],
+   "modified": [
+    {
+     "value": "alphabank-online-banking.vercel.app",
+     "before": {
+      "from": "2026-09-30",
+      "to": "2026-12-30",
+      "decision": "35409 ΕΞ2026/30-09-2026",
+      "status": "Ενεργή"
+     },
+     "after": {
+      "from": "2026-12-29",
+      "to": "2027-03-29",
+      "decision": "38390 ΕΞ/29-12-2026",
+      "status": "Ενεργή"
+     },
+     "inCsv": true
+    },
+    {
+     "value": "download.lovebayehks.top",
+     "before": {
+      "from": "2026-09-30",
+      "to": "2026-12-30",
+      "decision": "35409 ΕΞ2026/30-09-2026",
+      "status": "Ενεργή"
+     },
+     "after": {
+      "from": "2026-12-29",
+      "to": "2027-03-29",
+      "decision": "38390 ΕΞ/29-12-2026",
+      "status": "Ενεργή"
+     },
+     "inCsv": true
+    },
+    {
+     "value": "efkasoapp.web.app",
+     "before": {
+      "from": "2026-09-30",
+      "to": "2026-12-30",
+      "decision": "35409 ΕΞ2026/30-09-2026",
+      "status": "Ενεργή"
+     },
+     "after": {
+      "from": "2026-12-29",
+      "to": "2027-03-29",
+      "decision": "38390 ΕΞ/29-12-2026",
+      "status": "Ενεργή"
+     },
+     "inCsv": true
+    },
+    {
+     "value": "eue7mjt7uadjf3ay7d5i6uogyq0wxbqs.lambda-url.eu-south-2.on.aws",
+     "before": {
+      "from": "2026-09-30",
+      "to": "2026-12-30",
+      "decision": "35409 ΕΞ2026/30-09-2026",
+      "status": "Ενεργή"
+     },
+     "after": {
+      "from": "2026-12-29",
+      "to": "2027-03-29",
+      "decision": "38390 ΕΞ/29-12-2026",
+      "status": "Ενεργή"
+     },
+     "inCsv": true
+    },
+    {
+     "value": "indagowrenk.info",
+     "before": {
+      "from": "2026-09-30",
+      "to": "2026-12-30",
+      "decision": "35409 ΕΞ2026/30-09-2026",
+      "status": "Ενεργή"
+     },
+     "after": {
+      "from": "2026-12-29",
+      "to": "2027-03-29",
+      "decision": "38390 ΕΞ/29-12-2026",
+      "status": "Ενεργή"
+     },
+     "inCsv": true
+    },
+    {
+     "value": "mycoast1.apk.cafe",
+     "before": {
+      "from": "2026-09-30",
+      "to": "2026-12-30",
+      "decision": "35409 ΕΞ2026/30-09-2026",
+      "status": "Ενεργή"
+     },
+     "after": {
+      "from": "2026-12-29",
+      "to": "2027-03-29",
+      "decision": "38390 ΕΞ/29-12-2026",
+      "status": "Ενεργή"
+     },
+     "inCsv": true
+    },
+    {
+     "value": "mycoast1.apkgold.in",
+     "before": {
+      "from": "2026-09-30",
+      "to": "2026-12-30",
+      "decision": "35409 ΕΞ2026/30-09-2026",
+      "status": "Ενεργή"
+     },
+     "after": {
+      "from": "2026-12-29",
+      "to": "2027-03-29",
+      "decision": "38390 ΕΞ/29-12-2026",
+      "status": "Ενεργή"
+     },
+     "inCsv": true
+    },
+    {
+     "value": "nyddyi-kp.myshopify.com",
+     "before": {
+      "from": "2026-09-30",
+      "to": "2026-12-30",
+      "decision": "35409 ΕΞ2026/30-09-2026",
+      "status": "Ενεργή"
+     },
+     "after": {
+      "from": "2026-12-29",
+      "to": "2027-03-29",
+      "decision": "38390 ΕΞ/29-12-2026",
+      "status": "Ενεργή"
+     },
+     "inCsv": true
+    },
+    {
+     "value": "ter62lpg08mjc.s3.eu-south-2.amazonaws.com",
+     "before": {
+      "from": "2026-09-30",
+      "to": "2026-12-30",
+      "decision": "35409 ΕΞ2026/30-09-2026",
+      "status": "Ενεργή"
+     },
+     "after": {
+      "from": "2026-12-29",
+      "to": "2027-03-29",
+      "decision": "38390 ΕΞ/29-12-2026",
+      "status": "Ενεργή"
+     },
+     "inCsv": true
+    },
+    {
+     "value": "vekchrysa-cmd.github.io",
+     "before": {
+      "from": "2026-09-30",
+      "to": "2026-12-30",
+      "decision": "35409 ΕΞ2026/30-09-2026",
+      "status": "Ενεργή"
+     },
+     "after": {
+      "from": "2026-12-29",
+      "to": "2027-03-29",
+      "decision": "38390 ΕΞ/29-12-2026",
+      "status": "Ενεργή"
+     },
+     "inCsv": true
+    }
+   ]
+  },
   {
    "detected": "2026-12-27T19:40:21+0200",
    "catalogUpdated": "2026-12-23 17:12:00",
