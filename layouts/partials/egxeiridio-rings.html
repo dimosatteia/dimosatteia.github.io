@@ -1,0 +1,153 @@
+{{- /*
+  layouts/partials/egxeiridio-rings.html
+  Κυκλικοί δείκτες της σελίδας /egxeiridio-eak-mme/, στην ίδια εμφάνιση με το hub-rings.html (ΚΥΑ, NIS2, ISO).
+  Δέχεται: τα δεδομένα του data/egxeiridio_mme.yaml. Όλοι οι αριθμοί υπολογίζονται σε κάθε build.
+  Μεγάλος δακτύλιος: τα 17 κεφάλαια. Ένα κεφάλαιο μετράει ως «καλύπτεται» ή «δεν καλύπτεται» όταν πάνω από τις μισές
+  οδηγίες του έχουν αυτή την ένδειξη. Αλλιώς μετράει ως «μερικώς». Μικροί δακτύλιοι: οι οδηγίες κάθε κεφαλαίου.
+*/ -}}
+{{- $cFull := "#10b981" -}}{{- $cPart := "#3b82f6" -}}{{- $cNo := "#ef4444" -}}
+{{- $full := 0 -}}{{- $part := 0 -}}{{- $no := 0 -}}{{- $rows := slice -}}
+{{- $chFull := slice -}}{{- $chPart := slice -}}{{- $chNo := slice -}}
+{{- range .chapters -}}
+  {{- $f := 0 -}}{{- $p := 0 -}}{{- $x := 0 -}}
+  {{- range .requirements }}{{ range .items -}}
+    {{- if eq .status "full" }}{{ $f = add $f 1 }}{{ else if eq .status "part" }}{{ $p = add $p 1 }}{{ else }}{{ $x = add $x 1 }}{{ end -}}
+  {{- end }}{{ end -}}
+  {{- $n := add $f $p $x -}}
+  {{- $ch := dict "number" .number "title" .title -}}
+  {{- $label := "Μερικώς" -}}{{- $tone := "part" -}}
+  {{- if gt (mul 2 $f) $n }}{{ $full = add $full 1 }}{{ $chFull = $chFull | append $ch }}{{ $label = "Κυρίως καλύπτεται" }}{{ $tone = "full" }}
+  {{- else if gt (mul 2 $x) $n }}{{ $no = add $no 1 }}{{ $chNo = $chNo | append $ch }}{{ $label = "Κυρίως δεν καλύπτεται" }}{{ $tone = "no" }}
+  {{- else }}{{ $part = add $part 1 }}{{ $chPart = $chPart | append $ch }}{{ end -}}
+  {{- $rows = $rows | append (dict "number" .number "title" .title "n" $n "full" $f "part" $p "no" $x "label" $label "tone" $tone) -}}
+{{- end -}}
+{{- $total := len .chapters -}}
+{{- $segs := slice (dict "n" $full "chapters" $chFull "color" $cFull "text" (cond (eq $full 1) "καλύπτεται στο μεγαλύτερο μέρος του" "καλύπτονται στο μεγαλύτερο μέρος τους")) (dict "n" $part "chapters" $chPart "color" $cPart "text" (cond (eq $part 1) "καλύπτεται μερικώς" "καλύπτονται μερικώς")) (dict "n" $no "chapters" $chNo "color" $cNo "text" (cond (eq $no 1) "δεν καλύπτεται στο μεγαλύτερο μέρος του" "δεν καλύπτονται στο μεγαλύτερο μέρος τους")) -}}
+
+<section class="hub-rings glass-card rounded-xl" aria-label="Κάλυψη ανά κεφάλαιο" data-hub-rings>
+  <div class="hub-rings-main">
+    <svg class="hub-ring hub-ring--big" viewBox="0 0 120 120" role="img" aria-label="{{ $total }} κεφάλαια: {{ $full }} καλύπτονται στο μεγαλύτερο μέρος, {{ $part }} μερικώς, {{ $no }} δεν καλύπτονται στο μεγαλύτερο μέρος">
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#1e293b" stroke-width="11"/>
+      {{- $cum := 0.0 -}}
+      {{- range $segs }}{{ if gt .n 0 }}{{ $pct := div (mul 100.0 .n) $total }}
+      <circle class="hub-seg" cx="60" cy="60" r="50" fill="none" stroke="{{ .color }}" stroke-width="11" pathLength="100" transform="rotate(-90 60 60)" style="--len: {{ $pct | printf "%.3f" | safeCSS }}; stroke-dashoffset: -{{ $cum | printf "%.3f" | safeCSS }}"/>
+      {{- $cum = add $cum $pct }}{{ end }}{{ end }}
+      <text x="60" y="55" text-anchor="middle" class="hub-ring-num" data-count="{{ $total }}">{{ $total }}</text>
+      <text x="60" y="79" text-anchor="middle" class="hub-ring-unit">κεφάλαια</text>
+    </svg>
+
+    <div class="hub-rings-legend">
+      <p class="hub-rings-lede">Τα {{ $total }} κεφάλαια του Εγχειριδίου με Microsoft 365 Business Premium</p>
+      <ul>
+        {{- range $segs }}
+        <li>
+          <span class="hub-dot" style="background: {{ .color | safeCSS }}" aria-hidden="true"></span>
+          <span class="hub-legend-num"><span data-count="{{ .n }}">{{ .n }}</span></span>
+          <span class="hub-legend-text">{{ .text }}
+            {{ with .chapters }}<span class="mme-chips"><span>{{ cond (eq (len .) 1) "Κεφάλαιο" "Κεφάλαια" }}</span>{{ range . }}<a href="#kefalaio-{{ .number }}" title="{{ .title }}" aria-label="Κεφάλαιο {{ .number }}: {{ .title }}">{{ .number }}</a>{{ end }}</span>{{ end }}
+          </span>
+        </li>
+        {{- end }}
+      </ul>
+      <p class="hub-rings-note">Ένα κεφάλαιο μετράει ως «καλύπτεται» ή «δεν καλύπτεται» όταν αυτό ισχύει για πάνω από τις μισές οδηγίες του. Κάθε μικρός δακτύλιος δείχνει πόσες οδηγίες έχει το κεφάλαιο και πώς μοιράζονται. Δεν είναι ποσοστό συμμόρφωσης.</p>
+    </div>
+  </div>
+
+  <ul class="hub-rings-groups" aria-label="Ανά κεφάλαιο">
+    {{- range $rows }}{{ $row := . }}
+    <li>
+      <a href="#kefalaio-{{ .number }}" title="{{ .title }}: {{ .full }} καλύπτονται, {{ .part }} μερικώς, {{ .no }} δεν καλύπτονται">
+        <svg class="hub-ring hub-ring--small" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="48" fill="none" stroke="#1e293b" stroke-width="13"/>
+          {{- $cum := 0.0 -}}
+          {{- range (slice (dict "n" $row.full "color" $cFull) (dict "n" $row.part "color" $cPart) (dict "n" $row.no "color" $cNo)) }}{{ if gt .n 0 }}{{ $pct := div (mul 100.0 .n) $row.n }}
+          <circle class="hub-seg" cx="60" cy="60" r="48" fill="none" stroke="{{ .color }}" stroke-width="13" pathLength="100" transform="rotate(-90 60 60)" style="--len: {{ $pct | printf "%.3f" | safeCSS }}; stroke-dashoffset: -{{ $cum | printf "%.3f" | safeCSS }}"/>
+          {{- $cum = add $cum $pct }}{{ end }}{{ end }}
+          <text x="60" y="71" text-anchor="middle" class="hub-ring-num hub-ring-num--small" data-count="{{ .n }}">{{ .n }}</text>
+        </svg>
+        <span class="hub-group-label">Κεφάλαιο {{ .number }}</span>
+        <span class="hub-group-title">{{ .title }}</span>
+        <span class="mme-tone mme-tone--{{ .tone }}">{{ .label }}</span>
+        <span class="hub-sr">: {{ .n }} οδηγίες, {{ .full }} καλύπτονται, {{ .part }} μερικώς, {{ .no }} δεν καλύπτονται</span>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+
+<style>
+.hub-rings { padding: 1.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+.hub-rings-main { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2.5rem; }
+.hub-ring--big { width: 11rem; height: 11rem; flex: none; }
+.hub-seg { stroke-dasharray: var(--len) calc(100 - var(--len)); transition: stroke-dasharray 1.2s cubic-bezier(.3,.7,.2,1); }
+.hub-rings.is-armed .hub-seg { stroke-dasharray: 0 100; }
+.hub-rings.is-armed.is-in .hub-seg { stroke-dasharray: var(--len) calc(100 - var(--len)); }
+.hub-ring-num { font-size: 30px; font-weight: 700; fill: #f8fafc; font-variant-numeric: tabular-nums; dominant-baseline: middle; }
+.hub-ring-num--small { font-size: 34px; dominant-baseline: auto; }
+.hub-ring-unit { font-size: 9px; fill: #94a3b8; }
+.hub-rings-legend { flex: 1; min-width: 16rem; }
+.hub-rings-lede { margin: 0 0 .75rem; font-size: .95rem; font-weight: 600; color: #e2e8f0; }
+.hub-rings-legend ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; max-width: 34rem; }
+.hub-rings-legend li { display: grid; grid-template-columns: auto 2.2rem 1fr auto; align-items: baseline; gap: .6rem; font-size: .875rem; color: #94a3b8; }
+.hub-dot { width: .6rem; height: .6rem; border-radius: 50%; align-self: center; }
+.hub-legend-num { font-size: 1.15rem; font-weight: 700; color: #f1f5f9; text-align: right; font-variant-numeric: tabular-nums; }
+.hub-legend-pct { color: #64748b; font-variant-numeric: tabular-nums; }
+.hub-rings-note { margin: .9rem 0 0; font-size: .75rem; color: #64748b; }
+.hub-rings-groups { list-style: none; margin: 0; padding: 1.25rem 0 0; border-top: 1px solid #1e293b; display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: 1rem .75rem; }
+.hub-rings-groups a { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .15rem; padding: .5rem .25rem; border-radius: .5rem; text-decoration: none; color: inherit; transition: background-color .15s; }
+.hub-rings-groups a:hover { background: rgba(30,41,59,.5); }
+.hub-rings-groups a:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+.hub-ring--small { width: 3.75rem; height: 3.75rem; margin-bottom: .3rem; }
+.hub-group-label { font-size: .75rem; font-weight: 700; color: #93c5fd; }
+.hub-group-title { font-size: .7rem; line-height: 1.3; color: #94a3b8; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hub-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .hub-seg { transition: none; } }
+.mme-chips { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .4rem; font-size: .75rem; }
+.mme-chips a { min-width: 1.75rem; padding: .15rem .4rem; text-align: center; font-weight: 700; color: #f1f5f9; background: #1e293b; border: 1px solid #334155; border-radius: .25rem; text-decoration: none; font-variant-numeric: tabular-nums; }
+.mme-chips a:hover { border-color: #3b82f6; }
+.mme-tone { font-size: .7rem; font-weight: 600; line-height: 1.3; margin-top: .15rem; }
+.mme-tone--full { color: #34d399; } .mme-tone--part { color: #60a5fa; } .mme-tone--no { color: #f87171; }
+</style>
+<script>
+(function () {
+  var root = document.querySelector("[data-hub-rings]");
+  if (!root || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var DUR = 1200;
+  function count(nums) {
+    var start = performance.now();
+    (function tick(now) {
+      var k = Math.min(1, (now - start) / DUR), e = 1 - Math.pow(1 - k, 3);
+      nums.forEach(function (n) { n.textContent = Math.round(e * +n.dataset.count); });
+      if (k < 1) requestAnimationFrame(tick);
+    })(start);
+  }
+  var all = root.querySelectorAll("[data-count]");
+  root.classList.add("is-armed");
+  all.forEach(function (n) { n.textContent = "0"; });
+  new IntersectionObserver(function (entries, io) {
+    if (!entries[0].isIntersecting) return;
+    io.disconnect();
+    root.classList.add("is-in");
+    count(all);
+  }, { threshold: 0.15 }).observe(root);
+
+  // Επανάληψη της κίνησης όταν ο δείκτης (ή το πληκτρολόγιο) φτάσει σε έναν δακτύλιο.
+  function replayable(el) {
+    var busy = 0;
+    function replay() {
+      var now = performance.now();
+      if (!root.classList.contains("is-in") || now - busy < DUR) return;
+      busy = now;
+      var segs = el.querySelectorAll(".hub-seg");
+      segs.forEach(function (c) { c.style.transition = "none"; c.style.strokeDasharray = "0 100"; });
+      void el.getBoundingClientRect();
+      segs.forEach(function (c) { c.style.transition = ""; c.style.strokeDasharray = ""; });
+      count(el.querySelectorAll("[data-count]"));
+    }
+    el.addEventListener("pointerenter", replay);
+    el.addEventListener("focusin", replay);
+  }
+  root.querySelectorAll(".hub-rings-main, .hub-rings-groups a").forEach(replayable);
+})();
+</script>

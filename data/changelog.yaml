@@ -11,6 +11,14 @@
 # commit:  προαιρετικό. Το SHA του main για το tag, όταν η έκδοση γράφεται στο changelog μετά το push της.
 
 releases:
+  - version: "30.12.2026.13"
+    date: 2026-12-30T23:26:00+02:00
+    items:
+      - type: new
+        text: "Το Εγχειρίδιο της ΕΑΚ για ΜμΕ στην πράξη με Microsoft 365 Business Premium: 17 κεφάλαια με βήματα, κάλυψη, άδειες και τεκμήρια."
+        url: /egxeiridio-eak-mme/
+      - type: internal
+        text: "Popup «Νέα στο blog»: Εγχειρίδιο ΕΑΚ για ΜμΕ, Ημέρα 11, τεύχος 52 (STORAGE_KEY announce_two_articles_55_v1)."
   - version: "27.12.2026.12"
     date: 2026-12-27T19:54:00+02:00
     items:

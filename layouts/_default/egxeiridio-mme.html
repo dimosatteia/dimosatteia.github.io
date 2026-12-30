@@ -1,0 +1,281 @@
+{{ define "main" }}
+{{- /*
+  Σελίδα /egxeiridio-eak-mme/: το Εγχειρίδιο της ΕΑΚ για ΜμΕ με Microsoft 365 Business Premium.
+  Όλα τα δεδομένα έρχονται από το data/egxeiridio_mme.yaml. Χωρίς JavaScript η σελίδα δείχνει τα πάντα, το script προσθέτει μόνο φίλτρα.
+*/ -}}
+{{- $d := hugo.Data.egxeiridio_mme -}}
+{{- $status := dict
+    "full" (dict "label" "Καλύπτεται" "class" "bg-emerald-500/10 text-emerald-400 border-emerald-500/30")
+    "part" (dict "label" "Μερικώς" "class" "bg-blue-500/10 text-blue-400 border-blue-500/30")
+    "no"   (dict "label" "Δεν καλύπτεται" "class" "bg-red-500/10 text-red-400 border-red-500/30") -}}
+{{- $n := dict "full" 0 "part" 0 "no" 0 -}}{{- $total := 0 -}}{{- $reqs := 0 -}}
+{{- range $d.chapters }}{{ range .requirements }}{{ $reqs = add $reqs 1 }}{{ range .items }}{{ $total = add $total 1 }}{{ $n = merge $n (dict .status (add (index $n .status) 1)) }}{{ end }}{{ end }}{{ end -}}
+{{- $hubs := slice
+    (dict "key" "kya"  "page" "kya-1689-2025/" "label" "ΚΥΑ")
+    (dict "key" "nis2" "page" "nis2/"          "label" "NIS2")
+    (dict "key" "iso"  "page" "iso-27001/"     "label" "ISO")
+    (dict "key" "gdpr" "page" "gdpr/"          "label" "GDPR") -}}
+{{- $btn := "mme-f px-3 py-1.5 rounded border border-slate-700 text-xs font-mono text-slate-300 bg-slate-900 aria-pressed:border-blue-500 aria-pressed:text-white aria-pressed:bg-slate-800" -}}
+{{- $dt := "text-[11px] font-mono uppercase tracking-wider md:pt-0.5" -}}
+
+<style>
+    .mme dd strong, .mme li strong, .mme-lic strong { color: #f1f5f9; font-weight: 600; }
+    .mme code { color: #f1f5f9; }
+    .mme summary:focus-visible, .mme button:focus-visible, .mme a:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
+    .mme-tbl { width: 100%; border-collapse: collapse; font-size: .875rem; line-height: 1.55; color: #cbd5e1; }
+    .mme-tbl th, .mme-tbl td { text-align: left; vertical-align: top; padding: .65rem .75rem; border-top: 1px solid #1e293b; }
+    .mme-tbl thead th { border-top: 0; font-size: .75rem; font-weight: 600; color: #94a3b8; }
+    .mme-tbl tbody th { font-weight: 600; color: #e2e8f0; width: 20%; }
+    .mme-tbl td:nth-child(2) { width: 24%; } .mme-tbl td:nth-child(4) { width: 24%; }
+    .mme-tbl strong { color: #f1f5f9; font-weight: 600; }
+    .mme-tbl tbody th a { display: inline-block; margin-right: .35rem; padding: 0 .45rem; font-family: ui-monospace, monospace; font-size: .75rem; color: #f1f5f9; background: #1e293b; border: 1px solid #334155; border-radius: .25rem; }
+    .mme-tbl tbody th a:hover { border-color: #3b82f6; }
+    .mme-tbl td a.mme-mixed { white-space: nowrap; font-size: .75rem; color: #fbbf24; text-decoration: underline; }
+    .mme-srv { display: block; margin-top: .35rem; } .mme-srv b { color: #60a5fa; font-weight: 600; }
+    .mme-tbl td a { color: #60a5fa; text-decoration: underline; }
+    .mme-split { display: block; margin-top: .3rem; font-size: .8rem; color: #cbd5e1; }
+    .mme-note { display: block; margin-top: .3rem; font-size: .8rem; color: #94a3b8; }
+    @media (max-width: 767px) {
+        .mme-tbl thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+        .mme-tbl, .mme-tbl tbody, .mme-tbl tr, .mme-tbl th, .mme-tbl td { display: block; width: auto !important; }
+        .mme-tbl tr { border-top: 1px solid #1e293b; padding: .75rem 0; }
+        .mme-tbl tbody th, .mme-tbl td { border: 0; padding: .2rem 0; }
+        .mme-tbl td::before { content: attr(data-l); display: block; font-size: .7rem; color: #94a3b8; }
+    }
+</style>
+
+<main class="mme flex-grow max-w-[1400px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-6">
+
+    <header>
+        <p class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">{{ $d.source.publisher }} · {{ $d.source.date }}</p>
+        <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-slate-100 mb-3 leading-tight">{{ .Title }}</h1>
+        {{ with .Description }}<p class="text-sm text-slate-400 max-w-3xl leading-relaxed">{{ . }}</p>{{ end }}
+    </header>
+
+    {{- $parts := split (string .Content) "<!--hub-tools-->" -}}
+    {{ with trim (index $parts 0) " \n" }}
+    <div class="glass-card p-6 rounded-xl prose prose-invert prose-slate max-w-none prose-a:text-blue-400 hover:prose-a:text-blue-300 prose-headings:font-semibold">
+        {{ . | safeHTML }}
+    </div>
+    {{ end }}
+
+    <!-- Γραφικό κάλυψης ανά κεφάλαιο, βλ. layouts/partials/egxeiridio-rings.html -->
+    {{ partial "egxeiridio-rings.html" $d }}
+
+    <!-- Προειδοποίηση για τις μικτές άδειες -->
+    {{ with $d.notice }}
+    <section class="glass-card rounded-xl p-5 border-l-4 border-l-amber-500 scroll-mt-24" id="miktes-adeies">
+        <h2 class="text-base font-bold text-slate-100 mb-2">{{ .title }}</h2>
+        {{ range .text }}<p class="text-sm text-slate-300 leading-relaxed mb-2 mme-lic">{{ . | markdownify }}</p>{{ end }}
+        <p class="text-xs text-slate-400">Πηγές: {{ range $i, $x := .sources }}{{ if $i }} · {{ end }}<a class="text-blue-400 hover:text-blue-300 underline" target="_blank" rel="noopener noreferrer" href="https://learn.microsoft.com/{{ .path }}">{{ .title }}</a>{{ end }}</p>
+    </section>
+    {{ end }}
+
+    <!-- Πίνακας: τι δίνει το Business Premium και τι πρόσθετο χρειάζεται, ανά απαίτηση -->
+    <details class="group glass-card rounded-xl scroll-mt-24" id="pinakas-adeion">
+        <summary class="cursor-pointer list-none [&::-webkit-details-marker]:hidden p-4 flex flex-wrap items-center gap-x-3 gap-y-2 hover:bg-slate-800/40 rounded-xl">
+            <span class="shrink-0 text-slate-400 text-sm transition-transform group-open:rotate-90" aria-hidden="true">▸</span>
+            <h2 class="text-base font-bold text-slate-100 flex-1 min-w-[200px]">Πίνακας αδειών: τι έχεις ήδη και τι πρόσθετο χρειάζεσαι</h2>
+            <span class="text-[11px] font-mono text-slate-400">{{ $reqs }} απαιτήσεις</span>
+        </summary>
+        <div class="px-4 pb-4">
+            <p class="text-sm text-slate-400 leading-relaxed mb-4">Βάση σε κάθε γραμμή είναι το Microsoft 365 Business Premium. Καλύπτει χρήστες, υπολογιστές και κινητά, όχι servers. Τι χρειάζονται οι servers το γράφει χωριστά η γραμμή «Servers». Κάθε απαίτηση έχει μία ή περισσότερες οδηγίες. Εδώ βλέπεις το σύνολό τους: «Καλύπτεται» μόνο αν καλύπτονται όλες, «Κυρίως» αν ισχύει για πάνω από τις μισές. Πάτησε τον αριθμό για να δεις κάθε οδηγία χωριστά, με τα βήματά της. Η κάλυψη αφορά το Business Premium μόνο του, χωρίς πρόσθετα.</p>
+            <table class="mme-tbl">
+                <thead><tr><th scope="col">Απαίτηση</th><th scope="col">Περιλαμβάνεται ήδη</th><th scope="col">Πρόσθετη άδεια</th><th scope="col">Κάλυψη και τι λείπει</th></tr></thead>
+                <tbody>
+                {{- range $d.chapters }}{{ range .requirements }}
+                    {{- $sum := partial "inline/mme-sum.html" .items }}
+                    <tr>
+                        <th scope="row"><a href="#{{ replace .code "." "-" }}">{{ .code }}</a> {{ .title }}</th>
+                        <td data-l="Περιλαμβάνεται ήδη">{{ .table.included | markdownify }}</td>
+                        <td data-l="Πρόσθετη άδεια">{{ .table.addon | markdownify }}{{ if .table.mixed }} <a class="mme-mixed" href="#miktes-adeies">μικτές άδειες</a>{{ end }}{{ with .table.servers }}<span class="mme-srv"><b>Servers:</b> {{ . | markdownify }}</span>{{ end }}{{ with .table.note }}<span class="mme-note">{{ . | markdownify }}</span>{{ end }}</td>
+                        <td data-l="Κάλυψη και τι λείπει"><span class="inline-block text-[11px] font-mono border rounded px-2 py-0.5 {{ (index $status $sum.tone).class }}">{{ $sum.label }}</span>{{ with $sum.split }}<span class="mme-split">{{ . }}</span>{{ end }}{{ with .table.missing }}<span class="mme-note">{{ . | markdownify }}</span>{{ end }}</td>
+                    </tr>
+                {{- end }}{{ end }}
+                </tbody>
+            </table>
+        </div>
+    </details>
+
+    <!-- Φίλτρα (ενεργοποιούνται με JavaScript) -->
+    <section id="mmeFilters" class="glass-card rounded-xl p-4 hidden" aria-label="Φίλτρα">
+        <div class="flex flex-col lg:flex-row lg:items-center gap-3">
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Κάλυψη από το Business Premium">
+                <button type="button" data-f="all" aria-pressed="true" class="{{ $btn }}">Όλες ({{ $total }})</button>
+                {{ range slice "full" "part" "no" }}<button type="button" data-f="{{ . }}" aria-pressed="false" class="{{ $btn }}">{{ (index $status .).label }} ({{ index $n . }})</button>
+                {{ end }}
+            </div>
+            <div class="lg:ml-auto flex items-center gap-2 w-full lg:w-auto">
+                <label for="mmeSearch" class="sr-only">Αναζήτηση στις οδηγίες</label>
+                <input type="search" id="mmeSearch" placeholder="Αναζήτηση, π.χ. MFA, backup, USB" autocomplete="off"
+                       class="w-full lg:w-72 bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-md py-1.5 px-3 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-blue-500">
+                <button type="button" id="mmeToggle" class="shrink-0 px-3 py-1.5 rounded border border-slate-700 text-xs font-mono text-slate-300 bg-slate-900 hover:border-blue-500">Άνοιγμα όλων</button>
+            </div>
+        </div>
+        <p id="mmeCount" class="text-xs text-slate-400 font-mono mt-3 empty:hidden" aria-live="polite"></p>
+    </section>
+
+    <!-- Κεφάλαια -->
+    <div class="flex flex-col gap-3">
+        {{ range $d.chapters }}
+        {{- $items := 0 }}{{ range .requirements }}{{ $items = add $items (len .items) }}{{ end -}}
+        {{- $nr := len .requirements }}
+        <details class="mme-chapter group glass-card rounded-xl scroll-mt-24" id="kefalaio-{{ .number }}">
+            <summary class="cursor-pointer list-none [&::-webkit-details-marker]:hidden p-4 flex flex-wrap items-center gap-x-3 gap-y-2 hover:bg-slate-800/40 rounded-xl">
+                <span class="shrink-0 text-slate-400 text-sm transition-transform group-open:rotate-90" aria-hidden="true">▸</span>
+                <span class="shrink-0 text-xs font-mono font-bold text-blue-400 bg-blue-500/10 border border-blue-500/30 rounded px-2 py-1">Κεφάλαιο {{ .number }}</span>
+                <h2 class="text-base font-bold text-slate-100 flex-1 min-w-[200px]">{{ .title }}</h2>
+                <span class="text-[11px] font-mono text-slate-400">{{ $nr }} {{ cond (eq $nr 1) "απαίτηση" "απαιτήσεις" }} · {{ $items }} οδηγίες</span>
+            </summary>
+            <div class="px-4 pb-4 flex flex-col gap-4">
+                {{ range .requirements }}
+                {{- $r := . }}
+                <section class="mme-req flex flex-col gap-3 scroll-mt-24" id="{{ replace .code "." "-" }}">
+                    <div class="mt-3">
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span class="text-xs font-mono font-bold text-slate-100 bg-slate-800 border border-slate-700 rounded px-2 py-0.5">{{ .code }}</span>
+                            <h3 class="text-base font-bold text-slate-100">{{ .title }}</h3>
+                        </div>
+                        <p class="text-sm text-slate-400 leading-relaxed">{{ .intro | markdownify }}</p>
+                        {{- $sum := partial "inline/mme-sum.html" .items }}
+                        <p class="mme-total text-sm text-slate-300 leading-relaxed mt-2"><span class="font-semibold text-slate-100">Σύνολο απαίτησης:</span> <span class="inline-block text-[11px] font-mono border rounded px-2 py-0.5 {{ (index $status $sum.tone).class }}">{{ $sum.label }}</span>{{ with $sum.split }} {{ . }}.{{ end }}{{ with .table.missing }} {{ . | markdownify }}{{ end }}</p>
+                    </div>
+                    {{ range .items }}
+                    {{- $s := index $status .status }}
+                    <details class="mme-item group/i rounded-lg border border-slate-800 bg-slate-900/50" data-s="{{ .status }}">
+                        <summary class="cursor-pointer list-none [&::-webkit-details-marker]:hidden p-4 flex flex-wrap sm:flex-nowrap items-start gap-3 hover:bg-slate-800/40 rounded-lg">
+                            <span class="shrink-0 text-slate-400 text-sm transition-transform group-open/i:rotate-90" aria-hidden="true">▸</span>
+                            <span class="flex-1 min-w-0">
+                                <span class="block text-sm font-semibold text-slate-200 leading-relaxed">{{ .ask | markdownify }}</span>
+                                <span class="block text-sm text-slate-400 leading-relaxed mt-1">{{ .summary | markdownify }}</span>
+                                {{ with .license }}<span class="mme-lic block text-sm text-slate-300 leading-relaxed mt-1"><span class="text-[11px] font-mono uppercase tracking-wider text-blue-400">Άδεια:</span> {{ . | markdownify }}</span>{{ end }}
+                            </span>
+                            <span class="shrink-0 text-[11px] font-mono border rounded px-2 py-0.5 {{ $s.class }}">{{ $s.label }}</span>
+                        </summary>
+                        <dl class="px-4 pb-4 sm:pl-10 grid grid-cols-1 md:grid-cols-[130px_1fr] gap-x-4 gap-y-3 text-sm">
+                            <dt class="{{ $dt }} text-slate-400">Πώς γίνεται</dt>
+                            <dd><ol class="list-decimal pl-5 space-y-1.5 text-slate-300 leading-relaxed marker:text-slate-500">{{ range .steps }}<li>{{ . | markdownify }}</li>{{ end }}</ol></dd>
+                            {{ with .warning }}
+                            <dt class="{{ $dt }} text-amber-400">Προσοχή</dt>
+                            <dd class="text-slate-300 leading-relaxed">{{ . | markdownify }}</dd>
+                            {{ end }}
+                            <dt class="{{ $dt }} text-slate-400">Τεκμήριο</dt>
+                            <dd class="text-slate-300 leading-relaxed">{{ .evidence | markdownify }}</dd>
+                            {{ with .sources }}
+                            <dt class="{{ $dt }} text-slate-400">Πηγές</dt>
+                            <dd class="leading-relaxed">{{ range $i, $x := . }}{{ if $i }} · {{ end }}<a class="text-blue-400 hover:text-blue-300 underline" target="_blank" rel="noopener noreferrer" href="https://learn.microsoft.com/{{ .path }}">{{ .title }}</a>{{ end }}</dd>
+                            {{ end }}
+                        </dl>
+                    </details>
+                    {{ end }}
+                    <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-400">Δες και:
+                        {{ range $h := $hubs }}{{ range index $r $h.key }}<a href="{{ $h.page | relURL }}#{{ replace . "." "-" }}" class="inline-block text-xs font-mono font-bold text-slate-100 bg-slate-800 border border-slate-700 hover:border-blue-500 rounded px-2 py-0.5 no-underline">{{ $h.label }} {{ . }}</a>{{ end }}{{ end }}
+                    </div>
+                </section>
+                {{ end }}
+                {{- $tools := slice }}{{ range .tools }}{{ $t := . }}{{ with site.GetPage .page }}{{ $tools = $tools | append (dict "url" .RelPermalink "title" $t.title "desc" $t.desc) }}{{ end }}{{ end }}
+                {{ with $tools }}
+                <div class="mt-2">
+                    <h3 class="text-sm font-bold text-slate-200 mb-2">Εργαλεία για αυτό το κεφάλαιο</h3>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        {{ range . }}<a href="{{ .url }}" class="block rounded-lg border border-slate-800 bg-slate-900/50 hover:border-blue-500 p-3 no-underline"><span class="block text-sm font-semibold text-blue-400">{{ .title }}</span><span class="block text-xs text-slate-400 mt-1">{{ .desc }}</span></a>{{ end }}
+                    </div>
+                </div>
+                {{ end }}
+            </div>
+        </details>
+        {{ end }}
+        <p id="mmeEmpty" class="hidden text-sm font-mono text-slate-400 p-4">Καμία οδηγία δεν ταιριάζει με τα φίλτρα.</p>
+    </div>
+
+    <section class="glass-card rounded-xl p-5 border-l-4 border-l-amber-500">
+        <h2 class="text-sm font-bold text-slate-200 uppercase tracking-wider mb-2">Πώς να το διαβάσεις</h2>
+        <p class="text-sm text-slate-400 leading-relaxed">Το <a href="{{ $d.source.url }}" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300 underline">{{ $d.source.title }}</a> είναι καθοδηγητικό και δεν αντικαθιστά τις νομικές σου υποχρεώσεις. Οι οδηγίες εδώ είναι παραφράσεις και ομαδοποιήσεις, για το ακριβές κείμενο διάβασε το ίδιο το Εγχειρίδιο. Όπου μια οδηγία αρχίζει με «Εξέτασε» ή λέει «συνιστάται», έτσι τη διατυπώνει και η ΕΑΚ: είναι πρόταση και όχι ελάχιστη απαίτηση. Η αντιστοίχιση με το Microsoft 365 και η ένδειξη κάλυψης είναι του thecybersec.gr και όχι της ΕΑΚ. Το «Καλύπτεται» σημαίνει ότι το εργαλείο περιλαμβάνεται στην άδεια, όχι ότι είναι ήδη ρυθμισμένο.</p>
+        <p class="text-sm text-slate-400 leading-relaxed mt-3">Οι άδειες και οι ρυθμίσεις ελέγχθηκαν στην τεκμηρίωση της Microsoft την ημερομηνία που βλέπεις κάτω. Αλλάζουν συχνά, γι' αυτό επιβεβαίωσέ τες με τον partner σου πριν αγοράσεις.</p>
+        <p class="text-xs text-slate-400 leading-relaxed mt-3">Πηγή: «{{ $d.source.title }}», {{ $d.source.publisher }}, Νοέμβριος 2026, με άδεια <a href="{{ $d.source.license_url }}" target="_blank" rel="license noopener noreferrer" class="text-blue-400 hover:text-blue-300 underline">{{ $d.source.license }}</a>. Αλλαγές: το κείμενο έχει αναδιατυπωθεί, συντομευτεί και ομαδοποιηθεί, και έχουν προστεθεί βήματα, άδειες και ενδείξεις κάλυψης από το thecybersec.gr. Η ΕΑΚ δεν έχει ελέγξει ούτε εγκρίνει αυτή τη σελίδα.</p>
+        <p class="text-xs text-slate-400 mt-3 font-mono">Τελευταία ενημέρωση: {{ (time $d.updated).Format "02/01/2006" }}</p>
+    </section>
+
+    {{ if gt (len $parts) 1 }}{{ with trim (index $parts 1) " \n" }}
+    <section class="glass-card p-6 rounded-xl prose prose-invert prose-slate max-w-none prose-a:text-blue-400 hover:prose-a:text-blue-300 prose-headings:font-semibold" aria-labelledby="mme-next">
+        <h2 id="mme-next" class="mt-0">Επόμενο βήμα</h2>
+        {{ . | safeHTML }}
+    </section>
+    {{ end }}{{ end }}
+</main>
+
+<script>
+(function () {
+    var box = document.getElementById('mmeFilters');
+    if (!box) return;
+    box.classList.remove('hidden');
+    function all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+    var items = all('.mme-item'), reqs = all('.mme-req'), chapters = all('.mme-chapter'), btns = all('.mme-f');
+    var search = document.getElementById('mmeSearch'), toggle = document.getElementById('mmeToggle');
+    var count = document.getElementById('mmeCount'), empty = document.getElementById('mmeEmpty');
+    var status = 'all';
+    // αναζήτηση χωρίς τόνους και χωρίς διάκριση πεζών/κεφαλαίων
+    function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ς/g, 'σ'); }
+    items.forEach(function (i) { i._text = norm(i.textContent); });
+    function apply() {
+        var q = norm(search.value.trim()), on = status !== 'all' || q.length > 0, shown = 0;
+        items.forEach(function (i) {
+            var ok = (status === 'all' || i.dataset.s === status) && (!q || i._text.indexOf(q) !== -1);
+            i.classList.toggle('hidden', !ok);
+            if (ok) shown++;
+        });
+        reqs.forEach(function (r) { r.classList.toggle('hidden', !r.querySelector('.mme-item:not(.hidden)')); });
+        chapters.forEach(function (c) {
+            var any = !!c.querySelector('.mme-item:not(.hidden)');
+            c.classList.toggle('hidden', !any);
+            if (on && any) c.open = true;
+        });
+        empty.classList.toggle('hidden', shown > 0);
+        count.textContent = on ? 'Εμφανίζονται ' + shown + ' από ' + items.length + ' οδηγίες' : '';
+    }
+    btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+            status = b.dataset.f;
+            btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+            apply();
+        });
+    });
+    search.addEventListener('input', apply);
+    toggle.addEventListener('click', function () {
+        var open = chapters.some(function (c) { return !c.open; });
+        chapters.forEach(function (c) { c.open = open; });
+        toggle.textContent = open ? 'Κλείσιμο όλων' : 'Άνοιγμα όλων';
+    });
+    // άνοιγμα του σωστού κεφαλαίου όταν το URL έχει #5-3 ή #kefalaio-5
+    function openHash() {
+        if (!location.hash) return;
+        var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        var d = el && el.closest('.mme-chapter');
+        if (!d) return;
+        if (d.classList.contains('hidden')) { search.value = ''; btns[0].click(); }
+        d.open = true;
+        el.scrollIntoView();
+    }
+    window.addEventListener('hashchange', openHash);
+    // δεύτερο κλικ στον ίδιο δακτύλιο ή στην ίδια γραμμή του πίνακα: το hash δεν αλλάζει, άρα ανοίγει από εδώ
+    all('.hub-rings a, .mme-tbl a[href^="#"]').forEach(function (a) { a.addEventListener('click', function () { setTimeout(openHash, 0); }); });
+    openHash();
+})();
+</script>
+{{ end }}
+
+{{- /* Σύνολο μιας απαίτησης από τις οδηγίες της. Το ίδιο αποτέλεσμα δείχνουν ο πίνακας και οι κάρτες. */ -}}
+{{ define "_partials/inline/mme-sum.html" }}
+  {{- $k := len . }}{{ $f := len (where . "status" "full") }}{{ $p := len (where . "status" "part") }}{{ $x := len (where . "status" "no") }}
+  {{- $tone := "part" }}{{ $label := "Μερικώς" }}
+  {{- if eq $f $k }}{{ $tone = "full" }}{{ $label = "Καλύπτεται" }}
+  {{- else if gt (mul 2 $f) $k }}{{ $tone = "full" }}{{ $label = "Κυρίως καλύπτεται" }}
+  {{- else if eq $x $k }}{{ $tone = "no" }}{{ $label = "Δεν καλύπτεται" }}
+  {{- else if gt (mul 2 $x) $k }}{{ $tone = "no" }}{{ $label = "Κυρίως δεν καλύπτεται" }}{{ end }}
+  {{- $s := slice }}
+  {{- if $f }}{{ $s = $s | append (printf "%d %s" $f (cond (eq $f 1) "καλύπτεται" "καλύπτονται")) }}{{ end }}
+  {{- if $p }}{{ $s = $s | append (printf "%d μερικώς" $p) }}{{ end }}
+  {{- if $x }}{{ $s = $s | append (printf "%d δεν %s" $x (cond (eq $x 1) "καλύπτεται" "καλύπτονται")) }}{{ end }}
+  {{- $split := "" }}{{ if gt $k 1 }}{{ $split = printf "%d οδηγίες: %s" $k (delimit $s ", ") }}{{ end }}
+  {{- return dict "tone" $tone "label" $label "split" $split }}
+{{ end }}

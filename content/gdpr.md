@@ -53,3 +53,5 @@ mitre: ["M1041", "M1057", "M1032", "M1026", "M1018", "M1053", "M1047", "M1017"]
 {{< tool-link page="/kouiz-phishing" lead="Χρειάζεστε υλικό για την εκπαίδευση του προσωπικού;" label="Δοκιμάστε το κουίζ phishing" tail="με δέκα σενάρια επιθέσεων." >}}
 
 {{< tool-link page="/kql" lead="Θέλετε τεκμήριο από το δικό σας tenant;" label="Δείτε τη Βιβλιοθήκη KQL" tail="με δοκιμασμένα Advanced Hunting queries ανά υποχρέωση." >}}
+
+{{< tool-link page="/egxeiridio-eak-mme" lead="Μικρομεσαία επιχείρηση;" label="Το Εγχειρίδιο της ΕΑΚ για ΜμΕ στην πράξη" tail="με Microsoft 365 Business Premium, κεφάλαιο προς κεφάλαιο." >}}

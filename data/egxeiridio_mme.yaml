@@ -1,0 +1,2364 @@
+# Δεδομένα της σελίδας /egxeiridio-eak-mme/ (layout: layouts/_default/egxeiridio-mme.html)
+# Εγχειρίδιο κυβερνοασφάλειας για ΜμΕ της ΕΑΚ, με αντιστοίχιση σε Microsoft 365 Business Premium.
+# status: full = Καλύπτεται, part = Μερικώς, no = Δεν καλύπτεται (κρίση του thecybersec.gr, όχι της ΕΑΚ).
+# license: ποια άδεια καλύπτει ό,τι λείπει. Υποχρεωτικό όταν το status είναι part ή no.
+# Κείμενα σε Markdown (**έντονα**). path: διαδρομή κάτω από https://learn.microsoft.com/
+# notice: η προειδοποίηση για τις μικτές άδειες. table: η γραμμή της απαίτησης στον πίνακα (included, addon, servers, note, mixed, missing).
+# tools: εμφανίζονται μόνο αν η σελίδα τους είναι δημοσιευμένη. kya/nis2/iso/gdpr: κωδικοί από τα αντίστοιχα αρχεία του data/.
+updated: '2026-12-30'
+source:
+  title: Εγχειρίδιο κυβερνοασφάλειας για ΜμΕ
+  publisher: Εθνική Αρχή Κυβερνοασφάλειας
+  date: 13/11/2026
+  url: https://cyber.gov.gr/wp-content/uploads/2026/11/%CE%95%CE%B3%CF%87%CE%B5%CE%B9%CF%81%CE%AF%CE%B4%CE%B9%CE%BF-%CE%BA%CF%85%CE%B2%CE%B5%CF%81%CE%BD%CE%BF%CE%B1%CF%83%CF%86%CE%AC%CE%BB%CE%B5%CE%B9%CE%B1%CF%82-%CE%B3%CE%B9%CE%B1-%CE%9C%CE%BC%CE%95-13-11-2026.pdf
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/deed.el
+notice:
+  title: 'Πριν αγοράσεις Defender Suite: έλεγξε χρήστες και servers'
+  text:
+  - '**Χρήστες:** το Defender for Business, που περιλαμβάνεται στο Business Premium, δεν υποστηρίζει μικτές άδειες. Παράδειγμα: έχεις 80 χρήστες με Business Premium και αγοράζεις Defender Suite for Business Premium για τους 30. Η προστασία συσκευών μένει στο επίπεδο του Defender for Business και για τους 80. Για να πάρεις τις λειτουργίες του Defender for Endpoint Plan 2, δίνεις την άδεια σε όλους και μετά ανοίγεις αίτημα στο Microsoft Support για την αλλαγή. Όπου παίζει ρόλο, ο πίνακας γράφει «μικτές άδειες».'
+  - '**Servers:** για προστασία από το Defender χρειάζονται πάντα δική τους άδεια. Με το Business Premium ταιριάζει το Defender for Business servers. Αν όμως περάσεις όλους τους χρήστες σε Defender Suite, η Microsoft ζητά να αλλάξεις και την άδεια των servers, σε Microsoft Defender for Endpoint for servers ή Microsoft Defender for Servers.'
+  - '**Αν σκέφτεσαι ήδη το Defender Suite**, εξέτασε για τους servers το Microsoft Defender for Servers από την αρχή. Δουλεύει και με το Defender for Business, οπότε αποφεύγεις την αλλαγή αργότερα.'
+  sources:
+  - title: Business Premium security FAQ
+    path: microsoft-365/admin/security-and-compliance/m365bp-security-faq
+  - title: Defender for Business FAQ
+    path: defender-business/mdb-faq
+  - title: Άδειες για servers
+    path: defender-endpoint/onboard-server
+chapters:
+- number: 1
+  title: Διακυβέρνηση κυβερνοασφάλειας
+  requirements:
+  - code: '1.1'
+    title: Διακυβέρνηση στο ανώτατο επίπεδο
+    intro: Η κυβερνοασφάλεια είναι ευθύνη της διοίκησης. Χρειάζεται έναν υπεύθυνο, ένα μητρώο κινδύνων και χρήματα στον προϋπολογισμό.
+    kya:
+    - 4.α
+    - 4.β
+    - 5.1.β
+    - 7.α
+    nis2:
+    - '20.1'
+    - '20.2'
+    - 21.2.α
+    iso:
+    - A.5.2
+    - A.5.4
+    gdpr:
+    - '24.1'
+    items:
+    - ask: Τακτική συζήτηση των θεμάτων κυβερνοασφάλειας στη διοίκηση, με μετρήσιμους δείκτες για το πότε κλιμακώνεται ένα θέμα.
+      status: part
+      summary: Το Secure Score σου δίνει έναν δείκτη με ιστορικό. Τη συζήτηση και τα πρακτικά τα κρατάς εσύ.
+      license: Δεν χρειάζεσαι άλλη άδεια. Τα υπόλοιπα είναι δουλειά της διοίκησης.
+      steps:
+      - Άνοιξε το **security.microsoft.com/securescore** και σημείωσε τη βαθμολογία.
+      - Στην καρτέλα **History** δες τι άλλαξε από την προηγούμενη φορά.
+      - 'Βάλε στην ημερήσια διάταξη της διοίκησης τρία πράγματα: τη βαθμολογία, τα περιστατικά και όσα χρειάζονται έγκριση.'
+      - Όρισε δύο ή τρία όρια που φέρνουν το θέμα αμέσως στη διοίκηση, π.χ. σοβαρό περιστατικό ή κρίσιμη ευπάθεια που έμεινε ανοιχτή.
+      evidence: Πρακτικά της διοίκησης με ημερομηνία, και το Secure Score της ίδιας μέρας.
+      warning: Το Secure Score μετρά ρυθμίσεις στα προϊόντα της Microsoft. Δεν μετρά το σύνολο της ασφάλειας της επιχείρησης.
+      sources:
+      - title: Microsoft Secure Score
+        path: defender-xdr/microsoft-secure-score
+    - ask: Ένα πρόσωπο υπεύθυνο, που αναφέρεται στη διοίκηση, με ορισμένους ρόλους, εξουσίες και πόρους.
+      status: 'no'
+      summary: Είναι απόφαση της διοίκησης. Σε μικρή επιχείρηση μπορεί να είναι ο ιδιοκτήτης ή ο εξωτερικός συνεργάτης IT.
+      license: Καμία άδεια Microsoft δεν το καλύπτει. Είναι απόφαση της διοίκησης.
+      steps:
+      - 'Γράψε μία σελίδα: ποιος είναι υπεύθυνος, τι αποφασίζει μόνος του και τι φέρνει για έγκριση.'
+      - Όρισε αναπληρωτή και τρόπο επικοινωνίας εκτός ωραρίου.
+      - Υπόγραψέ τη και δώσ' τη στο προσωπικό και στον συνεργάτη IT.
+      - Έλεγξε αν ο υπεύθυνος έχει τις γνώσεις και τον χρόνο που χρειάζεται και γράψε τι του λείπει.
+      evidence: Η υπογεγραμμένη απόφαση ορισμού.
+      warning: Αν ο υπεύθυνος είναι εξωτερικός συνεργάτης, η λογοδοσία μένει σε εσένα. Γράψε το και στη σύμβασή του.
+    - ask: Απλό μητρώο κινδύνων, που ενημερώνεται τουλάχιστον μία φορά τον χρόνο ή μετά από σημαντικό περιστατικό, σημαντική αλλαγή ή νέα αξιόπιστη απειλή.
+      status: part
+      summary: Το Defender δείχνει τους τεχνικούς κινδύνους στις συσκευές. Τους επιχειρησιακούς τους γράφεις εσύ.
+      license: Δεν χρειάζεσαι άλλη άδεια. Το Compliance Manager, που περιλαμβάνεται, βοηθά με λίστα ενεργειών.
+      steps:
+      - 'Φτιάξε έναν πίνακα με όσα ζητά το Εγχειρίδιο: σενάριο κινδύνου, πιθανή επίπτωση, μέτρα που υπάρχουν, πρόσθετες ενέργειες, υπεύθυνος, ημερομηνία επανεξέτασης.'
+      - Άνοιξε το **security.microsoft.com**, πήγαινε **Endpoints › Vulnerability management › Recommendations** και πέρασε στον πίνακα τις πιο σοβαρές συστάσεις.
+      - 'Πρόσθεσε και όσα δεν βλέπει κανένα εργαλείο: απώλεια προμηθευτή, διακοπή ρεύματος, αποχώρηση του μοναδικού που ξέρει το ERP.'
+      evidence: Το μητρώο με ημερομηνία αναθεώρησης και υπογραφή.
+      sources:
+      - title: Defender Vulnerability Management dashboard
+        path: defender-business/mdb-view-tvm-dashboard
+    - ask: Τακτική εκπαίδευση της διοίκησης και κονδύλι κυβερνοασφάλειας στον ετήσιο προϋπολογισμό.
+      status: 'no'
+      summary: Δεν είναι ρύθμιση. Χρειάζονται τακτικές ενημερώσεις και ξεκάθαρες γραμμές στον προϋπολογισμό.
+      license: '**Microsoft Defender Suite for Business Premium** για την εκπαίδευση, με τα training campaigns. Για τον προϋπολογισμό δεν υπάρχει άδεια.'
+      steps:
+      - Κλείσε σύντομες ενημερώσεις ή μία άσκηση επί χάρτου με τη διοίκηση, π.χ. «σήμερα το πρωί δεν ανοίγει κανένα αρχείο».
+      - 'Βάλε στον προϋπολογισμό τις τέσσερις γραμμές του Εγχειριδίου: άδειες λογισμικού, εκπαίδευση, εξωτερικές υπηρεσίες, αντιμετώπιση περιστατικών.'
+      - Κράτησε λίστα παρουσίας, την έγκριση του προϋπολογισμού και τις δαπάνες που έγιναν.
+      evidence: Βεβαιώσεις εκπαίδευσης και εγκεκριμένος προϋπολογισμός.
+      sources:
+      - title: Defender Suite για Business Premium
+        path: microsoft-365/admin/security-and-compliance/add-defender-suite-business-premium
+      - title: Training campaigns
+        path: defender-office-365/attack-simulation-training-training-campaigns
+    table:
+      included: Secure Score ως δείκτης και Compliance Manager με λίστα ενεργειών
+      addon: '**Defender Suite for Business Premium** για την εκπαίδευση της διοίκησης'
+      missing: Ο υπεύθυνος, το μητρώο κινδύνων και ο προϋπολογισμός είναι δουλειά της διοίκησης.
+  - code: '1.2'
+    title: Γραπτές πολιτικές ασφάλειας
+    intro: Λίγες πολιτικές, σε απλή γλώσσα, εγκεκριμένες από τη διοίκηση και γνωστές σε όσους τις εφαρμόζουν.
+    kya:
+    - 6.α
+    - 6.β
+    nis2:
+    - 21.2.α
+    iso:
+    - A.5.1
+    - A.5.37
+    gdpr:
+    - '24.1'
+    items:
+    - ask: 'Το ελάχιστο σετ: πρόσβαση, MFA, ορθή χρήση, ενημερώσεις, δίκτυο, cloud, κακόβουλο λογισμικό, backup, περιστατικά.'
+      status: part
+      summary: Τα κείμενα τα γράφεις εσύ. Το SharePoint κρατά την ισχύουσα έκδοση, το ιστορικό και την έγκριση.
+      license: Δεν χρειάζεσαι άλλη άδεια. Τα κείμενα δεν τα γράφει καμία άδεια.
+      steps:
+      - Φτιάξε στο SharePoint ένα site «Πολιτικές», με δικαίωμα επεξεργασίας μόνο στον υπεύθυνο.
+      - 'Στη βιβλιοθήκη πήγαινε **Settings › Library settings › Versioning settings** και βάλε **Require content approval for submitted items: Yes**.'
+      - Σε κάθε πολιτική γράψε έκδοση, ημερομηνία ισχύος, πεδίο εφαρμογής και ποιος την ενέκρινε.
+      - Γράψε επίσης ποιος την εφαρμόζει, ποιος ελέγχει ότι τηρείται και ποιος λογοδοτεί.
+      evidence: Η βιβλιοθήκη με το ιστορικό εκδόσεων και τις εγκρίσεις.
+      sources:
+      - title: Versioning, content approval, check-out
+        path: sharepoint/governance/versioning-content-approval-and-check-out-planning
+    - ask: Κοινοποίηση στο προσωπικό, στους προμηθευτές και στους παρόχους, στην πρόσληψη και σε κάθε ουσιώδη αναθεώρηση, με αρχείο αποδοχής.
+      status: part
+      summary: Τα Terms of use του Entra ID δείχνουν την πολιτική στη σύνδεση και κρατούν ποιος την αποδέχτηκε και πότε. Όποιος δεν έχει λογαριασμό ή guest πρόσβαση υπογράφει σε χαρτί.
+      license: Δεν χρειάζεσαι άλλη άδεια. Για όσους δεν συνδέονται στο Microsoft 365 αρκεί ενυπόγραφη αποδοχή.
+      steps:
+      - Σώσε την πολιτική σε PDF.
+      - Άνοιξε το **entra.microsoft.com** και πήγαινε **Entra ID › Conditional Access › Terms of use › New terms**.
+      - 'Ανέβασε το PDF, διάλεξε γλώσσα και βάλε **Require users to expand the terms of use: On**.'
+      - Στο **Enforce with Conditional Access policy templates** διάλεξε **Custom policy** και πάτησε **Create**.
+      - Στην πολιτική που ανοίγει βάλε **All users**. Στο **Users › Exclude** βάλε τους δύο λογαριασμούς έκτακτης ανάγκης. Εξαίρεσε και τα service accounts, γιατί δεν μπορούν να πατήσουν αποδοχή.
+      - 'Βάλε **Enable policy: Report-only** και πάτησε **Create**. Αφού δεις στα sign-in logs ότι δεν μπλοκάρεται κανείς άδικα, γύρισέ το σε **On**.'
+      evidence: Η λίστα Accepted και Declined από τη σελίδα Terms of use και οι υπογραφές των υπολοίπων.
+      warning: Όποιος δεν αποδεχτεί, δεν μπαίνει στις εφαρμογές. Ειδοποίησε το προσωπικό μία μέρα πριν.
+      sources:
+      - title: Terms of use
+        path: entra/identity/conditional-access/terms-of-use
+    table:
+      included: SharePoint για τα κείμενα, Terms of use του Entra ID για την αποδοχή
+      addon: Δεν χρειάζεται.
+      missing: Τα κείμενα των πολιτικών τα γράφεις εσύ.
+  - code: '1.3'
+    title: Αναθεώρηση των πολιτικών
+    intro: Μία πολιτική που γράφτηκε πριν από τρία χρόνια περιγράφει μια άλλη επιχείρηση.
+    kya:
+    - 6.γ
+    nis2:
+    - 21.2.στ
+    iso:
+    - A.5.1
+    - A.5.36
+    gdpr:
+    - 32.1.δ
+    items:
+    - ask: Αναθεώρηση σε τακτικά διαστήματα, κατά προτίμηση κάθε χρόνο, και μετά από σοβαρό περιστατικό ή σημαντική αλλαγή, με νέα ενημέρωση και αποδοχή όπου χρειάζεται.
+      status: part
+      summary: Το Entra ID μπορεί να ζητά ξανά αποδοχή κάθε χρόνο. Την αναθεώρηση του κειμένου την κάνεις εσύ.
+      license: Δεν χρειάζεσαι άλλη άδεια.
+      steps:
+      - Βάλε στο ημερολόγιο επαναλαμβανόμενη υπενθύμιση, έναν μήνα πριν κλείσει ο χρόνος.
+      - 'Στην αναθεώρηση έλεγξε τέσσερα πράγματα: περιστατικά, νέα συστήματα, νέα νομοθεσία, ευρήματα ελέγχων.'
+      - 'Στα **Terms of use**, όταν δημιουργείς τους όρους, βάλε **Expire consents: On** και συχνότητα **Annually**.'
+      - Όταν αλλάξει το κείμενο, ανέβασε νέα έκδοση και ζήτησε ξανά αποδοχή.
+      evidence: Πρακτικό αναθεώρησης, ακόμη κι όταν δεν άλλαξε τίποτα, και οι νέες αποδοχές.
+      sources:
+      - title: Terms of use
+        path: entra/identity/conditional-access/terms-of-use
+    table:
+      included: Ιστορικό εκδόσεων στο SharePoint και νέα αποδοχή κάθε χρόνο με Terms of use
+      addon: Δεν χρειάζεται.
+      missing: Την αναθεώρηση των κειμένων την κάνεις εσύ.
+  tools:
+  - page: /mitroo-politikon
+    title: Μητρώο πολιτικών
+    desc: Ποιες πολιτικές χρειάζεσαι και ποιες λείπουν
+- number: 2
+  title: Καταγραφή και διαχείριση πληροφοριακών αγαθών
+  requirements:
+  - code: '2.1'
+    title: Μητρώο πληροφοριακών αγαθών
+    intro: Δεν μπορείς να προστατεύσεις κάτι που δεν ξέρεις ότι υπάρχει.
+    kya:
+    - 11.α
+    - 11.δ
+    nis2:
+    - 21.2.θ
+    iso:
+    - A.5.9
+    - A.7.10
+    gdpr:
+    - 32.1.β
+    items:
+    - ask: 'Μητρώο με υλικό, λογισμικό, εικονικές μηχανές και cloud: όνομα, IP αν είναι στατική, MAC, ιδιοκτήτης, έκδοση, άδειες, λειτουργία, τοποθεσία.'
+      status: part
+      summary: Το Intune ξέρει τις συσκευές και τις εφαρμογές τους. Εκτυπωτές, δικτυακά, servers και κάτοχο τα συμπληρώνεις εσύ.
+      license: '**Microsoft Defender Suite for Business Premium**, που βρίσκει στο δίκτυο και συσκευές χωρίς διαχείριση. Ο κάτοχος και η χρήση μένουν χειροκίνητα.'
+      steps:
+      - Άνοιξε το **intune.microsoft.com** και πήγαινε **Devices › All devices**. Πάτησε **Export**.
+      - Πήγαινε **Apps › Monitor › Discovered apps** και κάνε το ίδιο για το λογισμικό.
+      - Ένωσε τα δύο σε ένα αρχείο και πρόσθεσε στήλες για κάτοχο, χρήση, τοποθεσία και λήξη άδειας.
+      - 'Συμπλήρωσε με το χέρι ό,τι δεν μπαίνει στο Intune: switches, NAS, κάμερες, μηχανήματα παραγωγής, cloud υπηρεσίες, AI agents.'
+      evidence: 'Το μητρώο με ημερομηνία. Ο έλεγχος γίνεται δειγματοληπτικά: διάλεξε πέντε συσκευές και βρες τες στο αρχείο.'
+      sources:
+      - title: Discovered apps
+        path: intune/app-management/discovered-apps
+      - title: Device details
+        path: intune/device-management/inventory-and-status/device-details
+      - title: Defender Suite για Business Premium
+        path: microsoft-365/admin/security-and-compliance/add-defender-suite-business-premium
+    - ask: 'Εντοπισμός shadow IT: υπηρεσίες και εφαρμογές που χρησιμοποιούνται χωρίς έγκριση.'
+      status: part
+      summary: Το Business Premium έχει το Cloud App Discovery, που δείχνει ποιες εφαρμογές χρησιμοποιούνται.
+      license: '**Microsoft Defender Suite for Business Premium**, που περιλαμβάνει το πλήρες Defender for Cloud Apps.'
+      steps:
+      - Άνοιξε το **security.microsoft.com** και πήγαινε **Cloud apps › Cloud discovery**.
+      - Αν δεν υπάρχουν δεδομένα, ανέβασε εκεί ένα αρχείο κίνησης από το firewall σου.
+      - 'Για κάθε εφαρμογή που δεν αναγνωρίζεις, βρες ποιος τη χρησιμοποιεί και αποφάσισε: εγκρίνεται, αντικαθίσταται ή σταματά.'
+      evidence: Η αναφορά και οι αποφάσεις ανά εφαρμογή.
+      sources:
+      - title: Cloud App Discovery
+        path: entra/identity/enterprise-apps/cloud-app-security
+      - title: Defender Suite για Business Premium
+        path: microsoft-365/admin/security-and-compliance/add-defender-suite-business-premium
+    - ask: 'Κανόνες για USB και αφαιρούμενα μέσα: μόνο εγκεκριμένα, χωρίς AutoRun, σάρωση κατά τη σύνδεση, κρυπτογράφηση, κανένα άγνωστο μέσο σε εταιρικό υπολογιστή.'
+      status: part
+      summary: Το Intune κλείνει το AutoPlay και ορίζει ποια USB επιτρέπονται. Το Defender ελέγχει κάθε αρχείο όταν ανοίγει, δεν ξεκινά όμως πλήρη σάρωση μόλις συνδεθεί το μέσο.
+      license: Δεν χρειάζεσαι άλλη άδεια για AutoPlay και λίστα USB. Για την κεντρική διαχείριση BitLocker δες τη σημείωση για τις άδειες στην απαίτηση 11.1.
+      steps:
+      - Άνοιξε το **intune.microsoft.com** και πήγαινε **Endpoint security › Security baselines › Security Baseline for Windows › Create policy**.
+      - Έλεγξε ότι τα **Turn off Autoplay** και **Deny write access to removable drives not protected by BitLocker** είναι **Enabled**. Είναι η προεπιλογή του baseline.
+      - 'Για λίστα εγκεκριμένων USB, πήγαινε **Endpoint security › Attack surface reduction › Create policy**, με **Platform: Windows** και **Profile: Device Control**.'
+      - Κάνε assign πρώτα σε λίγες δοκιμαστικές συσκευές και μετά σε όλες.
+      - 'Γράψε τον κανόνα και στην πολιτική ορθής χρήσης: USB που βρέθηκε ή ήρθε από πελάτη, προμηθευτή ή επισκέπτη δεν συνδέεται. Το παραλαμβάνει ο υπεύθυνος και το σαρώνει με δεξί κλικ › **Scan with Microsoft Defender**, σε υπολογιστή εκτός δικτύου.'
+      evidence: Οι πολιτικές, το device status και η λίστα εγκεκριμένων USB.
+      warning: Μετά την αλλαγή, τα παλιά USB ανοίγουν μόνο για ανάγνωση μέχρι να κρυπτογραφηθούν. Πες το στο προσωπικό από πριν.
+      sources:
+      - title: Windows security baseline
+        path: intune/device-security/security-baselines/ref-windows-mdm-settings
+      - title: Device control
+        path: defender-endpoint/device-control-configure
+      - title: Άδειες διαχείρισης BitLocker
+        path: windows/security/operating-system-security/data-protection/bitlocker/configure
+    table:
+      included: Κατάλογος συσκευών και εφαρμογών στο Intune, Cloud App Discovery, κανόνες για USB
+      addon: '**Defender Suite for Business Premium** για συσκευές χωρίς διαχείριση και shadow IT'
+      servers: Εμφανίζονται στο Defender με την άδεια της [απαίτησης 7.1](#7-1).
+      mixed: true
+      missing: Λείπουν εκτυπωτές, δικτυακά, servers και ο κάτοχος κάθε αγαθού.
+  - code: '2.2'
+    title: Πολιτική ορθής χρήσης
+    intro: Τι επιτρέπεται, τι απαγορεύεται και τι γίνεται όταν κάποιος φεύγει.
+    kya:
+    - 11.γ
+    - 10.1.β
+    nis2:
+    - 21.2.θ
+    iso:
+    - A.5.10
+    - A.5.11
+    gdpr:
+    - '32.4'
+    items:
+    - ask: 'Γραπτοί κανόνες για όλο τον κύκλο ζωής, από την αγορά ως την απόρριψη: σταθερά, κινητά, USB, cloud, προσωπικές συσκευές, AI. Γνωστοί σε προσωπικό, προμηθευτές και κάθε εξωτερικό χρήστη.'
+      status: part
+      summary: Το κείμενο είναι δικό σου. Η αποδοχή του καταγράφεται με Terms of use, όπως στην απαίτηση 1.2.
+      license: Δεν χρειάζεσαι άλλη άδεια.
+      steps:
+      - 'Γράψε το πολύ τρεις σελίδες: επιτρεπτή χρήση, απαγορεύσεις, τι παρακολουθείται, χρήση AI, επιστροφή εξοπλισμού.'
+      - Πρόσθεσέ το ως δεύτερο έγγραφο στο **Terms of use** και στόχευσε και τους **Guest or external users**.
+      - Για την παρακολούθηση, ζήτησε πρώτα τη γνώμη του νομικού σου ή του DPO.
+      - 'Σύνδεσε τους κανόνες με τα επίπεδα της απαίτησης 2.3: τι επιτρέπεται για Εσωτερικό και τι για Εμπιστευτικό.'
+      evidence: Η εγκεκριμένη πολιτική και οι αποδοχές ανά χρήστη.
+      sources:
+      - title: Terms of use
+        path: entra/identity/conditional-access/terms-of-use
+    - ask: 'Διαδικασία αποχώρησης: κλείσιμο πρόσβασης, επιστροφή εξοπλισμού, διαγραφή εταιρικών δεδομένων.'
+      status: part
+      summary: Το Microsoft 365 κλείνει τον λογαριασμό και σβήνει τα εταιρικά δεδομένα από διαχειριζόμενη συσκευή. Την επιστροφή του εξοπλισμού και τους λογαριασμούς εκτός Entra ID τα κλείνεις εσύ.
+      license: Δεν χρειάζεσαι άλλη άδεια.
+      steps:
+      - Άνοιξε το **admin.microsoft.com**, πήγαινε **Users › Active users**, διάλεξε τον χρήστη και πάτησε **Block sign-in**.
+      - Στην καρτέλα **Account** πάτησε **Sign out of all sessions**.
+      - Άνοιξε το **intune.microsoft.com**, πήγαινε **Devices › All devices**, διάλεξε τη συσκευή και πάτησε **Retire** αν είναι προσωπική ή **Wipe** αν είναι εταιρική και θα ξαναδοθεί.
+      - Δώσε πρόσβαση στο mailbox και στο OneDrive του στον αντικαταστάτη, πριν αφαιρέσεις την άδεια.
+      - 'Κλείσε και τους λογαριασμούς που δεν περνούν από το Entra ID: ERP, VPN, τράπεζα, συνεργάτες. Πάρε πίσω εξοπλισμό, κλειδιά και κάρτες.'
+      evidence: Συμπληρωμένη λίστα αποχώρησης ανά άτομο, με ώρα κλεισίματος.
+      warning: Το Wipe σβήνει τα πάντα από τη συσκευή. Σιγουρέψου ότι ό,τι χρειάζεσαι βρίσκεται ήδη στο OneDrive.
+      sources:
+      - title: Prevent user sign-in
+        path: microsoft-365/identity/remove-former-employee-step-1
+      - title: Retire και Wipe
+        path: intune/device-management/actions/
+    table:
+      included: Αποδοχή με Terms of use, κλείσιμο λογαριασμού και διαγραφή εταιρικών δεδομένων
+      addon: Δεν χρειάζεται.
+      missing: Τους κανόνες τους γράφεις εσύ. Την επιστροφή του εξοπλισμού την ελέγχεις εσύ.
+  - code: '2.3'
+    title: Κατηγοριοποίηση δεδομένων
+    intro: 'Τρία επίπεδα φτάνουν: δημόσιο, εσωτερικό, εμπιστευτικό.'
+    kya:
+    - 11.β
+    nis2:
+    - 21.2.θ
+    iso:
+    - A.5.12
+    - A.5.13
+    gdpr:
+    - '9.1'
+    - 32.1.α
+    items:
+    - ask: Επίπεδα διαβάθμισης και σήμανση των εγγράφων, με ιδιαίτερη φροντίδα στα ευαίσθητα προσωπικά δεδομένα.
+      status: part
+      summary: Τα sensitivity labels μπαίνουν σε έγγραφα και email και μπορούν να τα κρυπτογραφούν. Η σήμανση γίνεται με το χέρι.
+      license: '**Microsoft Purview Suite for Business Premium**, για αυτόματη σήμανση.'
+      steps:
+      - 'Άνοιξε το **purview.microsoft.com** και πήγαινε **Solutions › Information Protection › Sensitivity labels › Create a label**. Φτιάξε τρία: Δημόσιο, Εσωτερικό, Εμπιστευτικό.'
+      - Στο Εμπιστευτικό βάλε κρυπτογράφηση, με πρόσβαση μόνο για το προσωπικό.
+      - Πήγαινε **Publishing policies › Publish label**, διάλεξε τα labels και τους χρήστες, και όρισε το Εσωτερικό ως προεπιλογή.
+      - Δώσε στο προσωπικό δύο παραδείγματα για κάθε επίπεδο, από τα δικά σας έγγραφα.
+      - Γράψε στο μητρώο αγαθών, δίπλα σε κάθε σύστημα, το υψηλότερο επίπεδο δεδομένων που κρατά.
+      - Γράψε σε ποιον επιτρέπεται να στέλνεται κάθε επίπεδο. Για δεδομένα υγείας, βιομετρικά και όσα άλλα προβλέπει το άρθρο 9 του GDPR, βάλε πάντα τον αυστηρότερο κανόνα.
+      evidence: Ο ορισμός των επιπέδων και τα labels στο Purview.
+      warning: Δοκίμασε την κρυπτογράφηση σε λίγους. Αν μπει λάθος, ο λογιστής ή ο πελάτης σου δεν θα μπορεί να ανοίξει το αρχείο.
+      sources:
+      - title: Create sensitivity labels
+        path: purview/create-sensitivity-labels
+      - title: Information protection στο Business Premium
+        path: microsoft-365/admin/security-and-compliance/m365bp-information-protection
+      - title: Άδειες Microsoft Purview
+        path: office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
+    table:
+      included: Sensitivity labels με το χέρι
+      addon: '**Purview Suite for Business Premium** για αυτόματη σήμανση'
+      missing: Λείπει η αυτόματη σήμανση.
+  - code: '2.4'
+    title: Προσωπικές συσκευές (BYOD)
+    intro: Το κινητό του υπαλλήλου διαβάζει το εταιρικό email. Βάλε όρους.
+    kya:
+    - 11.γ
+    - 19.δ
+    nis2:
+    - 21.2.θ
+    iso:
+    - A.8.1
+    - A.6.7
+    gdpr:
+    - 32.1.β
+    items:
+    - ask: 'Σαφείς κανόνες και ελάχιστοι όροι: υποστηριζόμενο λειτουργικό, ενημερώσεις, υποστηριζόμενοι browsers και εφαρμογές, κρυπτογράφηση, MFA. Πρόσβαση μόνο όπου χρειάζεται και μόνο αν τηρούνται.'
+      status: full
+      summary: Στα κινητά προστατεύεις μόνο τις εταιρικές εφαρμογές, χωρίς να αγγίζεις τα προσωπικά. Στους υπολογιστές ζητάς συμβατή συσκευή.
+      steps:
+      - Άνοιξε το **intune.microsoft.com** και πήγαινε **Apps › Protection › Create policy**. Κάνε μία για **iOS/iPadOS** και μία για **Android**.
+      - Στο **Target to apps on** διάλεξε **Core Microsoft Apps**. Ζήτησε PIN και μπλόκαρε την αντιγραφή προς προσωπικές εφαρμογές.
+      - Στο **Conditional launch** βάλε ελάχιστη έκδοση λειτουργικού και αποκλεισμό για jailbroken ή rooted συσκευές.
+      - Για Windows και Mac, πήγαινε **Devices › Compliance › Create policy** και ζήτησε ελάχιστη έκδοση, κρυπτογράφηση και ενεργό antivirus.
+      - Άνοιξε το **entra.microsoft.com** και πήγαινε **Entra ID › Conditional Access › Policies › New policy**. Για τα κινητά ζήτησε **Require app protection policy** και για τους υπολογιστές **Require device to be marked as compliant**. Στο **Users › Exclude** βάλε τους δύο λογαριασμούς έκτακτης ανάγκης.
+      - 'Βάλε **Enable policy: Report-only** και πάτησε **Create**. Αφού δεις στα sign-in logs ότι δεν μπλοκάρεται κανείς άδικα, γύρισέ το σε **On**.'
+      evidence: Οι πολιτικές, η γραπτή πολιτική BYOD και δείγμα δύο συσκευών.
+      warning: Πρώτα φτιάξε το compliance policy και δες ότι υπάρχει τουλάχιστον μία συμβατή συσκευή. Αλλιώς η πολιτική πρόσβασης θα κλείσει έξω τους πάντες.
+      sources:
+      - title: App protection policies
+        path: intune/app-management/protection/create-policy
+      - title: Create a compliance policy
+        path: intune/device-security/compliance/create-policy
+      - title: Require device compliance
+        path: entra/identity/conditional-access/policy-all-users-device-compliance
+    table:
+      included: App protection στα κινητά και συμβατή συσκευή με Conditional Access
+      addon: Δεν χρειάζεται.
+- number: 3
+  title: Ασφαλής παραμετροποίηση υλικού και λογισμικού
+  requirements:
+  - code: '3.1'
+    title: Ασφαλής παραμετροποίηση
+    intro: Οι εργοστασιακές ρυθμίσεις είναι φτιαγμένες για ευκολία. Εσύ χρειάζεσαι ένα κοινό, αυστηρότερο σημείο εκκίνησης.
+    kya:
+    - 14.α
+    - 14.β
+    - 19.η
+    - 16.α
+    nis2:
+    - 21.2.ε
+    - 21.2.ζ
+    iso:
+    - A.8.9
+    - A.8.19
+    - A.8.32
+    gdpr:
+    - 32.1.β
+    items:
+    - ask: Ασφαλείς ρυθμίσεις ανάλογα με την κρισιμότητα και μόνο όσες λειτουργίες χρειάζονται. Εξέτασε οδηγίες και benchmarks κατασκευαστών ή δημόσιων αρχών.
+      status: part
+      summary: Τα security baselines του Intune ρυθμίζουν τα Windows με μία πολιτική. Servers και δικτυακές συσκευές θέλουν δικό τους οδηγό.
+      license: '**Microsoft Defender for Servers Plan 2** για έλεγχο των servers, με χρέωση μέσω Azure και σύνδεση των τοπικών servers με Azure Arc. Για δικτυακές συσκευές δεν υπάρχει άδεια.'
+      steps:
+      - Άνοιξε το **intune.microsoft.com** και πήγαινε **Endpoint security › Security baselines**.
+      - Διάλεξε **Security Baseline for Windows**, πάτησε **Create policy** και άφησε τις προεπιλογές.
+      - Κάνε assign πρώτα σε λίγες δοκιμαστικές συσκευές και μετά σε όλες. Δούλεψε με τις δοκιμαστικές τουλάχιστον μία εβδομάδα.
+      - Για servers και firewall, κατέβασε το αντίστοιχο CIS Benchmark και κράτησε λίστα με όσα εφάρμοσες.
+      evidence: Το baseline, το device status και δείγμα συσκευής σε σύγκριση με αυτό.
+      warning: Τα baselines της Microsoft μοιάζουν πολύ με τα CIS, αλλά δεν είναι πιστοποίηση CIS.
+      sources:
+      - title: Configure security baselines
+        path: intune/device-security/security-baselines/configure-baselines
+      - title: Vulnerability Management ανά άδεια
+        path: defender-vulnerability-management/defender-vulnerability-management-capabilities
+      - title: 'Defender for Servers: επιλογή πλάνου'
+        path: azure/defender-for-cloud/plan-defender-for-servers-select-plan
+    - ask: Όχι σε Telnet, FTP, HTTP και SMBv1. Αποκλεισμός του SMB στο εξωτερικό firewall (TCP 445 και 139, UDP 137 και 138) και περιορισμός του SMB και μέσα στο δίκτυο.
+      status: part
+      summary: Το Windows baseline κλείνει το SMBv1. Το εξωτερικό firewall το ρυθμίζεις στη συσκευή σου.
+      license: Καμία άδεια Microsoft δεν καλύπτει το εξωτερικό firewall.
+      steps:
+      - Στο baseline έλεγξε ότι το **Configure SMB v1 server** είναι **Disabled** και ότι το **Configure MrxSmb10 driver** είναι **Disable driver**.
+      - Στο firewall σου βάλε κανόνα που απορρίπτει, προς και από το Internet, τις θύρες TCP 445, TCP 139, UDP 137 και UDP 138.
+      - Μπες στις δικτυακές συσκευές και τους εκτυπωτές και κλείσε Telnet, FTP και HTTP όπου υπάρχει SSH, SFTP ή HTTPS.
+      - Μέσα στο δίκτυο, άφησε SMB μόνο προς file servers και domain controllers. Δύο σταθμοί εργασίας συνήθως δεν χρειάζεται να μιλούν μεταξύ τους με SMB. Τις εισερχόμενες συνδέσεις στα Windows τις μπλοκάρει η πολιτική firewall της απαίτησης 6.1.
+      evidence: Το baseline και εξαγωγή των κανόνων του firewall.
+      warning: Παλιά πολυμηχανήματα και NAS μπορεί να σώζουν αρχεία με SMBv1. Έλεγξέ τα πριν το κλείσεις.
+      sources:
+      - title: Windows security baseline
+        path: intune/device-security/security-baselines/ref-windows-mdm-settings
+    - ask: 'Απομακρυσμένη επιφάνεια εργασίας (RDP): καταγραφή, κλείσιμο όπου δεν χρειάζεται, κλείδωμα, MFA, logs.'
+      status: part
+      summary: Το Defender for Business μπλοκάρει τις εισερχόμενες συνδέσεις στα Windows. Το RDP σε servers και το router τα ελέγχεις εσύ.
+      license: '**Microsoft Entra Private Access** (αυτόνομα ή μέσα στο Entra Suite), για πρόσβαση με RDP χωρίς ανοιχτή θύρα στο Internet.'
+      steps:
+      - Γράψε ποιοι υπολογιστές δέχονται RDP και γιατί.
+      - Άνοιξε το **security.microsoft.com**, πήγαινε **Endpoints › Device configuration**, άνοιξε την πολιτική στο **Firewall** και δες ότι οι εισερχόμενες συνδέσεις μπλοκάρονται σε Domain, Public και Private.
+      - Στο router έλεγξε ότι δεν υπάρχει port forwarding προς τη θύρα 3389.
+      - Όπου μένει RDP, να περνά μόνο μέσα από VPN με MFA.
+      - Σε κάθε server με RDP, βάλε στο Group Policy **Account lockout threshold** και άνοιξε το **Audit Logon** για Success και Failure. Οι αποτυχημένες συνδέσεις γράφονται στο Security log με Event ID 4625.
+      evidence: Η λίστα με τα RDP, η πολιτική firewall και ο έλεγχος του router.
+      warning: Οι εξαιρέσεις στο Defender for Business γράφονται με IP ή εφαρμογή, όχι με θύρα.
+      sources:
+      - title: Firewall στο Defender for Business
+        path: defender-business/mdb-firewall
+      - title: Άδειες Global Secure Access
+        path: entra/global-secure-access/overview-what-is-global-secure-access
+      - title: Advanced Audit Policy
+        path: windows-server/identity/ad-ds/plan/security-best-practices/advanced-audit-policy-configuration
+    - ask: Νέο λογισμικό μόνο από λογαριασμούς με αυξημένα δικαιώματα ή από αποθετήριο της επιχείρησης. Τίποτα από άγνωστη πηγή. Αφαίρεση όσων δεν χρησιμοποιούνται.
+      status: full
+      summary: Οι χρήστες δεν είναι τοπικοί administrators και παίρνουν τις εφαρμογές από το Company Portal.
+      steps:
+      - Αφαίρεσε τα δικαιώματα τοπικού administrator, όπως στην απαίτηση 5.2.
+      - Άνοιξε το **intune.microsoft.com**, πήγαινε **Apps › Windows › Create** και πρόσθεσε τις εγκεκριμένες εφαρμογές, με assignment **Available for enrolled devices**.
+      - Άνοιξε **Apps › Monitor › Discovered apps** και σημείωσε ό,τι δεν πρέπει να υπάρχει. Αφαίρεσέ το με assignment **Uninstall**, αν το διαχειρίζεσαι από το Intune, αλλιώς με το χέρι.
+      evidence: Η λίστα εγκεκριμένων εφαρμογών και η εξαγωγή των Discovered apps.
+      warning: Κάποιες εφαρμογές εγκαθίστανται στον φάκελο του χρήστη χωρίς δικαιώματα administrator. Αυτές τις πιάνει ο έλεγχος εκτέλεσης της απαίτησης 7.2.
+      sources:
+      - title: Discovered apps
+        path: intune/app-management/discovered-apps
+    - ask: 'Καταγραφή κάθε ουσιώδους αλλαγής: αιτιολόγηση, ποιος την ενέκρινε, ημερομηνία υλοποίησης.'
+      status: part
+      summary: Το Microsoft 365 γράφει μόνο του ποιος άλλαξε τι. Τον λόγο και την έγκριση τα γράφεις εσύ.
+      license: Δεν χρειάζεσαι άλλη άδεια.
+      steps:
+      - 'Κράτησε μία λίστα με στήλες: ημερομηνία, σύστημα, αλλαγή, λόγος, έγκριση, πώς γυρίζει πίσω.'
+      - Για αλλαγές στο Microsoft 365, βρες την εγγραφή στο **purview.microsoft.com › Audit** και γράψε την ώρα της στη λίστα.
+      evidence: Η λίστα αλλαγών και οι αντίστοιχες εγγραφές audit.
+      sources:
+      - title: Search the audit log
+        path: purview/audit-search
+    table:
+      included: Security baselines του Intune και firewall στα Windows
+      addon: '**Entra Private Access** για RDP χωρίς ανοιχτή θύρα στο Internet'
+      servers: '**Defender for Servers Plan 2** για έλεγχο ρυθμίσεων, με Azure Arc για τους τοπικούς.'
+      missing: Λείπουν servers, δικτυακές συσκευές και εξωτερικό firewall.
+  - code: '3.2'
+    title: Προεπιλεγμένοι λογαριασμοί και κωδικοί
+    intro: Ο κωδικός admin/admin του router είναι γραμμένος στο Internet.
+    kya:
+    - 14.γ
+    nis2:
+    - 21.2.ζ
+    iso:
+    - A.5.17
+    - A.8.9
+    gdpr:
+    - 32.1.β
+    items:
+    - ask: Αλλαγή ή κλείσιμο κάθε προεπιλεγμένου λογαριασμού κατά την εγκατάσταση, ιδίως σε ό,τι βλέπει Internet, με μοναδικό και ισχυρό κωδικό ανά συσκευή.
+      status: part
+      summary: Στα Windows, το LAPS δίνει διαφορετικό κωδικό administrator σε κάθε υπολογιστή και τον αλλάζει μόνο του. Router, access points, κάμερες και NAS γίνονται με το χέρι.
+      license: Καμία άδεια Microsoft δεν καλύπτει router, access points, κάμερες και NAS.
+      steps:
+      - 'Άνοιξε το **entra.microsoft.com**, πήγαινε **Entra ID › Devices › Overview › Device settings** και βάλε **Enable Microsoft Entra Local Administrator Password Solution (LAPS): Yes**.'
+      - 'Άνοιξε το **intune.microsoft.com** και πήγαινε **Endpoint security › Account protection › Create Policy**, με **Profile: Local admin password solution (Windows LAPS)**.'
+      - Στο **Backup Directory** διάλεξε να αποθηκεύεται ο κωδικός στο Entra ID. Κάνε assign πρώτα σε λίγες δοκιμαστικές συσκευές και μετά σε όλες.
+      - Για κάθε άλλη συσκευή του μητρώου σου, άλλαξε τον κωδικό και γράψε την ημερομηνία.
+      evidence: Η πολιτική LAPS και δείγμα από router και access points.
+      warning: Το LAPS διαχειρίζεται λογαριασμό που υπάρχει ήδη. Με τις βασικές του ρυθμίσεις δεν φτιάχνει καινούριο.
+      sources:
+      - title: Windows LAPS με Intune
+        path: intune/device-security/laps/deploy-policy
+    - ask: Φύλαξη των κωδικών σε εγκεκριμένο password manager, με υπεύθυνο για την αλλαγή τους.
+      status: 'no'
+      summary: Το Business Premium δεν έχει διαχειριζόμενο password manager για ομάδες.
+      license: Καμία άδεια Microsoft δεν έχει password manager για ομάδες. Θέλει προϊόν τρίτου.
+      steps:
+      - Διάλεξε password manager με κοινόχρηστα vaults, MFA και ιστορικό πρόσβασης.
+      - Βάλε μέσα κωδικούς δικτυακών συσκευών, παρόχων και λογαριασμών έκτακτης ανάγκης.
+      - Όρισε έναν υπεύθυνο ανά vault και αλλαγή κωδικού όταν φεύγει κάποιος που τον ήξερε.
+      evidence: Αναφορά πρόσβασης από τον password manager. Ποτέ screenshot με κωδικούς.
+    table:
+      included: Windows LAPS
+      addon: Δεν χρειάζεται.
+      missing: Λείπουν router, κάμερες, NAS και password manager. Δεν τα καλύπτει άδεια Microsoft.
+- number: 4
+  title: Διαχείριση ευπαθειών
+  requirements:
+  - code: '4.1'
+    title: Διαχείριση ευπαθειών
+    intro: Οι περισσότερες επιθέσεις χρησιμοποιούν τρύπες για τις οποίες υπάρχει ήδη διόρθωση.
+    kya:
+    - 17.α
+    - 17.β
+    - 17.γ
+    - 17.ε
+    nis2:
+    - 21.2.ε
+    iso:
+    - A.8.8
+    gdpr:
+    - 32.1.δ
+    items:
+    - ask: Ενημέρωση για νέες ευπάθειες από αξιόπιστες πηγές. Προτεραιότητα σε όσες τις εκμεταλλεύονται ήδη και σε όσα βλέπουν Internet.
+      status: part
+      summary: Το Defender for Business στέλνει email όταν μια νέα ευπάθεια αγγίζει τις συσκευές σου με Defender. Firewall, VPN και NAS μένουν έξω.
+      license: Δεν χρειάζεσαι άλλη άδεια. Για τα υπόλοιπα γράφεσαι δωρεάν στις ειδοποιήσεις κατασκευαστών και αρχών.
+      steps:
+      - Άνοιξε το **security.microsoft.com** και πήγαινε **Settings › Endpoints › General › Email notifications › Vulnerabilities**.
+      - Πάτησε **Add notification rule** και διάλεξε **New vulnerability found**, **Exploit was verified** και **New public exploit**.
+      - Βάλε ως παραλήπτη τον υπεύθυνο και τον αναπληρωτή του.
+      - Έλεγξε κάθε εβδομάδα τον κατάλογο KEV της CISA για προϊόντα που έχεις. Ό,τι είναι εκεί, προηγείται.
+      evidence: Ο κανόνας ειδοποίησης και ένα email που έφτασε.
+      warning: Για firewall, VPN και NAS γράψου στις ειδοποιήσεις του κατασκευαστή.
+      sources:
+      - title: Vulnerability notifications
+        path: defender-endpoint/configure-vulnerability-email-notifications
+      - title: Email notifications στο Defender for Business
+        path: defender-business/mdb-email-notifications
+    - ask: Έγκαιρες ενημερώσεις σε λειτουργικά και εφαρμογές, αυτόματα όπου γίνεται. Εξέτασε δοκιμή πριν από την παραγωγή.
+      status: part
+      summary: Το Windows Autopatch περιλαμβάνεται και ενημερώνει σε κύματα Windows, Microsoft 365 Apps, Edge και Teams. Εφαρμογές τρίτων, servers και firmware δικτύου μένουν έξω.
+      license: '**Microsoft Intune Enterprise App Management** (αυτόνομα ή μέσα στο Intune Suite) για εφαρμογές τρίτων από τον κατάλογό του, και **Azure Update Manager**, με χρέωση ανά server μέσω Azure Arc, για τοπικούς servers.'
+      steps:
+      - Άνοιξε το **intune.microsoft.com** και πήγαινε **Tenant administration › Windows Autopatch › Autopatch groups › Create**.
+      - 'Φτιάξε τρία κύματα: δοκιμαστικό με δύο ή τρεις συσκευές, ένα μικρό και όλους τους υπόλοιπους.'
+      - Συμπεριέλαβε Windows, Microsoft 365 Apps, Edge και drivers, και ολοκλήρωσε τον οδηγό.
+      - Κάθε μήνα δες στις αναφορές ποιες συσκευές έμειναν πίσω.
+      evidence: Το Autopatch group και η μηνιαία αναφορά ενημερώσεων.
+      warning: Χωρίς αυτές τις άδειες, γράψε ποιος ενημερώνει servers, εφαρμογές τρίτων και δικτυακά, και κάθε πότε.
+      sources:
+      - title: Autopatch prerequisites
+        path: windows/deployment/windows-autopatch/prepare/windows-autopatch-prerequisites
+      - title: Manage Autopatch groups
+        path: windows/deployment/windows-autopatch/manage/windows-autopatch-manage-autopatch-groups
+      - title: Intune add-ons
+        path: intune/fundamentals/add-ons
+      - title: Azure Update Manager FAQ
+        path: azure/update-manager/update-manager-faq
+    - ask: Τακτικές σαρώσεις ευπαθειών, ανάλογα με την κρισιμότητα. Εξέτασε μηνιαία σάρωση ή συχνότερα, με πρώτα όσα είναι εκτεθειμένα στο Internet.
+      status: part
+      summary: Το Defender ελέγχει συνεχώς τους υπολογιστές. Τις δημόσιες διευθύνσεις σου και τις δικτυακές συσκευές τις σαρώνεις με άλλο εργαλείο.
+      license: '**Microsoft Defender Suite for Business Premium** για σάρωση δικτυακών συσκευών, και **Microsoft Defender EASM** για όσα φαίνονται από το Internet. Οι servers ελέγχονται μόνο αν έχουν την άδεια της [απαίτησης 7.1](#7-1).'
+      steps:
+      - Άνοιξε το **security.microsoft.com** και πήγαινε **Endpoints › Vulnerability management › Recommendations**.
+      - Ταξινόμησε κατά επίπτωση και άνοιξε τις πρώτες πέντε.
+      - Για τις δημόσιες IP, το site και το VPN, ανάθεσε εξωτερική σάρωση. Δες και το κεφάλαιο 15.
+      evidence: Μηνιαία εξαγωγή των συστάσεων και η αναφορά της εξωτερικής σάρωσης.
+      sources:
+      - title: Vulnerability dashboard
+        path: defender-business/mdb-view-tvm-dashboard
+      - title: Defender for Business
+        path: defender-business/mdb-overview
+      - title: Defender Suite για Business Premium
+        path: microsoft-365/admin/security-and-compliance/add-defender-suite-business-premium
+      - title: Billable assets στο EASM
+        path: azure/external-attack-surface-management/understanding-billable-assets
+    - ask: 'Σχέδιο αποκατάστασης με ρόλους: διόρθωση ή απόσυρση, και όπου δεν γίνεται αμέσως, αντισταθμιστικά μέτρα.'
+      status: part
+      summary: Το Defender λέει τι και πού. Την προθεσμία και την εξαίρεση τις αποφασίζεις εσύ.
+      license: Δεν χρειάζεσαι άλλη άδεια.
+      steps:
+      - Όρισε προθεσμίες, π.χ. 48 ώρες για όσα εκμεταλλεύονται ήδη, 14 ημέρες για κρίσιμα, 30 για τα υπόλοιπα. Τα νούμερα είναι πρόταση του thecybersec.gr, όχι της ΕΑΚ.
+      - Για κάθε σύσταση γράψε υπεύθυνο, ημερομηνία και αποτέλεσμα.
+      - Ό,τι δεν διορθώνεται, μπαίνει στο μητρώο κινδύνων με αντισταθμιστικό μέτρο.
+      - 'Ως αντισταθμιστικό μέτρο διάλεξε από όσα αναφέρει το Εγχειρίδιο: κλείσιμο της λειτουργίας, διαχωρισμός στο δίκτυο, αυστηρότερη πρόσβαση, MFA, καταγραφή και παρακολούθηση.'
+      evidence: Λίστα με ημερομηνία εντοπισμού και διόρθωσης.
+    table:
+      included: Έλεγχος ευπαθειών στο Defender for Business και ενημερώσεις με Windows Autopatch
+      addon: '**Defender Suite for Business Premium** για δικτυακές συσκευές, **Intune Enterprise App Management** για εφαρμογές τρίτων, **Defender EASM** για ό,τι φαίνεται από το Internet'
+      servers: Έλεγχος ευπαθειών με την άδεια της [απαίτησης 7.1](#7-1), **Azure Update Manager** για ενημερώσεις.
+      mixed: true
+      missing: Λείπουν servers, εφαρμογές τρίτων και δικτυακές συσκευές.
+  - code: '4.2'
+    title: Απόσυρση όσων δεν υποστηρίζονται
+    intro: Ένα σύστημα χωρίς ενημερώσεις μένει τρύπιο για πάντα.
+    kya:
+    - 17.γ
+    - 14.β
+    nis2:
+    - 21.2.ε
+    iso:
+    - A.8.8
+    - A.5.9
+    gdpr:
+    - 32.1.β
+    items:
+    - ask: Ημερομηνία λήξης υποστήριξης στο μητρώο και πρόβλεψη αντικατάστασης στον ετήσιο προϋπολογισμό.
+      status: part
+      summary: Το Defender σημειώνει λογισμικό που έληξε ή λήγει μέσα σε έξι μήνες, αλλά μόνο σε Windows και μόνο για όσα παρακολουθεί.
+      license: Δεν χρειάζεσαι άλλη άδεια. Για συσκευές εκτός Windows το συμπληρώνεις με το χέρι.
+      steps:
+      - Άνοιξε το **security.microsoft.com** και πήγαινε **Endpoints › Vulnerability management › Recommendations**.
+      - Στα φίλτρα διάλεξε **Tags** και τσέκαρε τα **EOS software**, **EOS versions** και **Upcoming EOS**.
+      - Πέρασε τις ημερομηνίες στο μητρώο και πρόσθεσε με το χέρι δικτυακά και μηχανήματα.
+      - Στείλε τη λίστα στη διοίκηση πριν κλείσει ο προϋπολογισμός.
+      evidence: Το μητρώο με στήλη λήξης υποστήριξης και το αντίστοιχο κονδύλι.
+      sources:
+      - title: End-of-support software
+        path: defender-vulnerability-management/tvm-end-of-support-software
+    - ask: Ό,τι δεν αντικαθίσταται, απομονώνεται από το Internet. Η διοίκηση αποδέχεται γραπτά τον κίνδυνο, με ημερομηνία λήξης.
+      status: 'no'
+      summary: Η απομόνωση γίνεται στο δίκτυο και η αποδοχή στο χαρτί. Το Business Premium δεν κάνει κανένα από τα δύο.
+      license: Καμία άδεια Microsoft δεν το καλύπτει.
+      steps:
+      - Βάλε το σύστημα σε χωριστό VLAN χωρίς έξοδο στο Internet.
+      - Επίτρεψε μόνο τις συνδέσεις που χρειάζεται, από συγκεκριμένους υπολογιστές.
+      - 'Γράψε μία σελίδα: σύστημα, λόγος, μέτρα, ημερομηνία λήξης της εξαίρεσης, υπογραφή διοίκησης.'
+      evidence: Η υπογεγραμμένη αποδοχή κινδύνου και ο κανόνας του firewall.
+      warning: Η εξαίρεση χωρίς ημερομηνία λήξης γίνεται μόνιμη.
+    table:
+      included: Το Defender for Business δείχνει λογισμικό που έληξε στα Windows
+      addon: Δεν χρειάζεται.
+      missing: Την απομόνωση και την αποδοχή του κινδύνου τις κάνεις εσύ.
+  tools:
+  - page: /kev-microsoft
+    title: Ευπάθειες Microsoft στο CISA KEV
+    desc: Όσες εκμεταλλεύονται ήδη
+- number: 5
+  title: Διαχείριση ταυτότητας και έλεγχος πρόσβασης
+  requirements:
+  - code: '5.1'
+    title: Διαχείριση του κύκλου ζωής των λογαριασμών
+    intro: Να ξέρεις ποιος έχει λογαριασμό, γιατί τον έχει και πότε πρέπει να κλείσει.
+    kya:
+    - 13.β
+    - 13.γ
+    - 13.ε
+    nis2:
+    - 21.2.θ
+    iso:
+    - A.5.16
+    - A.5.17
+    - A.5.18
+    gdpr:
+    - 32.1.β
+    items:
+    - ask: Ένας λογαριασμός για κάθε άνθρωπο. Κοινόχρηστος μόνο με έγκριση και τεκμηρίωση.
+      status: full
+      summary: Ατομικοί χρήστες στο Entra ID. Για κοινές διευθύνσεις, όπως info@, shared mailbox αντί για κοινό κωδικό.
+      steps:
+      - Άνοιξε το **admin.microsoft.com** και πήγαινε **Teams & groups › Shared mailboxes › Add a shared mailbox**.
+      - Δώσε όνομα και πάτησε **Save changes**.
+      - Πάτησε **Add members to this mailbox** και βάλε όσους το χρειάζονται. Ο καθένας μπαίνει με τον δικό του λογαριασμό.
+      evidence: Λίστα χρηστών και γραπτή έγκριση για κάθε κοινόχρηστο λογαριασμό που απομένει.
+      warning: Άφησε κλειστή την απευθείας σύνδεση στον λογαριασμό του shared mailbox. Στα νέα shared mailboxes είναι ήδη μπλοκαρισμένη.
+      sources:
+      - title: Create a shared mailbox
+        path: microsoft-365/admin/email/create-a-shared-mailbox
+    - ask: Μητρώο λογαριασμών με ονοματεπώνυμο, όνομα χρήστη, έναρξη, λήξη και τμήμα.
+      status: part
+      summary: Το Entra ID εξάγει τη λίστα σε CSV. Την ημερομηνία λήξης τη συμπληρώνεις εσύ.
+      license: '**Microsoft Entra ID Governance**, για αυτόματες εργασίες στην πρόσληψη και στην αποχώρηση (Lifecycle Workflows).'
+      steps:
+      - Άνοιξε το **entra.microsoft.com** και πήγαινε **Entra ID › Users › All users**.
+      - Πάτησε **Download users**, ξεκίνα την εξαγωγή και κατέβασε το CSV.
+      - Πρόσθεσε στο αρχείο στήλες για έναρξη, λήξη και υπεύθυνο έγκρισης.
+      evidence: Το μητρώο με ημερομηνία εξαγωγής.
+      sources:
+      - title: Download a list of users
+        path: entra/identity/users/users-bulk-download
+      - title: Άδειες Entra ID Governance
+        path: entra/id-governance/licensing-fundamentals
+    - ask: Μοναδικοί και ισχυροί κωδικοί σε όλους τους λογαριασμούς.
+      status: part
+      summary: Το Password Protection μπλοκάρει τους αδύναμους κωδικούς. Αν ο χρήστης έχει τον ίδιο κωδικό και αλλού, δεν μπορεί να το δει.
+      license: Ο εντοπισμός κωδικών που διέρρευσαν φαίνεται ήδη, με βασικές πληροφορίες. Για αυτόματη αντίδραση, π.χ. υποχρεωτική αλλαγή κωδικού, χρειάζεσαι **Microsoft Defender Suite for Business Premium** (Entra ID P2). Password manager δεν περιλαμβάνεται σε καμία.
+      steps:
+      - Άνοιξε το **entra.microsoft.com** και πήγαινε **Entra ID › Authentication methods › Password protection**.
+      - 'Βάλε **Enforce custom list: Yes**.'
+      - 'Γράψε, έναν ανά γραμμή, όρους που οι δικοί σου θα έβαζαν σε κωδικό: επωνυμία, προϊόντα, πόλη. Πάτησε **Save**.'
+      evidence: Screenshot της σελίδας Password protection.
+      warning: Για τη μοναδικότητα χρειάζεσαι password manager. Δεν περιλαμβάνεται διαχειριζόμενος για ομάδες στο Business Premium.
+      sources:
+      - title: Custom banned passwords
+        path: entra/identity/authentication/tutorial-configure-custom-password-protection
+      - title: Defender Suite για Business Premium
+        path: microsoft-365/admin/security-and-compliance/add-defender-suite-business-premium
+      - title: Risk detections
+        path: entra/id-protection/concept-identity-protection-risks
+    - ask: Απενεργοποίηση αδρανών λογαριασμών μετά από ορισμένο διάστημα, π.χ. 2 μήνες.
+      status: part
+      summary: Βρίσκεις τους αδρανείς με ένα φίλτρο. Η απενεργοποίηση γίνεται με το χέρι.
+      license: '**Microsoft Entra ID Governance**, για αυτόματη διαχείριση αδρανών λογαριασμών.'
+      steps:
+      - Άνοιξε το **entra.microsoft.com** και πήγαινε **Entra ID › Users**.
+      - Πάτησε **Manage view › Edit columns › Add column**, διάλεξε **Last interactive sign-in time** και πάτησε **Save**.
+      - Πάτησε **Add filter** στην ίδια στήλη, με **<=** και ημερομηνία πριν από 2 μήνες.
+      - Σε κάθε λογαριασμό που δεν χρειάζεται, άνοιξε τον χρήστη, πάτησε **Account status › Edit**, ξετσέκαρε το **Account enabled** και πάτησε **Save**. Έπειτα, στο **Overview**, πάτησε **Revoke sessions**.
+      evidence: Μηνιαία εξαγωγή της φιλτραρισμένης λίστας και όσων έκλεισαν.
+      warning: 'Μην κλείσεις τους λογαριασμούς έκτακτης ανάγκης: είναι αδρανείς επίτηδες. Αν οι χρήστες συγχρονίζονται από Active Directory, η απενεργοποίηση γίνεται εκεί.'
+      sources:
+      - title: Inactive user accounts
+        path: entra/identity/monitoring-health/howto-manage-inactive-user-accounts
+      - title: Revoke user access
+        path: entra/identity/users/users-revoke-access
+      - title: Άδειες Entra ID Governance
+        path: entra/id-governance/licensing-fundamentals
+    - ask: Υποχρεωτική αυτόματη λήξη για εξωτερικούς συνεργάτες, προμηθευτές και εποχικούς. Παράταση μόνο με ρητή έγκριση.
+      status: 'no'
+      summary: Δεν γίνεται αυτόματα με το Business Premium. Χρειάζονται access packages με ημερομηνία λήξης.
+      license: '**Microsoft Defender Suite for Business Premium** (Entra ID P2) ή **Microsoft Entra ID Governance**.'
+      steps:
+      - Γράψε την ημερομηνία λήξης στο μητρώο τη μέρα που ανοίγεις τον λογαριασμό.
+      - Βάλε υπενθύμιση στο ημερολόγιο για εκείνη τη μέρα, με αποδέκτη και τον υπεύθυνο της συνεργασίας.
+      - Τη μέρα της λήξης κλείσε τον λογαριασμό, εκτός αν υπάρχει γραπτή παράταση.
+      evidence: Μητρώο με ημερομηνίες λήξης και γραπτές εγκρίσεις παράτασης.
+      warning: Αν έχεις Active Directory με password hash sync, η λήξη του λογαριασμού (accountExpires) δεν περνά στο Entra ID. Ο λογαριασμός λήγει τοπικά και μένει ενεργός στο cloud.
+      sources:
+      - title: Account expiration
+        path: entra/identity/hybrid/connect/how-to-connect-password-hash-synchronization
+      - title: Entra licensing
+        path: entra/fundamentals/licensing
+      - title: Defender Suite για Business Premium
+        path: microsoft-365/admin/security-and-compliance/add-defender-suite-business-premium
+      - title: Άδειες Entra ID Governance
+        path: entra/id-governance/licensing-fundamentals
+    - ask: Επιβεβαίωση των ενεργών λογαριασμών τουλάχιστον δύο φορές τον χρόνο, με υπογραφή του υπευθύνου.
+      status: part
+      summary: Με το Business Premium γίνεται χειροκίνητα, από το CSV. Τα access reviews το αυτοματοποιούν.
+      license: '**Microsoft Entra ID Governance**. Ορισμένοι έλεγχοι γίνονται και με Entra ID P2, που υπάρχει στο **Microsoft Defender Suite for Business Premium**.'
+      steps:
+      - Κατέβασε τη λίστα χρηστών, όπως στο μητρώο πιο πάνω.
+      - 'Στείλε σε κάθε προϊστάμενο μόνο το τμήμα του, με μία ερώτηση ανά γραμμή: «Μένει ή κλείνει;»'
+      - Κλείσε όσα σου επιστρέψουν ως περιττά και κράτησε τις απαντήσεις.
+      evidence: Δύο υπογεγραμμένες λίστες τον χρόνο.
+      sources:
+      - title: Entra licensing
+        path: entra/fundamentals/licensing
+      - title: Defender Suite για Business Premium
+        path: microsoft-365/admin/security-and-compliance/add-defender-suite-business-premium
+      - title: Άδειες Entra ID Governance
+        path: entra/id-governance/licensing-fundamentals
+    - ask: 'Προσοχή στις μη ανθρώπινες ταυτότητες: service accounts, εφαρμογές, AI agents.'
+      status: part
+      summary: Βλέπεις και ανακαλείς τα δικαιώματα των εφαρμογών, μία μία. Δεν μπορείς να τους βάλεις Conditional Access.
+      license: '**Microsoft Entra Workload ID Premium** για τις εφαρμογές και **Microsoft Agent 365** για τους AI agents.'
+      steps:
+      - Άνοιξε το **entra.microsoft.com** και πήγαινε **Entra ID › Enterprise apps › All applications**.
+      - Άνοιξε κάθε εφαρμογή και πάτησε **Permissions**. Δες τις καρτέλες **Admin consent** και **User consent**.
+      - Στο **Admin consent**, για ό,τι δεν δικαιολογείται, πάτησε **… › Revoke permission**.
+      evidence: Λίστα εφαρμογών με υπεύθυνο, σκοπό και ημερομηνία ελέγχου.
+      warning: Πριν ανακαλέσεις δικαίωμα, ρώτησε ποιος χρησιμοποιεί την εφαρμογή. Μπορεί να σταματήσει να δουλεύει.
+      sources:
+      - title: Review app permissions
+        path: entra/identity/enterprise-apps/manage-application-permissions
+      - title: Workload identities
+        path: entra/identity/conditional-access/workload-identity
+      - title: Microsoft Agent 365
+        path: office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
+      - title: Workload ID Premium
+        path: entra/workload-id/workload-identities-faqs
+    table:
+      included: Χρήστες και εξαγωγή λίστας από το Entra ID, Password Protection
+      addon: '**Entra ID Governance** για αυτόματη διαχείριση, ή **Defender Suite for Business Premium** (Entra ID P2) για μέρος της. Για μη ανθρώπινες ταυτότητες **Entra Workload ID Premium** και **Agent 365**'
+      missing: Λείπουν η αυτόματη λήξη λογαριασμών και οι περιοδικοί έλεγχοι.
+  - code: '5.2'
+    title: Κανόνες ελέγχου πρόσβασης
+    intro: Ο καθένας βλέπει μόνο όσα χρειάζεται, και κανείς δεν δουλεύει καθημερινά ως διαχειριστής.
+    kya:
+    - 13.γ
+    - 13.δ
+    - 13.στ
+    nis2:
+    - 21.2.θ
+    iso:
+    - A.5.15
+    - A.8.2
+    - A.8.3
+    gdpr:
+    - 32.1.β
+    items:
+    - ask: Πρόσβαση μόνο στις πληροφορίες που χρειάζεται ο ρόλος (need-to-know).
+      status: part
+      summary: Τα δικαιώματα δίνονται σε groups και όχι σε πρόσωπα. Το ποιος χρειάζεται τι το αποφασίζεις εσύ.
+      license: Δεν χρειάζεσαι άλλη άδεια.
+      steps:
+      - 'Γράψε έναν πίνακα: ρόλος, φάκελοι και εφαρμογές που χρειάζεται.'
+      - Άνοιξε το **entra.microsoft.com**, πήγαινε **Entra ID › Groups › All groups › New group** και φτιάξε ένα group για κάθε ρόλο.
+      - Δώσε τα δικαιώματα σε SharePoint και εφαρμογές στο group.
+      evidence: Ο πίνακας ρόλων και τα μέλη κάθε group.
+      sources:
+      - title: Entra RBAC
+        path: entra/identity/role-based-access-control/custom-overview
+    - ask: Προνομιακά δικαιώματα μόνο όπου το απαιτούν τα καθήκοντα (least privilege).
+      status: part
+      summary: Οι έτοιμοι ρόλοι του Entra ID φτάνουν για τα περισσότερα. Οι ρόλοι όμως μένουν μόνιμα ενεργοί, χωρίς προσωρινή ενεργοποίηση (PIM).
+      license: '**Microsoft Defender Suite for Business Premium**, που περιλαμβάνει το Entra ID P2 με το PIM.'
+      steps:
+      - Άνοιξε το **entra.microsoft.com** και πήγαινε **Entra ID › Roles & admins**.
+      - Πάτησε **Download assignments** για να δεις ποιος έχει ποιον ρόλο.
+      - Όπου υπάρχει Global Administrator χωρίς λόγο, δώσε στενότερο ρόλο, π.χ. User Administrator, και αφαίρεσε τον Global.
+      evidence: Εξαγωγή των role assignments, με αιτιολόγηση ανά πρόσωπο.
+      warning: Πριν αφαιρέσεις Global Administrator, βεβαιώσου ότι οι λογαριασμοί έκτακτης ανάγκης συνδέονται κανονικά.
+      sources:
+      - title: Download role assignments
+        path: entra/fundamentals/bulk-operations
+      - title: Entra licensing
+        path: entra/fundamentals/licensing
+      - title: Defender Suite για Business Premium
+        path: microsoft-365/admin/security-and-compliance/add-defender-suite-business-premium
+    - ask: Όσοι κάνουν εργασίες γραφείου δεν είναι διαχειριστές στον υπολογιστή τους.
+      status: full
+      summary: Το Intune ορίζει ποιοι είναι τοπικοί administrators σε κάθε Windows συσκευή.
+      steps:
+      - Άνοιξε το **intune.microsoft.com** και πήγαινε **Endpoint security › Account protection › Create policy**.
+      - 'Διάλεξε **Platform: Windows** και **Profile: Local user group membership**.'
+      - 'Βάλε **Local group: Administrators**, **Group and user action: Add (Replace)** και **User selection type: Manual**. Πρόσθεσε μόνο όσους πρέπει να μείνουν administrators.'
+      - Κάνε assign πρώτα σε λίγες δοκιμαστικές συσκευές. Το Replace αφαιρεί όποιον δεν είναι στη λίστα, γι' αυτό έλεγξε ότι έχεις τρόπο να μπεις ως administrator πριν το απλώσεις σε όλους.
+      evidence: Η πολιτική και το device status στο Intune. Δειγματοληπτικός έλεγχος, όπως τον ζητά το Εγχειρίδιο.
+      warning: Η πολιτική αφορά Windows. Σε Mac έλεγξε με το χέρι ότι ο χρήστης είναι Standard και όχι Admin.
+      sources:
+      - title: Account protection policy
+        path: intune/device-configuration/endpoint-security/account-protection
+    - ask: Ξεχωριστός λογαριασμός διαχείρισης, μόνο για διαχείριση.
+      status: full
+      summary: Δεύτερος λογαριασμός για κάθε διαχειριστή, μόνο στο cloud. Η καθημερινή δουλειά γίνεται με τον απλό.
+      steps:
+      - Άνοιξε το **entra.microsoft.com** και πήγαινε **Entra ID › Users › New user › Create new user**.
+      - Φτιάξε λογαριασμό με κατάληξη **.onmicrosoft.com**, π.χ. adm-onoma.
+      - Δώσε εκεί τον διαχειριστικό ρόλο και αφαίρεσέ τον από τον καθημερινό λογαριασμό.
+      evidence: Αντιστοίχιση προσώπου, απλού και διαχειριστικού λογαριασμού.
+      sources:
+      - title: Protecting administrator accounts
+        path: security/zero-trust/zero-trust-identity-device-access-policies-prerequisite
+    - ask: Κλείδωμα λογαριασμού μετά από αποτυχημένες προσπάθειες.
+      status: full
+      summary: 'Το Smart lockout δουλεύει ήδη: κλειδώνει για 1 λεπτό μετά από 10 αποτυχίες, και περισσότερο αν συνεχιστούν.'
+      steps:
+      - Άνοιξε το **entra.microsoft.com** και πήγαινε **Entra ID › Authentication methods › Password protection**.
+      - Έλεγξε ότι το **Lockout threshold** είναι 10 ή λιγότερο και το **Lockout duration in seconds** 60 ή περισσότερο.
+      evidence: Screenshot της σελίδας Password protection.
+      warning: Αφορά το Entra ID. Για τους λογαριασμούς του τοπικού Active Directory χρειάζεσαι και Account Lockout Policy στο Group Policy.
+      sources:
+      - title: Smart lockout
+        path: entra/identity/authentication/howto-password-smart-lockout
+    - ask: Αυτόματο κλείδωμα οθόνης μετά από αδράνεια, π.χ. 15 λεπτά.
+      status: full
+      summary: Μία ρύθμιση στο Intune για όλα τα Windows και μία για τα Mac.
+      steps:
+      - Άνοιξε το **intune.microsoft.com** και πήγαινε **Devices › Configuration › Create › New policy**.
+      - Διάλεξε **Windows 10 and later** και **Settings catalog**.
+      - Πάτησε **Add settings**, ψάξε **Machine Inactivity Limit** και γράψε **900**. Η τιμή είναι σε δευτερόλεπτα.
+      - Κάνε assign στις συσκευές.
+      - 'Για Mac, πήγαινε **Devices › Compliance › Create policy**, διάλεξε **macOS** και βάλε **Maximum minutes of inactivity before password is required: 15**.'
+      evidence: Η πολιτική και το device status στο Intune.
+      sources:
+      - title: Machine inactivity limit
+        path: windows/client-management/mdm/policy-csp-localpoliciessecurityoptions
+      - title: macOS compliance settings
+        path: intune/device-security/compliance/ref-macos-settings
+    - ask: Αυτόματη αποσύνδεση από cloud εφαρμογές μετά από αδράνεια.
+      status: part
+      summary: Το Idle session timeout αποσυνδέει από τις web εφαρμογές του Microsoft 365. Δεν πιάνει τις desktop και mobile εφαρμογές.
+      license: Δεν χρειάζεσαι άλλη άδεια. Για τις υπόλοιπες εφαρμογές, το Sign-in frequency του Conditional Access περιλαμβάνεται ήδη.
+      steps:
+      - Άνοιξε το **admin.microsoft.com** και πήγαινε **Settings › Org settings › Security & privacy › Idle session timeout**.
+      - Ενεργοποίησέ το και διάλεξε χρόνο. Η πρώτη ενεργοποίηση θέλει Global Administrator.
+      evidence: Screenshot της ρύθμισης.
+      warning: Δεν αποσυνδέει όποιον διάλεξε «Stay signed in» ή δουλεύει σε εταιρική, διαχειριζόμενη συσκευή. Εκεί σε καλύπτει το κλείδωμα οθόνης.
+      sources:
+      - title: Idle session timeout
+        path: microsoft-365/security/idle-session-timeout-web-apps
+    - ask: 'Conditional access: μπλοκάρισμα από απρόσμενες χώρες, ύποπτα δίκτυα ή μη συμβατές συσκευές.'
+      status: part
+      summary: Χώρες και συσκευές καλύπτονται. Οι πολιτικές με βάση τον κίνδυνο σύνδεσης όχι.
+      license: '**Microsoft Defender Suite for Business Premium**, που περιλαμβάνει το Entra ID P2.'
+      steps:
+      - Άνοιξε το **entra.microsoft.com** και πήγαινε **Entra ID › Conditional Access › Named locations › Countries location**. Διάλεξε τις χώρες από όπου δουλεύετε και πάτησε **Create**.
+      - Πήγαινε **Policies › New policy**, με **All users** και **All resources**. Στο **Users › Exclude** βάλε τους δύο λογαριασμούς έκτακτης ανάγκης.
+      - 'Στο **Network** βάλε **Configure: Yes**, **Include: Any network or location** και στο **Exclude** τη λίστα με τις χώρες σου.'
+      - Στο **Grant** διάλεξε **Block access**.
+      - 'Βάλε **Enable policy: Report-only** και πάτησε **Create**. Αφού δεις στα sign-in logs ότι δεν μπλοκάρεται κανείς άδικα, γύρισέ το σε **On**.'
+      evidence: Η πολιτική και τα sign-in logs με αποτέλεσμα Conditional Access.
+      warning: Ένα VPN αρκεί για να φανεί κάποιος ότι συνδέεται από την Ελλάδα. Το μπλοκάρισμα χωρών μειώνει τον θόρυβο, δεν αντικαθιστά το MFA.
+      sources:
+      - title: Block by location
+        path: entra/identity/conditional-access/policy-block-by-location
+      - title: Plan Conditional Access
+        path: entra/identity/conditional-access/plan-conditional-access
+      - title: Defender Suite για Business Premium
+        path: microsoft-365/admin/security-and-compliance/add-defender-suite-business-premium
+    - ask: Για λογαριασμούς χωρίς MFA, τουλάχιστον 14 χαρακτήρες, χωρίς λέξεις λεξικού και χωρίς κωδικούς που έχουν διαρρεύσει. Εξέτασε passphrases και password manager.
+      status: part
+      summary: Στους cloud λογαριασμούς το ελάχιστο είναι 8 και δεν αλλάζει. Η λύση είναι να μη μείνει λογαριασμός χωρίς MFA, γιατί το όριο των 14 αφορά μόνο αυτούς.
+      license: Καμία άδεια δεν αλλάζει το ελάχιστο των 8 χαρακτήρων στους cloud λογαριασμούς.
+      steps:
+      - Κάλυψε όλους τους χρήστες με MFA, όπως στην απαίτηση 5.3.
+      - 'Αν έχεις Active Directory, βάλε **Minimum password length: 14** στο Group Policy, στο **Account Policies › Password Policy**.'
+      - Γράψε το όριο των 14 χαρακτήρων και στην πολιτική κωδικών σου.
+      evidence: Η πολιτική κωδικών, το GPO και η πολιτική MFA για όλους.
+      sources:
+      - title: Password policy
+        path: entra/identity/authentication/concept-password-ban-bad-combined-policy
+    table:
+      included: Ρόλοι, Conditional Access με χώρα και συσκευή, κλείδωμα οθόνης και λογαριασμού
+      addon: '**Defender Suite for Business Premium** (Entra ID P2) για PIM και πολιτικές κινδύνου'
+      missing: Λείπουν το PIM και οι πολιτικές με βάση τον κίνδυνο.
+  - code: '5.3'
+    title: Αυθεντικοποίηση πολλαπλών παραγόντων (MFA)
+    intro: Ένας κλεμμένος κωδικός δεν πρέπει να αρκεί για να μπει κάποιος. Αν κάνεις μόνο ένα πράγμα από αυτό το κεφάλαιο, κάνε αυτό.
+    kya:
+    - 13.στ
+    - 13.ζ
+    nis2:
+    - 21.2.ι
+    iso:
+    - A.8.5
+    gdpr:
+    - 32.1.β
+    items:
+    - ask: MFA σε κάθε λογαριασμό που είναι προσβάσιμος από το Internet.
+      status: part
+      summary: Μία πολιτική καλύπτει όλο το Microsoft 365 και κάθε εφαρμογή που συνδέεται μέσω Entra ID. Ό,τι έχει δικό του login μένει έξω.
+      license: '**Microsoft Entra Private Access** (αυτόνομα ή μέσα στο Entra Suite), για MFA μπροστά από εσωτερικές εφαρμογές που δεν συνδέονται με Entra ID.'
+      steps:
+      - Πρώτα φτιάξε **δύο λογαριασμούς έκτακτης ανάγκης**, cloud-only, με Global Administrator και κλειδί FIDO2 στον καθένα. Χωρίς αυτούς, ένα λάθος σε πολιτική μπορεί να σε κλειδώσει έξω.
+      - Άνοιξε το **entra.microsoft.com** και πήγαινε **Entra ID › Conditional Access › Policies › New policy**.
+      - 'Διάλεξε **Include: All users**. Στο **Users › Exclude** βάλε τους δύο λογαριασμούς έκτακτης ανάγκης. Αν έχεις Entra Connect, εξαίρεσε και τον ρόλο Directory Synchronization Accounts.'
+      - Στο **Target resources** διάλεξε **All resources**.
+      - Στο **Grant** διάλεξε **Require authentication strength › Multifactor authentication**.
+      - 'Βάλε **Enable policy: Report-only** και πάτησε **Create**. Αφού δεις στα sign-in logs ότι δεν μπλοκάρεται κανείς άδικα, γύρισέ το σε **On**. Αν έχεις ακόμη security defaults, κλείσ'' τα την ίδια στιγμή: όσο είναι ενεργά, η πολιτική δεν μπαίνει σε On.'
+      evidence: Η πολιτική σε κατάσταση On και η λίστα εξαιρέσεων με αιτιολόγηση.
+      sources:
+      - title: Require MFA for all users
+        path: entra/identity/conditional-access/policy-all-users-mfa-strength
+      - title: Emergency access accounts
+        path: entra/identity/role-based-access-control/security-emergency-access
+      - title: Άδειες Global Secure Access
+        path: entra/global-secure-access/overview-what-is-global-secure-access
+    - ask: MFA σε όλους τους διαχειριστικούς λογαριασμούς.
+      status: part
+      summary: Η προηγούμενη πολιτική πιάνει ήδη τους διαχειριστές του Microsoft 365. Firewall, NAS, servers και backup θέλουν το δικό τους MFA.
+      license: '**Microsoft Entra Private Access** (αυτόνομα ή μέσα στο Entra Suite), για MFA πριν από την πρόσβαση σε εσωτερικούς servers και κονσόλες.'
+      steps:
+      - Κάνε λίστα με κάθε σύστημα που έχει διαχειριστικό login.
+      - Για όσα συνδέονται με Entra ID, επιβεβαίωσε στα **Sign-in logs** ότι ζητείται MFA.
+      - Για τα υπόλοιπα, ενεργοποίησε το MFA του κατασκευαστή.
+      evidence: Η λίστα συστημάτων, με ένδειξη MFA ανά σύστημα.
+      sources:
+      - title: Require MFA for admins
+        path: entra/identity/conditional-access/policy-old-require-mfa-admin
+      - title: Άδειες Global Secure Access
+        path: entra/global-secure-access/overview-what-is-global-secure-access
+    - ask: MFA στην απομακρυσμένη πρόσβαση στο δίκτυο.
+      status: part
+      summary: Το VPN μπορεί να χρησιμοποιήσει το MFA του Entra ID, αν το υποστηρίζει ο εξοπλισμός σου.
+      license: '**Microsoft Entra Private Access** (αυτόνομα ή μέσα στο Entra Suite), στη θέση του VPN.'
+      steps:
+      - Δες στην τεκμηρίωση του VPN αν υποστηρίζει **SAML**. Αν ναι, σύνδεσέ το από το **Entra ID › Enterprise apps › New application**. Αυτή είναι η σύσταση της Microsoft.
+      - Αν υποστηρίζει μόνο RADIUS, χρησιμοποίησε το **NPS extension** σε Windows Server.
+      - Κλείσε το RDP που είναι ανοιχτό απευθείας στο Internet.
+      evidence: Ρύθμιση του VPN και μία σύνδεση με MFA στα logs.
+      sources:
+      - title: VPN, RADIUS και Entra ID
+        path: entra/architecture/auth-radius
+      - title: Άδειες Global Secure Access
+        path: entra/global-secure-access/overview-what-is-global-secure-access
+    - ask: 'Παλιές εφαρμογές χωρίς MFA: αντισταθμιστικά μέτρα και σχέδιο αντικατάστασης.'
+      status: part
+      summary: Μπλοκάρεις τα παλιά πρωτόκολλα στο Microsoft 365. Για τις δικές σου παλιές εφαρμογές χρειάζονται VPN με MFA, περιορισμός IP και σχέδιο.
+      license: '**Microsoft Entra Private Access** (αυτόνομα ή μέσα στο Entra Suite), για MFA μπροστά από την παλιά εφαρμογή.'
+      steps:
+      - Άνοιξε το **entra.microsoft.com** και πήγαινε **Entra ID › Monitoring & health › Sign-in logs**. Φίλτραρε με **Client App** για να δεις ποιος χρησιμοποιεί ακόμη legacy authentication.
+      - Άνοιξε το **entra.microsoft.com** και πήγαινε **Entra ID › Conditional Access › Policies › New policy**.
+      - Βάλε **All users** και **All resources**. Στο **Users › Exclude** βάλε τους δύο λογαριασμούς έκτακτης ανάγκης.
+      - Στο **Conditions › Client apps** τσέκαρε μόνο **Exchange ActiveSync clients** και **Other clients**. Στο **Grant** διάλεξε **Block access**.
+      - 'Βάλε **Enable policy: Report-only** και πάτησε **Create**. Αφού δεις στα sign-in logs ότι δεν μπλοκάρεται κανείς άδικα, γύρισέ το σε **On**.'
+      evidence: Η πολιτική και λίστα παλιών εφαρμογών με αντισταθμιστικό μέτρο και ημερομηνία αντικατάστασης.
+      sources:
+      - title: Block legacy authentication
+        path: entra/identity/conditional-access/policy-block-legacy-authentication
+      - title: Άδειες Global Secure Access
+        path: entra/global-secure-access/overview-what-is-global-secure-access
+    - ask: Για διαχειριστές και κρίσιμες υπηρεσίες cloud, προτίμηση σε phishing-resistant MFA όπου υπάρχει, π.χ. FIDO2.
+      status: full
+      summary: Τα passkeys δεν θέλουν επιπλέον άδεια. Μπαίνουν σε κλειδί ασφαλείας ή στο Microsoft Authenticator.
+      steps:
+      - Άνοιξε το **entra.microsoft.com** και πήγαινε **Entra ID › Authentication methods › Policies › Passkey (FIDO2)**. Ενεργοποίησέ το για τους διαχειριστές.
+      - Ζήτησε από κάθε διαχειριστή να καταχωρίσει passkey στο **aka.ms/mysecurityinfo**. Προχώρα μόνο όταν το έχουν κάνει όλοι, αλλιώς θα κλειδωθούν έξω.
+      - Άνοιξε το **entra.microsoft.com** και πήγαινε **Entra ID › Conditional Access › Policies › New policy**.
+      - Στο **Users › Include › Directory roles** διάλεξε τους διαχειριστικούς ρόλους. Στο **Users › Exclude** βάλε τους δύο λογαριασμούς έκτακτης ανάγκης.
+      - Στο **Target resources** διάλεξε **All resources** και στο **Grant** **Require authentication strength › Phishing-resistant MFA**.
+      - 'Βάλε **Enable policy: Report-only** και πάτησε **Create**. Αφού δεις στα sign-in logs ότι δεν μπλοκάρεται κανείς άδικα, γύρισέ το σε **On**.'
+      evidence: Η πολιτική και η αναφορά User registration details.
+      warning: Τα φυσικά κλειδιά FIDO2 αγοράζονται ξεχωριστά. Υπολόγισε δύο ανά διαχειριστή, για να υπάρχει εφεδρικό.
+      sources:
+      - title: Enable passkeys
+        path: entra/identity/authentication/how-to-authentication-passkeys-fido2
+      - title: Phishing-resistant MFA for admins
+        path: entra/identity/conditional-access/policy-admin-phish-resistant-mfa
+    table:
+      included: MFA και passkeys για ό,τι συνδέεται με το Entra ID
+      addon: '**Entra Private Access** για εσωτερικές εφαρμογές και στη θέση του VPN'
+      servers: '**Entra Private Access** για MFA πριν από RDP και κονσόλες.'
+      missing: Λείπει το MFA σε ό,τι έχει δικό του login, π.χ. firewall, NAS, servers.
+  tools:
+  - page: /politikes-conditional-access
+    title: Πολιτικές Conditional Access
+    desc: Φτιάχνει έτοιμες πολιτικές για εισαγωγή
+  - page: /poios-xtypaei-tin-porta-sou
+    title: Ποιος χτυπάει την πόρτα σου;
+    desc: Διαβάζει τα sign-in logs σου
+  - page: /poia-adeia-microsoft-365
+    title: Ποια άδεια Microsoft 365 χρειάζομαι
+    desc: Αν σου λείπει κάτι από το P2
+- number: 6
+  title: Ασφάλεια δικτύων
+  requirements:
+  - code: '6.1'
+    title: Προστασία του δικτύου
+    intro: Το δίκτυο είναι το σημείο όπου το Business Premium βοηθά λιγότερο. Εδώ δουλεύουν το firewall, τα switches και τα access points σου.
+    kya:
+    - 19.β
+    - 19.ε
+    - 19.στ
+    - 19.ζ
+    - 19.θ
+    nis2:
+    - 21.2.ζ
+    iso:
+    - A.8.20
+    - A.8.21
+    - A.8.22
+    gdpr:
+    - 32.1.β
+    items:
+    - ask: Διάγραμμα δικτύου με συστήματα, IP, ροές, τρίτους και cloud.
+      status: 'no'
+      summary: Δεν παράγεται αυτόματα. Το σχεδιάζεις εσύ ή ο συνεργάτης δικτύου.
+      license: Καμία άδεια Microsoft δεν το καλύπτει. Το **Microsoft Defender Suite for Business Premium** δείχνει τις συσκευές του δικτύου, αλλά δεν σχεδιάζει διάγραμμα.
+      steps:
+      - Ξεκίνα από το μητρώο αγαθών και βάλε κάθε συσκευή στο δίκτυο όπου ανήκει.
+      - 'Σημείωσε με βέλη ποιος μπαίνει από έξω: VPN, συνεργάτες, πάροχοι.'
+      - Γράψε ημερομηνία πάνω στο διάγραμμα και ενημέρωσέ το σε κάθε αλλαγή.
+      evidence: Το διάγραμμα με ημερομηνία.
+      warning: Το διάγραμμα είναι χάρτης και για τον επιτιθέμενο. Κράτησέ το με σήμανση Εμπιστευτικό.
+      sources:
+      - title: Defender Suite για Business Premium
+        path: microsoft-365/admin/security-and-compliance/add-defender-suite-business-premium
+    - ask: Firewall στην περίμετρο που απορρίπτει ό,τι δεν επιτρέπεται ρητά. Η διαχείρισή του κλειστή από το Internet.
+      status: 'no'
+      summary: Είναι δουλειά του δικού σου firewall. Το Business Premium δεν έχει firewall δικτύου.
+      license: Καμία άδεια Microsoft 365 δεν το καλύπτει. Θέλει συσκευή firewall.
+      steps:
+      - Άλλαξε τον προεπιλεγμένο κωδικό διαχείρισης του firewall σε μοναδικό και ισχυρό, αν δεν έχει γίνει.
+      - Έλεγξε ότι ο τελευταίος κανόνας, και προς τις δύο κατευθύνσεις, είναι απόρριψη.
+      - Κλείσε τη διαχείριση από το WAN. Αν υπάρχει τεκμηριωμένη ανάγκη, άνοιξέ τη μόνο από συγκεκριμένη IP, με MFA και ισχυρό κωδικό.
+      - Διάγραψε κανόνες που δεν έχουν υπεύθυνο ή σκοπό.
+      evidence: Εξαγωγή των κανόνων και των ρυθμίσεων διαχείρισης.
+    - ask: Χωριστά δίκτυα (VLANs) για χρήστες, servers, διαχείριση, IoT και παραγωγή, με φιλτράρισμα μεταξύ τους. DMZ για ό,τι βλέπει Internet.
+      status: 'no'
+      summary: Γίνεται στα switches και στο firewall.
+      license: Καμία άδεια Microsoft δεν το καλύπτει. Για επίβλεψη δικτύου παραγωγής υπάρχει το **Microsoft Defender for IoT**, με άδεια ανά εγκατάσταση.
+      steps:
+      - 'Ξεκίνα με τέσσερα VLAN: χρήστες, servers, διαχείριση, IoT ή παραγωγή.'
+      - Άφησε ανοιχτές μόνο τις συνδέσεις που χρειάζονται και γράψε τον λόγο δίπλα σε κάθε κανόνα.
+      - Από το VLAN των χρηστών δεν πρέπει να ανοίγει η σελίδα διαχείρισης κανενός switch. Δοκίμασέ το.
+      evidence: Ρυθμίσεις VLAN και κανόνες μεταξύ τους.
+      warning: Σε δίκτυο παραγωγής μην αλλάξεις τίποτα χωρίς τον κατασκευαστή και παράθυρο συντήρησης.
+      sources:
+      - title: Άδειες Defender for IoT
+        path: defender-for-iot/license-overview
+    - ask: Firewall σε κάθε server και σταθμό εργασίας, για εισερχόμενα και εξερχόμενα.
+      status: part
+      summary: Το Defender for Business έχει έτοιμη πολιτική firewall για Windows υπολογιστές και το Intune για Mac. Οι servers ρυθμίζονται χωριστά.
+      license: 'Δεν χρειάζεσαι άδεια για το ίδιο το firewall: υπάρχει ήδη στον Windows Server και ρυθμίζεται με Group Policy.'
+      steps:
+      - Άνοιξε το **security.microsoft.com** και πήγαινε **Endpoints › Device configuration**.
+      - Στην ενότητα **Firewall** άνοιξε το **Firewall Windows default policy** και έλεγξε τα προφίλ **Domain**, **Public** και **Private**.
+      - Για εξαίρεση, πρόσθεσε κανόνα στο **Custom rules**, με διεύθυνση IP ή διαδρομή εφαρμογής.
+      - Για Mac, πήγαινε στο **intune.microsoft.com**, **Endpoint security › Firewall › Create policy** και διάλεξε **macOS**.
+      - Στους Windows Servers έλεγξε στο Group Policy ότι το Windows Defender Firewall είναι ανοιχτό και στα τρία προφίλ.
+      evidence: Η πολιτική και ο αριθμός των συσκευών όπου εφαρμόστηκε.
+      sources:
+      - title: Firewall στο Defender for Business
+        path: defender-business/mdb-firewall
+      - title: Device protection στο Business Premium
+        path: microsoft-365/admin/security-and-compliance/m365bp-devices-protection
+    - ask: Ανίχνευση εισβολών στο δίκτυο (IDS), εμπορική ή ανοιχτού κώδικα. Αν είσαι μικρή επιχείρηση, εξέτασε αντί γι' αυτό υπηρεσία MDR.
+      status: part
+      summary: Το Defender for Business ανιχνεύει ύποπτη συμπεριφορά στις συσκευές, όχι στο δίκτυο. Η 24ωρη παρακολούθηση είναι χωριστή υπηρεσία.
+      license: Για IDS δεν υπάρχει άδεια Microsoft 365. Για MDR υπάρχει το **Microsoft Defender Experts MDR**, που ζητά ανώτερα προϊόντα Defender. Ρώτησε τη Microsoft αν διατίθεται στο μέγεθός σου, αλλιώς πήγαινε σε πάροχο MDR. Για δίκτυο παραγωγής, **Microsoft Defender for IoT**.
+      steps:
+      - Ενεργοποίησε το IPS του firewall σου, αν το έχεις στην άδεια.
+      - Έλεγξε στο **security.microsoft.com › Assets › Devices** ότι όλοι οι υπολογιστές στέλνουν δεδομένα.
+      - Αν δεν υπάρχει άνθρωπος να βλέπει τα alerts νύχτες και Σαββατοκύριακα, ζήτησε προσφορά για MDR.
+      evidence: Ρυθμίσεις IPS, λίστα συσκευών, σύμβαση MDR αν υπάρχει.
+      sources:
+      - title: Defender for Business
+        path: defender-business/mdb-overview
+      - title: Defender Suite για Business Premium
+        path: microsoft-365/admin/security-and-compliance/add-defender-suite-business-premium
+      - title: Defender Experts MDR
+        path: defender-xdr/defender-experts/defender-experts-mdr-prerequisites
+      - title: Άδειες Defender for IoT
+        path: defender-for-iot/license-overview
+    - ask: 'Wi-Fi: WPA2-Enterprise ή WPA3, χωριστό δίκτυο επισκεπτών, όνομα που δεν προδίδει τον κατασκευαστή.'
+      status: part
+      summary: Το Intune στέλνει το προφίλ Wi-Fi στις συσκευές, ώστε κανείς να μη γνωρίζει τον κωδικό. Τα access points τα ρυθμίζεις εσύ.
+      license: '**Microsoft Cloud PKI** (αυτόνομα ή μέσα στο Intune Suite) για τα πιστοποιητικά. Ο RADIUS server και τα access points δεν περιλαμβάνονται.'
+      steps:
+      - Στα access points άλλαξε κωδικό διαχείρισης και όνομα δικτύου, και βάλε WPA2-Enterprise ή WPA3.
+      - Φτιάξε δίκτυο επισκεπτών χωρίς πρόσβαση στο εσωτερικό και άλλαζε τον κωδικό του τακτικά.
+      - Άνοιξε το **intune.microsoft.com**, πήγαινε **Devices › Configuration › Create › New policy › Templates › Wi-Fi** και στείλε το εταιρικό δίκτυο στις συσκευές.
+      - Άλλαξε τον κωδικό επισκεπτών και μετά από εκδήλωση ή φιλοξενία τρίτων.
+      evidence: Ρυθμίσεις access points και το προφίλ Wi-Fi.
+      warning: Το WPA2-Enterprise χρειάζεται RADIUS server. Δεν περιλαμβάνεται στο Business Premium.
+      sources:
+      - title: Wi-Fi profiles
+        path: intune/device-configuration/templates/configure-wifi
+      - title: Intune add-ons
+        path: intune/fundamentals/add-ons
+    - ask: VPN από μη αξιόπιστα δίκτυα και DNS που μπλοκάρει κακόβουλες διευθύνσεις.
+      status: part
+      summary: Το network protection του Defender κόβει κακόβουλες διευθύνσεις στα Windows, όπου κι αν βρίσκεται η συσκευή. Το VPN και το DNS του γραφείου είναι δικά σου.
+      license: '**Microsoft Entra Private Access** (αυτόνομα ή μέσα στο Entra Suite) στη θέση του VPN και **Microsoft Entra Internet Access** για φιλτράρισμα της κίνησης.'
+      steps:
+      - Άνοιξε το **security.microsoft.com**, πήγαινε **Endpoints › Device configuration**, άνοιξε την πολιτική **Next-generation protection** και έλεγξε ότι το **Turn on network protection** είναι σε **Block mode**.
+      - Στο router βάλε DNS με φίλτρο κακόβουλων domains, ώστε να καλύπτονται εκτυπωτές, κάμερες και κινητά.
+      - Σύνδεσε το VPN με το MFA του Entra ID, όπως στην απαίτηση 5.3.
+      - Γράψε στην πολιτική ότι από δημόσιο Wi-Fi δεν γίνεται διαχείριση συστημάτων ούτε δουλειά με ευαίσθητα δεδομένα.
+      evidence: Η πολιτική, οι ρυθμίσεις DNS και VPN.
+      sources:
+      - title: Next-generation protection
+        path: defender-business/mdb-next-generation-protection
+      - title: Άδειες Global Secure Access
+        path: entra/global-secure-access/overview-what-is-global-secure-access
+    table:
+      included: Firewall και network protection στις συσκευές, προφίλ Wi-Fi από το Intune
+      addon: '**Entra Suite** για VPN και φιλτράρισμα, **Cloud PKI** για πιστοποιητικά Wi-Fi'
+      servers: Windows Firewall με Group Policy, χωρίς άλλη άδεια.
+      missing: Λείπουν firewall περιμέτρου, VLANs και access points. Είναι εξοπλισμός, όχι άδεια.
+- number: 7
+  title: Προστασία από κακόβουλο λογισμικό
+  requirements:
+  - code: '7.1'
+    title: Προστασία από κακόβουλο λογισμικό
+    intro: Σε κάθε υπολογιστή, κάθε server, με έναν κεντρικό πίνακα.
+    kya:
+    - 20.α
+    nis2:
+    - 21.2.ζ
+    iso:
+    - A.8.7
+    gdpr:
+    - 32.1.β
+    items:
+    - ask: Antivirus σε όλους τους servers και υπολογιστές, με κεντρική διαχείριση. Εξέτασε αναβάθμιση σε EDR ή MDR.
+      status: part
+      summary: Το Defender for Business περιλαμβάνεται, με EDR, για Windows, macOS, iOS και Android. Οι servers μένουν έξω.
+      license: Για τους servers, **Microsoft Defender for Business servers**, μία άδεια ανά server, έως 60. Για περισσότερους, ή αν όλοι οι χρήστες πάρουν Defender Suite, **Microsoft Defender for Servers** ή **Microsoft Defender for Endpoint for servers**.
+      steps:
+      - Άνοιξε το **security.microsoft.com** και πήγαινε **Assets › Devices**. Την πρώτη φορά ανοίγει ο οδηγός εγκατάστασης.
+      - Στο βήμα για τις Windows συσκευές διάλεξε **All devices enrolled**, ώστε κάθε νέα συσκευή του Intune να προστατεύεται αυτόματα.
+      - Για τους servers, άνοιξε το **admin.microsoft.com**, πήγαινε **Billing › Purchase services** και αγόρασε το **Microsoft Defender for Business servers**, μία άδεια για κάθε Windows ή Linux server. Δεν την αναθέτεις σε χρήστη ή συσκευή.
+      - Για Mac και servers, πήγαινε **Settings › Endpoints › Onboarding** και ακολούθησε τις οδηγίες ανά λειτουργικό.
+      - Σύγκρινε τη λίστα με το μητρώο αγαθών. Ό,τι λείπει, είναι απροστάτευτο.
+      evidence: Λίστα συσκευών ανά λειτουργικό, σε αντιστοίχιση με το μητρώο. Το Εγχειρίδιο ζητά απόδειξη για κάθε κατηγορία.
+      warning: 'Καμία άδεια χρήστη δεν καλύπτει τους servers. Μην τους ξεχάσεις: εκεί είναι τα δεδομένα. Πριν αγοράσεις, δες την [προειδοποίηση για το Defender Suite](#miktes-adeies).'
+      sources:
+      - title: Set up Defender for Business
+        path: defender-business/mdb-setup-configuration
+      - title: Defender for Business FAQ
+        path: defender-business/mdb-faq
+      - title: Αγορά Defender for Business servers
+        path: defender-business/get-defender-business
+      - title: Άδειες για servers
+        path: defender-endpoint/onboard-server
+    - ask: Αυτόματη ενημέρωση υπογραφών κάθε μέρα, περιοδικές σαρώσεις και σάρωση σε πραγματικό χρόνο για αρχεία από έξω.
+      status: full
+      summary: Στις συσκευές με Defender for Business, οι ενημερώσεις ελέγχονται κάθε τέσσερις ώρες από προεπιλογή και η σάρωση σε πραγματικό χρόνο είναι ανοιχτή. Ορίζεις μόνο πότε τρέχει η εβδομαδιαία σάρωση.
+      steps:
+      - Άνοιξε το **security.microsoft.com**, πήγαινε **Endpoints › Device configuration** και άνοιξε την πολιτική **Next-generation protection**.
+      - Έλεγξε ότι η προστασία πραγματικού χρόνου είναι ανοιχτή.
+      - Στο **Scheduled scan type** άφησε **Quickscan**, που συνιστά η Microsoft, και διάλεξε ημέρα και ώρα που οι υπολογιστές είναι ανοιχτοί.
+      evidence: Η πολιτική και το ιστορικό σαρώσεων από δείγμα συσκευών.
+      sources:
+      - title: Next-generation protection
+        path: defender-business/mdb-next-generation-protection
+    table:
+      included: Defender for Business με EDR σε Windows, macOS, iOS και Android
+      addon: '**Υπολογιστές και κινητά:** δεν χρειάζεται.'
+      servers: '**Defender for Business servers**, μία άδεια ανά server, έως 60. Αν όλοι οι χρήστες πάρουν Defender Suite, [αλλάζει και αυτή](#miktes-adeies).'
+      missing: Λείπουν οι servers. Οι υπολογιστές και τα κινητά καλύπτονται.
+  - code: '7.2'
+    title: Έλεγχος εκτέλεσης εφαρμογών
+    intro: Αντί να κυνηγάς το κακό, επιτρέπεις μόνο το γνωστό.
+    kya:
+    - 20.β
+    nis2:
+    - 21.2.ζ
+    iso:
+    - A.8.7
+    - A.8.19
+    gdpr:
+    - 32.1.β
+    items:
+    - ask: Έλεγχος εκτέλεσης σε όλους τους servers και υπολογιστές, με ορισμένους τύπους αρχείων (.exe, .com, .dll, .ps1, .bat, .cmd, drivers). Ο απλός χρήστης να μην μπορεί να τον κλείσει.
+      status: part
+      summary: 'Το App Control for Business ρυθμίζεται από το Intune για Windows υπολογιστές. Θέλει υπομονή: πρώτα παρακολούθηση, μετά αποκλεισμός. Οι servers ρυθμίζονται χωριστά.'
+      license: Δεν χρειάζεσαι άλλη άδεια. Το App Control υπάρχει ήδη στα Windows και στον Windows Server, και στους servers εφαρμόζεται με PowerShell ή Group Policy.
+      steps:
+      - Άνοιξε το **intune.microsoft.com** και πήγαινε **Endpoint security › App Control for Business**.
+      - Στην καρτέλα **Managed installer** πάτησε **Create**, ώστε να θεωρείται έμπιστο ό,τι εγκαθιστά το Intune.
+      - Φτιάξε πολιτική με **Built-in controls** σε **Audit only**. Διάλεξε να εμπιστεύεται εφαρμογές με καλή φήμη και όσες έρχονται από managed installers.
+      - Κάνε assign πρώτα σε λίγες δοκιμαστικές συσκευές και μετά σε όλες.
+      - Άφησέ τη σε Audit μερικές εβδομάδες. Δες τι θα μπλόκαρε και μόνο τότε πέρασέ τη σε επιβολή.
+      evidence: Η πολιτική, τα audit events και η ημερομηνία επιβολής.
+      warning: Αν πας κατευθείαν σε αποκλεισμό, θα σταματήσει κάποιο λογιστικό ή πρόγραμμα παραγωγής. Σε υπολογιστές γραμμής παραγωγής δούλεψε χωριστά.
+      sources:
+      - title: App Control for Business
+        path: intune/device-configuration/endpoint-security/manage-app-control
+      - title: 'App Control: εκδόσεις και άδειες'
+        path: windows/security/application-security/application-control/app-control-for-business/appcontrol
+    - ask: 'Αν δεν έχεις ομάδα ασφάλειας, τα ενσωματωμένα εργαλεία χωρίς κόστος: App Control ή AppLocker, Smart App Control στα Windows 11, Gatekeeper στα Mac.'
+      status: part
+      summary: Το Gatekeeper ελέγχεται από το Intune ως όρος συμμόρφωσης. Το Smart App Control είναι για μη διαχειριζόμενα Windows 11.
+      license: Δεν χρειάζεσαι άλλη άδεια.
+      steps:
+      - Άνοιξε το **intune.microsoft.com**, πήγαινε **Devices › Compliance › Create policy** και διάλεξε **macOS**.
+      - 'Στην ασφάλεια συσκευής όρισε από πού επιτρέπονται εφαρμογές: Mac App Store και αναγνωρισμένοι developers.'
+      - Σε Windows 11 χωρίς διαχείριση, δες την κατάσταση στο **Windows Security › App & browser control › Smart App Control**.
+      evidence: Η πολιτική συμμόρφωσης και δείγμα συσκευής.
+      warning: Το Smart App Control κλείνει μόνο του σε συσκευές που διαχειρίζεται η επιχείρηση. Εκεί χρησιμοποίησε App Control.
+      sources:
+      - title: Create a compliance policy
+        path: intune/device-security/compliance/create-policy
+      - title: 'App Control: εκδόσεις και άδειες'
+        path: windows/security/application-security/application-control/app-control-for-business/appcontrol
+    table:
+      included: App Control for Business μέσω Intune στους υπολογιστές με Windows
+      addon: '**Υπολογιστές:** δεν χρειάζεται.'
+      servers: App Control με PowerShell ή Group Policy, χωρίς άλλη άδεια.
+      missing: Στους servers το ρυθμίζεις χωριστά, όχι από το Intune.
+  - code: '7.3'
+    title: Προστασία email και περιήγησης
+    intro: Το email είναι η πιο συνηθισμένη πόρτα. Εδώ το Business Premium έχει τα περισσότερα έτοιμα.
+    kya:
+    - 20.γ
+    - 20.δ
+    - 20.ε
+    nis2:
+    - 21.2.ζ
+    iso:
+    - A.8.7
+    - A.8.23
+    gdpr:
+    - 32.1.β
+    items:
+    - ask: Φίλτρα για γνωστά κακόβουλα email, αποκλεισμός ύποπτων IP και περιορισμός τύπων συνημμένων.
+      status: full
+      summary: Οι preset policies του Defender for Office 365 ενεργοποιούν μαζί anti-phishing, Safe Links, Safe Attachments και φίλτρο συνημμένων.
+      steps:
+      - Άνοιξε το **security.microsoft.com** και πήγαινε **Email & collaboration › Policies & rules › Threat policies › Preset Security Policies**.
+      - Ενεργοποίησε το **Standard protection** για όλους τους παραλήπτες.
+      - Ενεργοποίησε το **Strict protection** για διοίκηση, λογιστήριο και διαχειριστές.
+      - 'Στο impersonation protection πρόσθεσε τα πρόσωπα που θα μιμούνταν ένας απατεώνας: ιδιοκτήτη, οικονομικό υπεύθυνο, βασικούς προμηθευτές.'
+      - Για αποκλεισμό IP που στέλνει κακόβουλα email, πήγαινε **Threat policies › Anti-spam › Connection filter policy (Default)** και γράψε την IP στο **Always block messages from the following IP addresses or address range**. Τις ίδιες IP βάλε και στο firewall σου.
+      evidence: Οι ενεργές πολιτικές και η αναφορά φίλτρων email.
+      warning: Τις πρώτες ημέρες κοίτα την καραντίνα καθημερινά, για νόμιμα email που κόπηκαν.
+      sources:
+      - title: Preset security policies
+        path: defender-office-365/preset-security-policies
+      - title: Anti-malware protection
+        path: defender-office-365/anti-malware-protection-about
+      - title: Connection filtering
+        path: defender-office-365/connection-filter-policies-configure
+    - ask: SPF και DKIM για το domain σου, και DMARC σε reject.
+      status: full
+      summary: Τα SPF και DMARC μπαίνουν στο DNS. Το DKIM ενεργοποιείται στο Defender. Το reject έρχεται τελευταίο.
+      steps:
+      - Κράτησε μία εγγραφή SPF, με όλους όσους στέλνουν email για σένα, και το πολύ 10 DNS lookups.
+      - Άνοιξε το **security.microsoft.com**, πήγαινε **Threat policies › Email authentication settings › DKIM**, διάλεξε το domain και βάλε στο DNS τα δύο CNAME που σου δίνει. Μετά ενεργοποίησέ το.
+      - Βάλε DMARC με **p=none** και διάβαζε τις αναφορές για μερικές εβδομάδες.
+      - Διόρθωσε όσους στέλνουν χωρίς SPF ή DKIM, π.χ. newsletter και ERP.
+      - Πήγαινε σε **p=quarantine** και, όταν όλα είναι καθαρά, σε **p=reject**.
+      evidence: Οι εγγραφές DNS και το αποτέλεσμα του ελέγχου domain.
+      warning: Αν πας αμέσως σε reject, θα χαθούν δικά σου τιμολόγια και ενημερωτικά.
+      sources:
+      - title: DKIM
+        path: defender-office-365/email-authentication-dkim-configure
+      - title: DMARC
+        path: defender-office-365/email-authentication-dmarc-configure
+      - title: SPF
+        path: defender-office-365/email-authentication-spf-configure
+    - ask: Κρυπτογραφημένη μεταφορά email (STARTTLS).
+      status: full
+      summary: Το Exchange Online προσπαθεί πάντα πρώτα με TLS. Αν ο παραλήπτης δεν το υποστηρίζει, το email φεύγει χωρίς.
+      steps:
+      - Δεν χρειάζεται ενέργεια για τη βασική λειτουργία.
+      - Για συνεργάτη με ευαίσθητα δεδομένα, φτιάξε στο **admin.exchange.microsoft.com › Mail flow › Connectors** σύνδεσμο που απαιτεί TLS.
+      evidence: Η ρύθμιση του connector, όπου υπάρχει.
+      sources:
+      - title: TLS στο Exchange Online
+        path: purview/exchange-online-uses-tls-to-secure-email-connections
+    - ask: Εξέτασε μεταφορά του email σε αξιόπιστο cloud, αν δεν έχεις ανθρώπους να συντηρούν δικό σου server.
+      status: full
+      summary: Με το Business Premium το email βρίσκεται ήδη στο Exchange Online.
+      steps:
+      - Έλεγξε στο DNS ότι η εγγραφή MX δείχνει στο Exchange Online ή στο φίλτρο email που χρησιμοποιείς.
+      - Αν μένει παλιός mail server, γράψε ημερομηνία απόσυρσης και κλείσε την πρόσβασή του από το Internet.
+      evidence: Η εγγραφή MX και η ημερομηνία απόσυρσης του παλιού server.
+    - ask: Ορατή σήμανση στα εξωτερικά email. Εξέτασε και κουμπί αναφοράς phishing.
+      status: full
+      summary: Το Outlook δείχνει ετικέτα External και έχει ενσωματωμένο κουμπί Report.
+      steps:
+      - Σβήσε πρώτα τυχόν κανόνες που γράφουν [EXTERNAL] στο θέμα.
+      - Σύνδεσε το Exchange Online PowerShell και τρέξε **Set-ExternalInOutlook -Enabled $true**.
+      - Άνοιξε το **security.microsoft.com**, πήγαινε **Settings › Email & collaboration › User reported settings**, ενεργοποίησε το **Monitor reported messages in Outlook** και διάλεξε το ενσωματωμένο κουμπί **Report**.
+      - Όρισε ποιος διαβάζει τις αναφορές και δείξε στο προσωπικό το κουμπί.
+      evidence: Screenshot ενός εξωτερικού email και οι αναφορές χρηστών του μήνα.
+      sources:
+      - title: User reported settings
+        path: defender-office-365/submissions-user-reported-messages-custom-mailbox
+    - ask: Φιλτράρισμα ιστοσελίδων ανά κατηγορία και διεύθυνση.
+      status: full
+      summary: Το web content filtering περιλαμβάνεται. Μπορείς να προσθέσεις και δικές σου διευθύνσεις προς αποκλεισμό.
+      steps:
+      - Άνοιξε το **security.microsoft.com** και πήγαινε **Settings › Endpoints › Rules › Web content filtering › Add policy**.
+      - Διάλεξε κατηγορίες, π.χ. παράνομο περιεχόμενο και κατέβασμα πειρατικού λογισμικού. Μην μπλοκάρεις το **Uncategorized**.
+      - Για συγκεκριμένες διευθύνσεις, πήγαινε **Settings › Endpoints › Indicators › IP addresses or URLs/Domains › Add item**.
+      - Έλεγξε ότι το network protection είναι σε Block mode, για να δουλεύει και σε Chrome και Firefox.
+      evidence: Η πολιτική και η αναφορά Web protection.
+      warning: Στο Defender for Business υπάρχει μία πολιτική για όλους τους χρήστες.
+      sources:
+      - title: Web content filtering
+        path: defender-business/mdb-web-content-filtering
+      - title: Indicators για IP και URL
+        path: defender-endpoint/indicator-ip-domain
+    - ask: Μόνο πρόσφατες και υποστηριζόμενες εκδόσεις browsers και email clients, με extensions μόνο για τις ανάγκες της δουλειάς.
+      status: full
+      summary: Το Intune επιτρέπει μόνο τα extensions που έχεις εγκρίνει, σε Edge και Chrome.
+      steps:
+      - Άνοιξε το **intune.microsoft.com** και πήγαινε **Devices › Configuration › Create › New policy**, με **Windows 10 and later** και **Settings catalog**.
+      - Πάτησε **Add settings** και ψάξε **Control which extensions cannot be installed**. Βάλε ως τιμή έναν αστερίσκο (`*`), που σημαίνει όλα.
+      - Στο **Allow specific extensions to be installed** γράψε τα ID όσων εγκρίνεις.
+      - Κάνε το ίδιο στην κατηγορία του Google Chrome, αν τον χρησιμοποιείτε. Κάνε assign πρώτα σε λίγες δοκιμαστικές συσκευές και μετά σε όλες.
+      evidence: Η πολιτική και η λίστα εγκεκριμένων extensions.
+      warning: Όσα extensions υπάρχουν ήδη απενεργοποιούνται. Αν ο password manager σας είναι extension, βάλε τον πρώτα στη λίστα.
+      sources:
+      - title: Edge extensions
+        path: deployedge/microsoft-edge-manage-extensions-policies
+    table:
+      included: Defender for Office 365 Plan 1 και web content filtering
+      addon: Δεν χρειάζεται.
+  tools:
+  - page: /elegxos-domain
+    title: Έλεγχος domain
+    desc: SPF, DKIM και DMARC
+  - page: /apokodikopoiisi-asr-rules
+    title: Αποκωδικοποιητής ASR rules
+    desc: Ποιοι κανόνες σε προστατεύουν
+  - page: /katalogos-eak-defender
+    title: Κατάλογος ΕΑΚ στο Defender
+    desc: Κακόβουλοι ιστότοποι σε CSV για import
+  - page: /giati-pige-sta-junk
+    title: Γιατί πήγε στα Junk;
+    desc: Διαβάζει τα headers ενός email
+- number: 8
+  title: Εκπαίδευση και ευαισθητοποίηση σε θέματα κυβερνοασφάλειας
+  requirements:
+  - code: '8.1'
+    title: Εκπαίδευση και ευαισθητοποίηση
+    intro: Όλοι, και η διοίκηση. Λίγο και συχνά.
+    kya:
+    - 21.α
+    - 21.β
+    - 21.γ
+    nis2:
+    - '20.2'
+    - 21.2.ζ
+    iso:
+    - A.6.3
+    - A.6.8
+    gdpr:
+    - '32.4'
+    items:
+    - ask: 'Εκπαίδευση όλων και της διοίκησης στην πρόσληψη και κάθε χρόνο: αναφορά περιστατικού, phishing και BEC, deepfakes, AI, κωδικοί, MFA, ασφαλής πλοήγηση, backup, κινητά, ενημερώσεις, οικιακό δίκτυο.'
+      status: 'no'
+      summary: Το Business Premium δεν έχει πλατφόρμα εκπαίδευσης. Χωρίς άλλη άδεια, μια σύντομη παρουσίαση με δικά σας παραδείγματα αρκεί για αρχή.
+      license: '**Microsoft Defender Suite for Business Premium**. Το Defender for Office 365 Plan 2 που περιέχει έχει έτοιμα μαθήματα και training campaigns. Έλεγξε ποια θέματα της λίστας καλύπτουν και σε ποια γλώσσα.'
+      steps:
+      - Ετοίμασε 30 λεπτά με τρία αληθινά phishing που έφτασαν στην εταιρεία, χωρίς ονόματα, και πέρασε από όλα τα θέματα της λίστας.
+      - 'Δείξε τι κάνει κανείς όταν πατήσει λάθος: σε ποιον τηλεφωνεί και ότι δεν θα τιμωρηθεί επειδή το είπε.'
+      - Κάνε το με κάθε πρόσληψη και μία φορά τον χρόνο με όλους, και με τη διοίκηση. Στο ενδιάμεσο στέλνε σύντομες υπενθυμίσεις.
+      - Κράτησε υλικό, ημερομηνία και υπογραφές.
+      evidence: Το υλικό και η λίστα παρουσίας.
+      sources:
+      - title: Defender Suite για Business Premium
+        path: microsoft-365/admin/security-and-compliance/add-defender-suite-business-premium
+      - title: Training campaigns
+        path: defender-office-365/attack-simulation-training-training-campaigns
+    - ask: Εξέτασε προσομοιώσεις phishing τουλάχιστον δύο φορές τον χρόνο, με δυσκολία που ανεβαίνει.
+      status: 'no'
+      summary: Το Business Premium δεν έχει προσομοιώσεις phishing.
+      license: '**Microsoft Defender Suite for Business Premium**. Περιλαμβάνει το Attack simulation training, με άδεια για κάθε χρήστη που θα δοκιμαστεί.'
+      steps:
+      - Αν πάρεις την πρόσθετη άδεια, η προσομοίωση στήνεται στο **security.microsoft.com › Email & collaboration › Attack simulation training**.
+      - Αλλιώς, κάνε στην ομάδα ένα κουίζ με παραδείγματα και συζήτησε τα λάθη.
+      evidence: Ημερομηνίες και αποτελέσματα προσομοιώσεων.
+      warning: Μην ανακοινώσεις ονόματα όσων πάτησαν. Την επόμενη φορά δεν θα το πει κανείς.
+      sources:
+      - title: Defender Suite για Business Premium
+        path: microsoft-365/admin/security-and-compliance/add-defender-suite-business-premium
+      - title: Attack simulation training
+        path: defender-office-365/attack-simulation-training-get-started
+    - ask: 'Μετρήσεις: συμμετοχή, χρόνος μέχρι την αναφορά, πλήθος αναφορών.'
+      status: part
+      summary: Οι αναφορές από το κουμπί Report μετριούνται στο Defender. Τη συμμετοχή την κρατάς εσύ.
+      license: '**Microsoft Defender Suite for Business Premium**, που μετρά συμμετοχή και αποτελέσματα στις προσομοιώσεις.'
+      steps:
+      - Άνοιξε το **security.microsoft.com** και πήγαινε **Email & collaboration › Submissions › User reported**.
+      - Μέτρησε κάθε τρίμηνο πόσες αναφορές ήρθαν και από πόσους ανθρώπους.
+      - Σύγκρινε με το προηγούμενο τρίμηνο. Περισσότερες αναφορές είναι καλό σημάδι.
+      evidence: Πίνακας ανά τρίμηνο.
+      sources:
+      - title: User reported messages
+        path: defender-office-365/submissions-user-reported-messages-custom-mailbox
+      - title: Defender Suite για Business Premium
+        path: microsoft-365/admin/security-and-compliance/add-defender-suite-business-premium
+    - ask: 'Εκπαίδευση ανά ρόλο: τεχνικό προσωπικό και όσοι εκτίθενται περισσότερο, π.χ. λογιστήριο.'
+      status: part
+      summary: Το Microsoft Learn έχει μαθήματα για Entra, Intune και Defender. Τον χρόνο του προσωπικού τον δίνεις εσύ.
+      license: Δεν χρειάζεσαι άδεια. Το Microsoft Learn είναι δωρεάν.
+      steps:
+      - Διάλεξε ένα learning path ανά άτομο και τρίμηνο.
+      - Αν έχεις εξωτερικό συνεργάτη, ζήτησε τις πιστοποιήσεις των ανθρώπων που δουλεύουν στο δικό σου σύστημα.
+      - 'Στο λογιστήριο κάνε χωριστή ενημέρωση για αλλαγή IBAN και εντολές πληρωμής με email. Κανόνας: επιβεβαίωση με τηλέφωνο σε γνωστό αριθμό.'
+      evidence: Βεβαιώσεις ολοκλήρωσης ή πιστοποιήσεις.
+      sources:
+      - title: Microsoft Learn training
+        path: training/
+    table:
+      included: Κουμπί Report και μέτρηση των αναφορών
+      addon: '**Defender Suite for Business Premium** για μαθήματα και προσομοιώσεις phishing'
+      missing: Λείπουν μαθήματα και προσομοιώσεις phishing.
+  tools:
+  - page: /tekmiriosi-ekpaideysis
+    title: Τεκμηρίωση εκπαίδευσης
+    desc: Είναι έτοιμη για έλεγχο;
+  - page: /kouiz-phishing
+    title: Κουίζ phishing
+    desc: Για την επόμενη συνάντηση της ομάδας
+- number: 9
+  title: Ασφάλεια εφοδιαστικής αλυσίδας
+  requirements:
+  - code: '9.1'
+    title: Προμηθευτές και πάροχοι
+    intro: Ο λογιστής, ο τεχνικός του ERP και η εταιρεία του site έχουν πρόσβαση στα δικά σου συστήματα.
+    kya:
+    - 12.1.α
+    - 12.1.β
+    - 12.1.γ
+    - 12.1.δ
+    nis2:
+    - 21.2.δ
+    - '21.3'
+    iso:
+    - A.5.19
+    - A.5.20
+    - A.5.21
+    - A.5.22
+    gdpr:
+    - '28.1'
+    - '28.2'
+    - '28.3'
+    items:
+    - ask: 'Μητρώο άμεσων προμηθευτών και παρόχων: επαφές, προϊόντα ή υπηρεσίες, έδρα. Αν γίνεται, και κρισιμότητα και ημερομηνίες συμβάσεων.'
+      status: 'no'
+      summary: Είναι δουλειά γραφείου. Ένα φύλλο με όσους αγγίζουν δεδομένα ή συστήματα αρκεί.
+      license: Καμία άδεια Microsoft δεν το καλύπτει.
+      steps:
+      - Πάρε από το λογιστήριο όλους όσους πληρώνεις για τεχνολογία, λογισμικό ή υπηρεσίες με πρόσβαση σε δεδομένα.
+      - 'Για τον καθένα γράψε: τι βλέπει, τι σταματά αν χαθεί, πότε λήγει η σύμβαση.'
+      - Σημείωσε ως κρίσιμους όσους θα σταματούσαν την επιχείρηση σε μία μέρα. Δες και αν εξαρτάσαι από έναν για πολλά.
+      evidence: Το μητρώο με ημερομηνία αναθεώρησης.
+    - ask: Επιλογή προμηθευτών και προϊόντων από αξιόπιστες πηγές, με έλεγχο πιστοποιήσεων, ιστορικού περιστατικών, πολιτικών, ενημερώσεων και υποστήριξης. Εξέτασε εναλλακτικούς για τις κρίσιμες λειτουργίες.
+      status: 'no'
+      summary: Είναι κρίση που κάνεις πριν υπογράψεις. Ένα σύντομο ερωτηματολόγιο βοηθά.
+      license: Καμία άδεια Microsoft δεν το καλύπτει.
+      steps:
+      - 'Στείλε το ίδιο ερωτηματολόγιο σε κάθε υποψήφιο: πιστοποιήσεις, περιστατικά, σχέδιο αντιμετώπισης, πόσο γρήγορα βγάζει διορθώσεις.'
+      - Κράτησε τις απαντήσεις και γράψε γιατί τον διάλεξες.
+      - Για ό,τι κρίσιμο εξαρτάται από έναν μόνο προμηθευτή, γράψε ποιος θα τον αντικαθιστούσε.
+      evidence: Τα ερωτηματολόγια και η αιτιολόγηση επιλογής.
+    - ask: 'Ελάχιστες απαιτήσεις και όροι στη σύμβαση: τι βλέπει ο ανάδοχος και πώς, MFA και καταγραφή, ειδοποίηση περιστατικών, δικαίωμα ελέγχου, λήξη. Σύμβαση κατά το άρθρο 28 του GDPR όπου υπάρχουν προσωπικά δεδομένα.'
+      status: 'no'
+      summary: Νομικό κείμενο, όχι ρύθμιση.
+      license: Καμία άδεια Microsoft δεν το καλύπτει.
+      steps:
+      - Ζήτησε από τον νομικό σου ένα παράρτημα ασφάλειας μίας σελίδας και βάλ' το σε κάθε νέα σύμβαση και ανανέωση.
+      - Γράψε συγκεκριμένο χρόνο ειδοποίησης για περιστατικό, σε ώρες.
+      - Όπου ο προμηθευτής επεξεργάζεται προσωπικά δεδομένα, ζήτησε σύμβαση κατά το άρθρο 28 του GDPR και λίστα υπεργολάβων.
+      - Από προμηθευτή κρίσιμου λογισμικού ζήτησε και SBOM, δηλαδή τη λίστα των συστατικών του.
+      - 'Γράψε τι γίνεται στη λήξη: κλείσιμο λογαριασμών, επιστροφή εξοπλισμού, ασφαλής διαγραφή, εμπιστευτικότητα.'
+      evidence: Υπογεγραμμένες συμβάσεις και παραρτήματα.
+    - ask: 'Πρόσβαση εξωτερικών μόνο όπου χρειάζεται: ατομικοί λογαριασμοί, MFA, χρονικό όριο, τακτικός έλεγχος.'
+      status: part
+      summary: Οι εξωτερικοί μπαίνουν ως guests, με υποχρεωτικό MFA. Η πρόσβασή τους δεν λήγει αυτόματα.
+      license: '**Microsoft Defender Suite for Business Premium** (Entra ID P2) ή **Microsoft Entra ID Governance**, για αυτόματη λήξη πρόσβασης.'
+      steps:
+      - Δώσε σε κάθε εξωτερικό δικό του guest λογαριασμό. Ποτέ έναν για όλη την εταιρεία του.
+      - Άνοιξε το **entra.microsoft.com** και πήγαινε **Entra ID › Conditional Access › Policies › New policy**. Στο **Users › Include** διάλεξε **All guest and external users**. Στο **Users › Exclude** βάλε τους δύο λογαριασμούς έκτακτης ανάγκης.
+      - Στο **Target resources** διάλεξε **All resources** και στο **Grant** **Require multifactor authentication**.
+      - 'Βάλε **Enable policy: Report-only** και πάτησε **Create**. Αφού δεις στα sign-in logs ότι δεν μπλοκάρεται κανείς άδικα, γύρισέ το σε **On**.'
+      - Άνοιξε το **entra.microsoft.com**, πήγαινε **Entra ID › External Identities › External collaboration settings** και περιόρισε ποιος προσκαλεί guests και τι βλέπουν.
+      - 'Κάθε έξι μήνες φίλτραρε τους χρήστες με **User type: Guest** και σβήσε όσους δεν χρειάζονται.'
+      evidence: Η πολιτική, η λίστα guests και οι ημερομηνίες ελέγχου.
+      sources:
+      - title: Require MFA for guests
+        path: entra/identity/conditional-access/policy-old-require-mfa-guest
+      - title: External collaboration settings
+        path: entra/external-id/external-collaboration-settings-configure
+      - title: Defender Suite για Business Premium
+        path: microsoft-365/admin/security-and-compliance/add-defender-suite-business-premium
+      - title: Άδειες Entra ID Governance
+        path: entra/id-governance/licensing-fundamentals
+    - ask: Στην ίδια λογική, έλεγχος στα δικαιώματα του συνεργάτη που διαχειρίζεται το Microsoft 365 σου.
+      status: full
+      summary: Βλέπεις ποιος συνεργάτης έχει διαχειριστικά δικαιώματα και τα αφαιρείς από το admin center.
+      steps:
+      - Άνοιξε το **admin.microsoft.com** και πήγαινε **Settings › Partner relationships**.
+      - Άνοιξε κάθε συνεργάτη και δες ρόλους και ημερομηνία λήξης.
+      - Όποιος έχει **Global Administrator** χωρίς λόγο, ζήτησέ του στενότερους ρόλους (GDAP). Όποιος δεν συνεργάζεται πια, αφαίρεσέ τον.
+      evidence: Screenshot της σελίδας και η αιτιολόγηση ανά ρόλο.
+      warning: Πριν αφαιρέσεις συνεργάτη, βεβαιώσου ότι έχεις δικό σου λογαριασμό Global Administrator που δουλεύει.
+      sources:
+      - title: Partner admin privileges
+        path: microsoft-365/commerce/review-partner-admin-privileges
+    table:
+      included: Guests με υποχρεωτικό MFA και έλεγχος των δικαιωμάτων του partner
+      addon: '**Defender Suite for Business Premium** (Entra ID P2) ή **Entra ID Governance** για αυτόματη λήξη πρόσβασης'
+      missing: Μητρώο, αξιολόγηση και συμβάσεις τα κάνεις εσύ. Δεν τα καλύπτει άδεια.
+  tools:
+  - page: /axiologisi-promitheyti
+    title: Αξιολόγηση προμηθευτή
+    desc: Ερωτηματολόγιο με αποτέλεσμα
+- number: 10
+  title: Διαχείριση υπηρεσιών νεφοϋπολογιστικής
+  requirements:
+  - code: '10.1'
+    title: Υπηρεσίες cloud
+    intro: Ο πάροχος προστατεύει το κτίριο. Εσύ κρατάς τα κλειδιά.
+    kya:
+    - 12.1.γ
+    - 12.1.δ
+    nis2:
+    - 21.2.δ
+    iso:
+    - A.5.23
+    - A.8.3
+    gdpr:
+    - '28.1'
+    - '44'
+    items:
+    - ask: 'Επιλογή παρόχου με κριτήρια: ISO 27001, 27017, 27018 ή SOC 2, τοποθεσία δεδομένων, φήμη. Στη σύμβαση: κοινή ευθύνη, ειδοποίηση παραβίασης, προσωπικά δεδομένα, υπεργολάβοι, επιστροφή δεδομένων.'
+      status: part
+      summary: Για το Microsoft 365, οι εκθέσεις και η τοποθεσία δεδομένων υπάρχουν έτοιμες. Για κάθε άλλο πάροχο τις ζητάς εσύ.
+      license: Δεν χρειάζεσαι άλλη άδεια. Για άλλους παρόχους ζητάς τα έγγραφα από τους ίδιους.
+      steps:
+      - Μπες στο **servicetrust.microsoft.com** με τον εταιρικό λογαριασμό και κατέβασε τα ISO και SOC 2.
+      - Άνοιξε το **admin.microsoft.com**, πήγαινε **Settings › Org settings › Organization profile › Data location** και κράτησε screenshot.
+      - Για τους υπόλοιπους παρόχους ζήτησε τα ίδια έγγραφα και γράψε την ημερομηνία λήξης τους.
+      - 'Στη σύμβαση κάθε παρόχου έλεγξε και τα μέτρα του: κρυπτογράφηση, διαχείριση κλειδιών, διαχωρισμός από άλλους πελάτες, ασφαλής διαγραφή στο τέλος.'
+      evidence: Φάκελος ανά πάροχο με πιστοποιητικά, όρους και τοποθεσία δεδομένων.
+      warning: Η πιστοποίηση του παρόχου δεν καλύπτει τις δικές σου ρυθμίσεις.
+      sources:
+      - title: Data Location Card
+        path: microsoft-365/data-residency/m365-dr-data-location-card
+      - title: SOC 2
+        path: compliance/regulatory/offering-soc-2
+    - ask: MFA για όλους, ελάχιστα δικαιώματα και καταγραφή ενεργειών. Συνιστάται και διαχείριση του cloud μόνο από εταιρικούς υπολογιστές.
+      status: full
+      summary: Το Conditional Access ζητά συμβατή συσκευή από κάθε διαχειριστή.
+      steps:
+      - Ολοκλήρωσε πρώτα το MFA της απαίτησης 5.3 και το compliance policy της απαίτησης 2.4.
+      - Άνοιξε το **entra.microsoft.com** και πήγαινε **Entra ID › Conditional Access › Policies › New policy**. Στο **Users › Include › Directory roles** διάλεξε τους διαχειριστικούς ρόλους. Στο **Users › Exclude** βάλε τους δύο λογαριασμούς έκτακτης ανάγκης.
+      - Στο **Target resources** διάλεξε **All resources** και στο **Grant** **Require device to be marked as compliant**.
+      - 'Βάλε **Enable policy: Report-only** και πάτησε **Create**. Αφού δεις στα sign-in logs ότι δεν μπλοκάρεται κανείς άδικα, γύρισέ το σε **On**.'
+      evidence: Η πολιτική και τα sign-in logs των διαχειριστών.
+      warning: Αν ο υπολογιστής του διαχειριστή χαλάσει, δεν θα μπορεί να μπει. Γι' αυτό υπάρχουν οι λογαριασμοί έκτακτης ανάγκης.
+      sources:
+      - title: Compliant device for admins
+        path: entra/identity/conditional-access/policy-alt-admin-device-compliand-hybrid
+    - ask: 'Περιοδική ανασκόπηση: διαμοιρασμός αρχείων, εξωτερικοί χρήστες, διαχειριστικά δικαιώματα.'
+      status: full
+      summary: Ορίζεις πόσο ανοιχτά μοιράζεται αρχεία η εταιρεία και πότε λήγει η πρόσβαση των guests.
+      steps:
+      - Άνοιξε το **SharePoint admin center** και πήγαινε **Policies › Sharing**.
+      - Κατέβασε το όριο σε **New and existing guests**, ώστε να μη δουλεύουν ανώνυμα links.
+      - Άνοιξε **More external sharing settings** και ενεργοποίησε το **Guest access to a site or OneDrive will expire automatically after this many days**.
+      - Βάλε ως προεπιλεγμένο link το **Specific people** και πάτησε **Save**.
+      evidence: Screenshot των ρυθμίσεων και εξαμηνιαίος έλεγχος των sites με εξωτερικούς.
+      warning: Όσα ανώνυμα links έχουν ήδη σταλεί θα σταματήσουν. Ειδοποίησε πωλήσεις και λογιστήριο.
+      sources:
+      - title: SharePoint sharing settings
+        path: sharepoint/turn-external-sharing-on-or-off
+    - ask: Περιοδική ανασκόπηση των εφαρμογών τρίτων που συνδέονται στο cloud σου.
+      status: full
+      summary: Οι χρήστες δεν εγκρίνουν μόνοι τους εφαρμογές. Ζητούν, και αποφασίζει ο υπεύθυνος.
+      steps:
+      - Άνοιξε το **entra.microsoft.com** και πήγαινε **Entra ID › Enterprise apps › Consent and permissions › User consent settings**.
+      - Διάλεξε **Allow user consent for apps from verified publishers, for selected permissions** ή, πιο αυστηρά, **Do not allow user consent**.
+      - 'Στο **Admin consent settings** βάλε **Users can request admin consent to apps they are unable to consent to: Yes** και όρισε ποιος εγκρίνει.'
+      evidence: Οι ρυθμίσεις και η λίστα εγκεκριμένων εφαρμογών.
+      warning: Ισχύει από εδώ και πέρα. Όσα έχουν ήδη εγκριθεί τα ελέγχεις όπως στην απαίτηση 5.1.
+      sources:
+      - title: User consent settings
+        path: entra/identity/enterprise-apps/configure-user-consent
+      - title: Admin consent workflow
+        path: entra/identity/enterprise-apps/configure-admin-consent-workflow
+    - ask: Απαγόρευση προσωπικών λογαριασμών cloud για επιχειρηματικά δεδομένα.
+      status: part
+      summary: Το Intune κόβει τον συγχρονισμό προσωπικού OneDrive. Dropbox, Google Drive και WeTransfer θέλουν χωριστό αποκλεισμό.
+      license: '**Microsoft Defender Suite for Business Premium** για αποκλεισμό cloud εφαρμογών και **Microsoft Purview Suite for Business Premium** για έλεγχο των αρχείων που φεύγουν από τη συσκευή (Endpoint DLP).'
+      steps:
+      - Άνοιξε το **intune.microsoft.com** και πήγαινε **Devices › Configuration › Create › New policy**, με **Settings catalog**.
+      - Ψάξε **Prevent users from syncing personal OneDrive accounts** και βάλε **Enabled**.
+      - Για τα υπόλοιπα, βάλε τις διευθύνσεις τους στα **Indicators** του Defender, όπως στην απαίτηση 7.3.
+      evidence: Η πολιτική, οι indicators και ο κανόνας στην πολιτική ορθής χρήσης.
+      warning: Όσα προσωπικά αρχεία έχουν ήδη συγχρονιστεί μένουν στον υπολογιστή.
+      sources:
+      - title: OneDrive policies
+        path: sharepoint/use-group-policy
+      - title: Defender Suite για Business Premium
+        path: microsoft-365/admin/security-and-compliance/add-defender-suite-business-premium
+      - title: Άδειες Microsoft Purview
+        path: office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
+    - ask: Όροι φορητότητας και επιστροφής των δεδομένων στη σύμβαση. Εξέτασε και ανεξάρτητο αντίγραφο για τις υπηρεσίες SaaS, όπου χρειάζεται.
+      status: 'no'
+      summary: Το backup του Microsoft 365 δεν περιλαμβάνεται στο Business Premium. Δες το κεφάλαιο 12.
+      license: '**Microsoft 365 Backup**, με χρέωση ανά GB, για email, OneDrive και SharePoint. Για άλλες υπηρεσίες SaaS θέλει προϊόν τρίτου.'
+      steps:
+      - 'Για κάθε πάροχο γράψε: πώς παίρνω τα δεδομένα μου, σε ποια μορφή, σε πόσο χρόνο.'
+      - Δοκίμασε μία εξαγωγή πριν τη χρειαστείς.
+      evidence: Το σχέδιο εξόδου και η δοκιμή.
+      sources:
+      - title: Microsoft 365 Backup
+        path: microsoft-365/backup/backup-overview
+    table:
+      included: MFA, κανόνες διαμοιρασμού, έγκριση εφαρμογών τρίτων
+      addon: '**Defender Suite for Business Premium** για αποκλεισμό cloud εφαρμογών, **Purview Suite for Business Premium** για Endpoint DLP, **Microsoft 365 Backup** για ανεξάρτητο αντίγραφο'
+      missing: Λείπουν ο πλήρης αποκλεισμός άλλων cloud και το ανεξάρτητο αντίγραφο.
+- number: 11
+  title: Κρυπτογραφία
+  requirements:
+  - code: '11.1'
+    title: Κρυπτογράφηση
+    intro: Αν χαθεί το laptop, να χαθεί μόνο το laptop.
+    kya:
+    - 22.α
+    - 22.β
+    - 22.γ
+    - 22.δ
+    nis2:
+    - 21.2.η
+    iso:
+    - A.8.24
+    gdpr:
+    - 32.1.α
+    items:
+    - ask: Πλήρης κρυπτογράφηση δίσκου σε όλες τις επαγγελματικές συσκευές των χρηστών.
+      status: part
+      summary: Το Business Premium ρυθμίζει BitLocker και FileVault από το Intune και φυλάει κεντρικά τα κλειδιά ανάκτησης. Το σημείο που θέλει έλεγχο είναι η άδεια των Windows.
+      license: Η ενεργοποίηση του BitLocker καλύπτεται από τα Windows Pro. Για την κεντρική διαχείρισή του, ο πίνακας αδειών της Microsoft αναφέρει **Windows Enterprise E3 ή E5** (ή Education) και όχι τα Windows Pro. Οι οδηγοί του Business Premium προτείνουν BitLocker μέσω Intune, γι' αυτό ζήτησε γραπτή επιβεβαίωση από τον partner σου.
+      steps:
+      - Άνοιξε το **intune.microsoft.com** και πήγαινε **Endpoint security › Disk encryption › Create Policy**.
+      - 'Για Windows διάλεξε **Profile: BitLocker** και βάλε **Require Device Encryption: Enabled**.'
+      - Ζήτησε να αποθηκεύεται το κλειδί ανάκτησης στο Entra ID πριν ολοκληρωθεί η κρυπτογράφηση.
+      - 'Για Mac φτιάξε δεύτερη πολιτική, με **Platform: macOS** και **Profile: MacOS FileVault**. Βάλε **Enable: On** και **Use Recovery Key: Enabled**.'
+      - Κάνε assign πρώτα σε λίγες δοκιμαστικές συσκευές και μετά σε όλες.
+      evidence: Οι πολιτικές, η αναφορά κρυπτογράφησης και ένα κλειδί που βρέθηκε σε δοκιμή.
+      warning: Αν υπάρχει άλλο πρόγραμμα κρυπτογράφησης, αφαίρεσέ το πρώτα. Δύο μαζί μπορεί να καταστρέψουν δεδομένα.
+      sources:
+      - title: BitLocker με Intune
+        path: intune/device-configuration/endpoint-security/encrypt-bitlocker-windows
+      - title: FileVault με Intune
+        path: intune/device-configuration/endpoint-security/encrypt-filevault-macos
+      - title: Άδειες διαχείρισης BitLocker
+        path: windows/security/operating-system-security/data-protection/bitlocker/configure
+      - title: Συσκευές στο Business Premium
+        path: microsoft-365/admin/security-and-compliance/m365bp-devices-enrollment
+    - ask: 'Κρυπτογράφηση ευαίσθητων δεδομένων όπου αποθηκεύονται: servers, φορητές συσκευές, USB και εξωτερικοί δίσκοι.'
+      status: part
+      summary: Τα USB καλύπτονται από το Intune, όπως στην απαίτηση 2.1. Οι τοπικοί servers ρυθμίζονται χωριστά.
+      license: Δεν χρειάζεσαι άδεια Microsoft 365. Το BitLocker υπάρχει ήδη στον Windows Server.
+      steps:
+      - Στους Windows Servers εγκατέστησε το χαρακτηριστικό **BitLocker** και ενεργοποίησέ το στους δίσκους δεδομένων.
+      - Σε NAS και εικονικές μηχανές, χρησιμοποίησε την κρυπτογράφηση του κατασκευαστή.
+      - Κράτησε τα κλειδιά έξω από το σύστημα που κρυπτογραφούν.
+      evidence: Λίστα servers με κατάσταση κρυπτογράφησης.
+      warning: Πριν κρυπτογραφήσεις server, πάρε backup και δοκίμασε την επαναφορά του.
+      sources:
+      - title: Disk encryption settings
+        path: intune/device-configuration/endpoint-security/ref-disk-encryption-settings
+    - ask: 'Κρυπτογράφηση στη μεταφορά, μέσα στην επιχείρηση και με τρίτους: TLS 1.2 και κατά προτίμηση 1.3, HTTPS, SFTP, VPN.'
+      status: part
+      summary: Το Microsoft 365 δέχεται μόνο TLS 1.2 και πάνω. Για το site, το ERP και τα FTP σου ελέγχεις εσύ.
+      license: Καμία άδεια Microsoft δεν καλύπτει το δικό σου site ή ERP.
+      steps:
+      - Έλεγξε το site και κάθε δημόσια εφαρμογή σου με ένα δωρεάν εργαλείο ελέγχου TLS.
+      - Κλείσε TLS 1.0 και 1.1 όπου υπάρχουν.
+      - Αντικατέστησε κάθε FTP με SFTP ή με κοινόχρηστο φάκελο SharePoint.
+      evidence: Αποτέλεσμα ελέγχου TLS ανά δημόσια υπηρεσία.
+      sources:
+      - title: TLS στο Microsoft 365
+        path: purview/technical-reference-details-about-encryption
+    - ask: Ανταλλαγή ευαίσθητων εγγράφων (νομικά, οικονομικά, ιατρικά) με κρυπτογράφηση από άκρο σε άκρο, αντί για απλό email.
+      status: part
+      summary: 'Το Message Encryption περιλαμβάνεται και ο παραλήπτης το ανοίγει και από Gmail. Δεν είναι όμως κρυπτογράφηση από άκρο σε άκρο: τα κλειδιά τα διαχειρίζεται η Microsoft.'
+      license: Δεν χρειάζεσαι άλλη άδεια. Για κρυπτογράφηση από άκρο σε άκρο υπάρχει το S/MIME στο Exchange Online, που θέλει πιστοποιητικά για κάθε χρήστη και παραλήπτη.
+      steps:
+      - Στο Outlook, σε νέο μήνυμα, πήγαινε **Options › Encrypt** και διάλεξε **Encrypt** ή **Do Not Forward**.
+      - Για αυτόματη εφαρμογή, φτιάξε στο **admin.exchange.microsoft.com › Mail flow › Rules** κανόνα που κρυπτογραφεί, π.χ. όσα έχουν στο θέμα τη λέξη «Εμπιστευτικό».
+      - Δοκίμασέ το με έναν εξωτερικό λογαριασμό πριν το ανακοινώσεις.
+      evidence: Ο κανόνας και ένα δοκιμαστικό μήνυμα.
+      warning: Αν ο νόμος ή ο πελάτης σου ζητά ρητά από άκρο σε άκρο, μη στηριχτείς στο Message Encryption.
+      sources:
+      - title: Message encryption
+        path: purview/ome
+      - title: Άδειες Message Encryption
+        path: purview/ome-faq
+      - title: S/MIME στο Exchange Online
+        path: exchange/security-and-compliance/smime-exo/smime-exo
+    - ask: 'Διαχείριση κλειδιών σε όλο τον κύκλο ζωής: παραγωγή, αποθήκευση, διανομή, χρήση, ανανέωση, καταστροφή, με αυστηρή πρόσβαση.'
+      status: part
+      summary: Τα κλειδιά BitLocker και FileVault τα διαχειρίζεται το Intune. Πιστοποιητικά και υπόλοιπα κλειδιά θέλουν δικό τους μητρώο.
+      license: '**Microsoft Cloud PKI** (αυτόνομα ή μέσα στο Intune Suite), για πιστοποιητικά συσκευών.'
+      steps:
+      - Φτιάξε λίστα με πιστοποιητικά, πού χρησιμοποιούνται και πότε λήγουν.
+      - Βάλε υπενθύμιση 30 ημέρες πριν από κάθε λήξη.
+      - Στην πολιτική BitLocker ενεργοποίησε το **Configure Recovery Password Rotation**, ώστε το κλειδί να αλλάζει μετά τη χρήση του.
+      evidence: Η λίστα κλειδιών και πιστοποιητικών.
+      sources:
+      - title: BitLocker με Intune
+        path: intune/device-configuration/endpoint-security/encrypt-bitlocker-windows
+      - title: Intune add-ons
+        path: intune/fundamentals/add-ons
+    table:
+      included: BitLocker και FileVault από το Intune, Message Encryption
+      addon: '**Cloud PKI** για πιστοποιητικά συσκευών'
+      servers: BitLocker του Windows Server, χωρίς άλλη άδεια.
+      note: Για την κεντρική διαχείριση του BitLocker, ο πίνακας αδειών των Windows αναφέρει Enterprise ή Education και όχι Pro. Ζήτησε γραπτή επιβεβαίωση.
+      missing: Λείπουν servers, δικό σου site ή ERP και κρυπτογράφηση από άκρο σε άκρο.
+- number: 12
+  title: Λήψη αντιγράφων ασφαλείας
+  requirements:
+  - code: '12.1'
+    title: Αντίγραφα ασφαλείας
+    intro: Το backup που δεν έχεις δοκιμάσει να επαναφέρεις είναι ελπίδα, όχι backup.
+    kya:
+    - 25.1.δ
+    - 25.1.ε
+    - 25.1.στ
+    - 25.1.ζ
+    nis2:
+    - 21.2.γ
+    iso:
+    - A.8.13
+    - A.5.30
+    gdpr:
+    - 32.1.γ
+    items:
+    - ask: 'Γραπτή πολιτική: κρίσιμα δεδομένα, ρόλοι, συχνότητα, τύπος, διατήρηση, τοποθεσίες, δοκιμές, RPO και RTO. Συνιστάται καθημερινό backup για τα κρίσιμα, εβδομαδιαίο ή μηνιαίο για τα υπόλοιπα.'
+      status: 'no'
+      summary: 'Οι αριθμοί βγαίνουν από την επιχείρηση: πόση δουλειά αντέχεις να χάσεις και πόσες ώρες να μείνεις κλειστός.'
+      license: Καμία άδεια Microsoft δεν το καλύπτει.
+      steps:
+      - Γράψε τις πέντε εφαρμογές χωρίς τις οποίες σταματάς.
+      - 'Δίπλα σε κάθε μία: πόσες ώρες δουλειάς αντέχεις να χαθούν (RPO) και σε πόσες ώρες πρέπει να ξαναδουλέψει (RTO).'
+      - Όρισε συχνότητα, τοποθεσίες, διάρκεια φύλαξης και υπεύθυνο.
+      evidence: Η εγκεκριμένη πολιτική backup.
+    - ask: 'Κανόνας 3-2-1-1-0: τρία αντίγραφα, δύο μέσα, ένα εκτός έδρας, ένα offline ή αμετάβλητο, μηδέν σφάλματα.'
+      status: 'no'
+      summary: Το Business Premium δεν περιλαμβάνει backup. Για τους τοπικούς servers χρειάζεσαι λογισμικό backup και αποθήκευση που δεν σβήνεται.
+      license: '**Azure Backup**, με χρέωση ανά χρήση, για το αντίγραφο των Windows Servers στο cloud. Το τοπικό αντίγραφο θέλει δικό σου μέσο.'
+      steps:
+      - Κράτησε ένα αντίγραφο τοπικά, για γρήγορη επαναφορά.
+      - Στείλε δεύτερο στο cloud, με ενεργό το immutability, ώστε να μη σβήνεται ούτε από διαχειριστή.
+      - Αν χρησιμοποιείς εξωτερικούς δίσκους, αποσύνδεέ τους μετά το backup και φύλαξέ τους αλλού.
+      evidence: Το διάγραμμα των αντιγράφων και οι ημερήσιες αναφορές χωρίς σφάλματα.
+      warning: Ο δίσκος USB που μένει συνδεδεμένος κρυπτογραφείται μαζί με τον server.
+      sources:
+      - title: Azure Backup για Windows Server
+        path: azure/backup/backup-azure-about-mars
+    - ask: 'Αντίγραφα και για το Microsoft 365: email, OneDrive, SharePoint.'
+      status: 'no'
+      summary: Ο κάδος κρατά αρχεία 93 ημέρες και διαγραμμένα email 14, από προεπιλογή. Πραγματικό backup δεν περιλαμβάνεται.
+      license: '**Microsoft 365 Backup**, με χρέωση ανά GB.'
+      steps:
+      - 'Αποφάσισε: Microsoft 365 Backup ή προϊόν τρίτου. Αν θέλεις αντίγραφο έξω από τη Microsoft, πήγαινε στο δεύτερο.'
+      - Για το Microsoft 365 Backup, σύνδεσε πρώτα μια συνδρομή Azure για τη χρέωση.
+      - Άνοιξε το **admin.microsoft.com** και πήγαινε **Settings › Microsoft 365 Backup**.
+      - Πάτησε **Set up policy** σε Exchange, OneDrive και SharePoint και διάλεξε τι θα προστατεύεται.
+      evidence: Οι πολιτικές backup και μία δοκιμή επαναφοράς.
+      warning: Ο κάδος και το ιστορικό εκδόσεων βοηθούν σε λάθη. Δεν είναι backup.
+      sources:
+      - title: Microsoft 365 Backup
+        path: microsoft-365/backup/backup-overview
+      - title: Backup policies
+        path: microsoft-365/backup/backup-view-edit-policies
+      - title: Προστασία από ransomware
+        path: compliance/assurance/assurance-shared-ransomware-protection
+    - ask: 'Προστασία του backup: λογαριασμοί χωριστοί από τους domain admins, MFA, ελάχιστα δικαιώματα, καταγραφή, χωριστό δίκτυο, κρυπτογράφηση.'
+      status: part
+      summary: Αν το λογισμικό backup συνδέεται με Entra ID, παίρνει το MFA σου. Κατά τα άλλα είναι δική του ρύθμιση.
+      license: '**Azure Backup**, με χρέωση ανά χρήση, όπου η πρόσβαση ελέγχεται από το Entra ID.'
+      steps:
+      - Βγάλε τον backup server από το domain ή δώσε του λογαριασμούς που δεν είναι domain admins.
+      - Ενεργοποίησε MFA στην κονσόλα του.
+      - Βάλε τον στο VLAN διαχείρισης και άνοιξε μόνο όσα χρειάζεται.
+      - Ενεργοποίησε την κρυπτογράφηση των αντιγράφων και φύλαξε το κλειδί στον password manager και τυπωμένο σε χρηματοκιβώτιο.
+      - Άνοιξε την καταγραφή του backup και ζήτησε ειδοποίηση για διαγραφές, αλλαγές ρυθμίσεων και αποτυχίες.
+      evidence: Λίστα λογαριασμών backup και ρύθμιση κρυπτογράφησης.
+      warning: Αν χάσεις το κλειδί, χάνεις και το backup.
+      sources:
+      - title: Azure Backup για Windows Server
+        path: azure/backup/backup-azure-about-mars
+    - ask: Περιοδικές δοκιμές επαναφοράς με μέτρηση χρόνου, μία πλήρης δοκιμή τουλάχιστον κάθε χρόνο και σχέδιο συνέχειας και ανάκαμψης.
+      status: 'no'
+      summary: Τη δοκιμή την κάνεις εσύ, με χρονόμετρο.
+      license: Καμία άδεια Microsoft δεν το καλύπτει. Στο Microsoft 365 Backup οι επαναφορές δεν χρεώνονται.
+      steps:
+      - Κάθε μήνα επανάφερε ένα τυχαίο αρχείο και ένα mailbox.
+      - Μία φορά τον χρόνο επανάφερε ολόκληρο server σε χωριστό περιβάλλον και άνοιξε την εφαρμογή.
+      - Γράψε πόσο κράτησε και σύγκρινε με το RTO σου.
+      - Τύπωσε το σχέδιο ανάκαμψης. Τη μέρα που θα το χρειαστείς, το SharePoint ίσως δεν ανοίγει.
+      - 'Στο σχέδιο γράψε και πώς δουλεύετε χωρίς συστήματα: χειρόγραφα έντυπα, εφεδρικά laptops, εργασία από το σπίτι, άλλο κανάλι επικοινωνίας με πελάτες, σειρά επαναφοράς και οικονομικό απόθεμα.'
+      evidence: Πρακτικό δοκιμής με ημερομηνία, διάρκεια και αποτέλεσμα.
+      sources:
+      - title: Restore data
+        path: microsoft-365/backup/backup-restore-data
+      - title: Microsoft 365 Backup
+        path: microsoft-365/backup/backup-overview
+    table:
+      included: Κανένα backup. Μόνο κάδος, με όριο ημερών
+      addon: '**Microsoft 365 Backup** για email, OneDrive και SharePoint, με χρέωση ανά GB'
+      servers: '**Azure Backup** για αντίγραφο στο cloud, με χρέωση ανά χρήση.'
+      missing: Λείπει το backup. Πολιτική, τοπικά αντίγραφα και δοκιμές τα κάνεις εσύ.
+- number: 13
+  title: Καταγραφή και παρακολούθηση συμβάντων
+  requirements:
+  - code: '13.1'
+    title: Καταγραφή και παρακολούθηση
+    intro: Χωρίς logs δεν θα μάθεις ποτέ τι έγινε, ούτε θα μπορείς να το αποδείξεις.
+    kya:
+    - 24.γ
+    - 24.δ
+    - 24.ε
+    nis2:
+    - 21.2.β
+    iso:
+    - A.8.15
+    - A.8.16
+    - A.8.17
+    gdpr:
+    - 32.1.β
+    - '33.5'
+    items:
+    - ask: 'Καταγραφή σε servers, σταθμούς, δίκτυο και cloud: συνδέσεις, αλλαγές δικαιωμάτων, ενέργειες διαχειριστών, εγκαταστάσεις, ερωτήματα DNS, αλλαγές ρυθμίσεων, ειδοποιήσεις ασφάλειας.'
+      status: part
+      summary: Το Microsoft 365 και το Defender καταγράφουν από μόνα τους. Firewall, servers και τοπικές εφαρμογές θέλουν ρύθμιση.
+      license: '**Microsoft Sentinel**, με χρέωση ανά χρήση, για να συγκεντρώσεις firewall, servers και εφαρμογές.'
+      steps:
+      - Άνοιξε το **purview.microsoft.com** και άνοιξε το **Audit**. Κάνε μία αναζήτηση για την τελευταία εβδομάδα, για να δεις ότι γράφει.
+      - Άνοιξε το **entra.microsoft.com** και δες τα **Sign-in logs** και **Audit logs** στο **Entra ID › Monitoring & health**.
+      - Στο firewall και στους servers άνοιξε την καταγραφή επιτυχημένων και αποτυχημένων συνδέσεων.
+      - Άνοιξε την καταγραφή DNS στον DNS server ή στο φίλτρο DNS που χρησιμοποιείς.
+      evidence: Δείγμα εγγραφών από κάθε πηγή.
+      sources:
+      - title: Search the audit log
+        path: purview/audit-search
+      - title: Sentinel billing
+        path: azure/sentinel/billing
+    - ask: Χρόνος διατήρησης ανάλογα με τις λειτουργικές, νομικές και συμβατικές ανάγκες, σε κεντρικό σύστημα προστατευμένο από αλλαγή και διαγραφή.
+      status: part
+      summary: Το audit log κρατά 180 ημέρες και τα sign-in logs του Entra ID μόνο 30. Για περισσότερο χρειάζεσαι εξαγωγή ή SIEM.
+      license: '**Microsoft Purview Suite for Business Premium**, για audit log έως ένα έτος, ή **Microsoft Sentinel**, με χρέωση ανά χρήση, για όσο ορίσεις.'
+      steps:
+      - Αποφάσισε πόσο θα κρατάς και γράψ' το στην πολιτική.
+      - Χωρίς SIEM, βάλε μηνιαία υπενθύμιση να εξάγεις τα sign-in logs και το audit log σε CSV, σε βιβλιοθήκη που διαβάζουν δύο άτομα.
+      - Με SIEM, σύνδεσε το Microsoft Sentinel. Τα audit logs του Office 365 και τα alerts του Defender μπαίνουν χωρίς χρέωση εισαγωγής.
+      evidence: Η πολιτική διατήρησης και τα εξαγόμενα αρχεία.
+      warning: Τα logs περιέχουν προσωπικά δεδομένα. Όρισε και πότε διαγράφονται.
+      sources:
+      - title: Audit solutions
+        path: purview/audit-solutions-overview
+      - title: Entra data retention
+        path: entra/identity/monitoring-health/reference-reports-data-retention
+      - title: Sentinel billing
+        path: azure/sentinel/billing
+      - title: Άδειες Microsoft Purview
+        path: office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
+    - ask: Γραπτή διαδικασία παρακολούθησης, περιοδικός έλεγχος για ασυνήθιστη δραστηριότητα και αυτόματες ειδοποιήσεις όπου γίνεται.
+      status: part
+      summary: Το Defender στέλνει email για περιστατικά στο Microsoft 365 και στις συσκευές σου. Τη διαδικασία τη γράφεις εσύ, και το firewall δεν το βλέπει.
+      license: '**Microsoft Sentinel**, με χρέωση ανά χρήση, για ειδοποιήσεις και από firewall, servers και εφαρμογές.'
+      steps:
+      - Άνοιξε το **security.microsoft.com** και πήγαινε **Settings › Microsoft Defender XDR › Email notifications › Incidents › Add incident notification rule**.
+      - Διάλεξε σοβαρότητα **High** και **Medium**, βάλε δύο παραλήπτες και πάτησε **Send test email**.
+      - Πήγαινε **Email & collaboration › Policies & rules › Alert policy** και έλεγξε ότι οι προεπιλεγμένες ειδοποιήσεις φτάνουν σε άνθρωπο.
+      - Κλείσε 20 λεπτά κάθε εβδομάδα για τη σελίδα **Incidents**.
+      - 'Γράψε σε μία σελίδα ποιος ελέγχει, πότε, τι θεωρείται ύποπτο και ποιον καλεί: πολλές αποτυχημένες συνδέσεις, ασυνήθιστη ώρα ή τόπος, μαζική μεταφορά δεδομένων.'
+      evidence: Ο κανόνας, ένα δοκιμαστικό email και ημερολόγιο εβδομαδιαίου ελέγχου.
+      sources:
+      - title: Incident notifications
+        path: defender-xdr/m365d-notifications-incidents
+      - title: Alert policies
+        path: defender-xdr/alert-policies
+      - title: Sentinel billing
+        path: azure/sentinel/billing
+    - ask: Συγχρονισμός ώρας σε όλα τα συστήματα.
+      status: part
+      summary: Οι cloud υπηρεσίες έχουν σωστή ώρα. Στα τοπικά συστήματα ορίζεις την ίδια πηγή παντού.
+      license: Καμία άδεια Microsoft 365 δεν το καλύπτει. Η υπηρεσία ώρας υπάρχει ήδη στα Windows.
+      steps:
+      - Διάλεξε έναν εσωτερικό διακομιστή ώρας, π.χ. τον domain controller, που συγχρονίζεται με αξιόπιστη εξωτερική πηγή.
+      - Δείξε σε αυτόν firewall, switches, NAS, κάμερες και servers.
+      - Έλεγξε ότι η ζώνη ώρας είναι σωστή. Το audit log του Purview δείχνει ώρα UTC.
+      evidence: Ρύθμιση NTP σε δείγμα συσκευών.
+      sources:
+      - title: Search the audit log
+        path: purview/audit-search
+    - ask: Εξέτασε, αν είναι εφικτό, SIEM. Εξέτασε και συνδρομή MDR ή τη δωρεάν τηλεμετρία του παρόχου cloud.
+      status: 'no'
+      summary: Δεν περιλαμβάνονται στο Business Premium.
+      license: '**Microsoft Sentinel**, με χρέωση ανά χρήση, για SIEM. Για MDR υπάρχει το **Microsoft Defender Experts MDR**. Ρώτησε τη Microsoft αν διατίθεται στο μέγεθός σου, αλλιώς πήγαινε σε πάροχο MDR.'
+      steps:
+      - 'Ρώτα: ποιος θα κοιτάξει ένα alert το Σάββατο στις τρεις τα ξημερώματα; Αν η απάντηση είναι κανείς, προτίμησε MDR.'
+      - Ζήτησε από δύο παρόχους χρόνο αντίδρασης, τι επιτρέπεται να κάνουν μόνοι τους και πού μένουν τα logs.
+      evidence: Η απόφαση με την αιτιολόγησή της, ακόμη κι αν είναι αρνητική.
+      sources:
+      - title: Sentinel billing
+        path: azure/sentinel/billing
+      - title: Defender Experts MDR
+        path: defender-xdr/defender-experts/defender-experts-mdr-prerequisites
+    table:
+      included: Audit log 180 ημερών, sign-in logs 30 ημερών, ειδοποιήσεις από το Defender
+      addon: '**Purview Suite for Business Premium** για audit log έως ένα έτος, **Microsoft Sentinel** για SIEM, με χρέωση ανά χρήση'
+      servers: '**Microsoft Sentinel** για τα logs τους, με χρέωση ανά χρήση.'
+      missing: Λείπουν firewall, servers, τοπικές εφαρμογές και SIEM.
+  tools:
+  - page: /kql
+    title: Βιβλιοθήκη KQL
+    desc: Έτοιμα ερωτήματα για Sentinel και Defender
+- number: 14
+  title: Διαχείριση περιστατικών κυβερνοασφάλειας
+  requirements:
+  - code: '14.1'
+    title: Διαχείριση περιστατικών
+    intro: Το σχέδιο γράφεται πριν. Τη στιγμή του περιστατικού απλώς το ανοίγεις.
+    kya:
+    - 24.α
+    - 24.β
+    nis2:
+    - 21.2.β
+    - 23.4.α
+    - 23.4.β
+    - 23.4.δ
+    iso:
+    - A.5.24
+    - A.5.26
+    - A.5.27
+    gdpr:
+    - '33.1'
+    - '33.5'
+    items:
+    - ask: Γραπτό σχέδιο με ρόλους, επαφές, είδη επιθέσεων και βήματα εντοπισμού, περιορισμού και επαναφοράς. Εξέτασε και συμβόλαιο με ομάδα αντιμετώπισης 24/7.
+      status: 'no'
+      summary: Δύο σελίδες αρκούν, αρκεί να είναι και τυπωμένες.
+      license: Καμία άδεια Microsoft δεν το καλύπτει.
+      steps:
+      - Γράψε ποιος αποφασίζει, ποιος κάνει τα τεχνικά και ποιος μιλά σε πελάτες, τύπο και αρχές.
+      - 'Βάλε τηλέφωνα: IT, πάροχοι, νομικός, ασφαλιστική, τράπεζα, CSIRT, αρμόδιες αρχές, αστυνομία. Βάλε και ένα κανάλι που δουλεύει όταν πέσει το email.'
+      - Εξέτασε συμβόλαιο με ομάδα αντιμετώπισης περιστατικών. Πάνω στην κρίση δεν βρίσκεται εύκολα.
+      - Τύπωσέ το και κράτησέ το και στο κινητό.
+      evidence: Το εγκεκριμένο σχέδιο με ημερομηνία.
+    - ask: Εξέτασε έτοιμες οδηγίες (playbook) για παραβιασμένο λογαριασμό.
+      status: full
+      summary: Όλα τα βήματα γίνονται από τα κέντρα διαχείρισης του Microsoft 365.
+      steps:
+      - Άνοιξε το **admin.microsoft.com**, πήγαινε **Users › Active users**, διάλεξε τον χρήστη και πάτησε **Block sign-in**.
+      - Κάνε **Reset password** και πάτησε **Sign out of all sessions**. Μη στείλεις τον νέο κωδικό με email.
+      - Άνοιξε το **entra.microsoft.com**, άνοιξε τον χρήστη, πήγαινε **Authentication methods** και σβήσε ό,τι δεν αναγνωρίζει ο ίδιος.
+      - Έλεγξε στο mailbox κανόνες και προώθηση που δεν έφτιαξε ο χρήστης.
+      - Έλεγξε στα Enterprise apps αν έδωσε πρόσβαση σε άγνωστη εφαρμογή.
+      - Δες στα sign-in logs από πού και πότε μπήκε ο επιτιθέμενος και κράτησε αντίγραφο.
+      evidence: Καταγραφή ενεργειών με ώρα και αντίγραφο των logs.
+      warning: Κράτησε τα logs πριν αρχίσεις να σβήνεις. Αν ο χρήστης έρχεται από τοπικό Active Directory, ο κωδικός αλλάζει εκεί.
+      sources:
+      - title: Compromised email account
+        path: defender-office-365/responding-to-a-compromised-email-account
+    - ask: 'Εξέτασε έτοιμες οδηγίες για ransomware: απομόνωση συσκευών, εκκαθάριση, επαναφορά.'
+      status: part
+      summary: Το Defender απομονώνει μια συσκευή από το δίκτυο με ένα κουμπί. Η επαναφορά εξαρτάται από το backup σου.
+      license: '**Microsoft Defender Suite for Business Premium**, για έρευνα εις βάθος και live response, και **Microsoft 365 Backup**, με χρέωση ανά GB, για την επαναφορά.'
+      steps:
+      - Άνοιξε το **security.microsoft.com**, πήγαινε **Assets › Devices**, άνοιξε τη συσκευή και πάτησε **Isolate device**.
+      - Βγάλε από το δίκτυο όσες συσκευές δεν έχουν Defender. Μην τις κλείσεις, εκτός αν βλέπεις ότι κρυπτογραφούν εκείνη τη στιγμή και δεν αποσυνδέονται.
+      - Αποσύνδεσε το backup, για να μην το φτάσει.
+      - Κάλεσε την ομάδα αντιμετώπισης και μην κάνεις επαναφορά πριν βρεθεί από πού μπήκαν.
+      evidence: Καταγραφή ενεργειών και η σελίδα του incident στο Defender.
+      warning: Δοκίμασε το Isolate σε έναν υπολογιστή σήμερα, για να ξέρεις πώς φαίνεται.
+      sources:
+      - title: Response actions
+        path: defender-endpoint/respond-machine-alerts
+      - title: Respond to threats
+        path: defender-business/mdb-respond-mitigate-threats
+      - title: Defender Suite για Business Premium
+        path: microsoft-365/admin/security-and-compliance/add-defender-suite-business-premium
+      - title: Microsoft 365 Backup
+        path: microsoft-365/backup/backup-overview
+    - ask: Γνωστοποίηση των σημαντικών περιστατικών στις αρχές, όπου το απαιτεί ο νόμος.
+      status: 'no'
+      summary: 'Για οντότητες του ν. 5160/2024: αρχική κοινοποίηση σε 24 ώρες, αναλυτική αναφορά σε 72, τελική έκθεση σε έναν μήνα. Για παραβίαση προσωπικών δεδομένων ισχύει χωριστά ο GDPR.'
+      license: Καμία άδεια Microsoft δεν το καλύπτει.
+      steps:
+      - Έλεγξε από τώρα αν υπάγεσαι στον ν. 5160/2024.
+      - 'Ετοίμασε τα στοιχεία που θα σου ζητηθούν: τι έγινε, πότε, ποιους αγγίζει, τι έκανες.'
+      - Αν υπάρχουν προσωπικά δεδομένα, ενημέρωσε αμέσως DPO ή νομικό. Η γνωστοποίηση στην Αρχή Προστασίας Δεδομένων γίνεται, όπου είναι δυνατό, μέσα σε 72 ώρες από τη στιγμή που το έμαθες, εκτός αν η παραβίαση δεν είναι πιθανό να θέσει σε κίνδυνο τα πρόσωπα.
+      evidence: Αντίγραφα των γνωστοποιήσεων ή η αιτιολόγηση γιατί δεν έγιναν.
+      warning: Αν δεν υπάγεσαι στον νόμο, το Εγχειρίδιο προτείνει τις ίδιες προθεσμίες ως μέτρο εσωτερικής ετοιμότητας, όχι ως υποχρέωση.
+    - ask: Λεπτομερές αρχείο κάθε περιστατικού, ανάλυση και μαθήματα μετά τα σημαντικά, και περιοδική άσκηση με διοίκηση και τεχνικούς.
+      status: part
+      summary: Το Defender κρατά το ιστορικό των incidents και τα σχόλιά σου. Την άσκηση την οργανώνεις εσύ.
+      license: Δεν χρειάζεσαι άλλη άδεια.
+      steps:
+      - 'Σε κάθε incident γράψε σχόλιο: τι ήταν, τι έκανες, πότε έκλεισε.'
+      - 'Μέσα σε δύο εβδομάδες από ένα σοβαρό περιστατικό, κάνε μία συνάντηση με τρεις ερωτήσεις: πώς μπήκαν, τι άργησε, τι αλλάζουμε.'
+      - Μία φορά τον χρόνο κάνε άσκηση επί χάρτου με τη διοίκηση.
+      evidence: Αρχείο περιστατικών και πρακτικό άσκησης.
+      sources:
+      - title: Respond to threats
+        path: defender-business/mdb-respond-mitigate-threats
+    table:
+      included: Incidents, απομόνωση συσκευής και κλείσιμο λογαριασμού
+      addon: '**Defender Suite for Business Premium** για έρευνα εις βάθος, **Microsoft 365 Backup** για επαναφορά'
+      servers: Απομονώνονται από το Defender με την άδεια της [απαίτησης 7.1](#7-1).
+      mixed: true
+      missing: Σχέδιο, ασκήσεις και γνωστοποίηση στις αρχές τα κάνεις εσύ.
+  tools:
+  - page: /anafora-peristatikou
+    title: Αναφορά περιστατικού
+    desc: Προθεσμίες και στοιχεία
+  - page: /kostos-peristatikou
+    title: Κόστος περιστατικού
+    desc: Τι κοστίζει μία μέρα εκτός λειτουργίας
+  - page: /elegxos-ypagogis
+    title: Έλεγχος υπαγωγής
+    desc: Σε αφορά ο ν. 5160/2024;
+  - page: /poios-diavazei-to-mailbox-sou
+    title: Ποιος διαβάζει το mailbox σου;
+    desc: Ελέγχει κανόνες και προωθήσεις
+- number: 15
+  title: Έλεγχοι παρείσδυσης (penetration tests)
+  requirements:
+  - code: '15.1'
+    title: Έλεγχοι παρείσδυσης
+    intro: Κάποιος τρίτος δοκιμάζει να μπει, πριν το κάνει κάποιος άλλος.
+    kya:
+    - 18.1.β
+    - 18.1.γ
+    nis2:
+    - 21.2.στ
+    iso:
+    - A.5.35
+    - A.8.34
+    gdpr:
+    - 32.1.δ
+    items:
+    - ask: 'Έλεγχος από πιστοποιημένο τρίτο, αν δεν έχεις εσωτερική ομάδα: τουλάχιστον κάθε χρόνο για τα κρίσιμα και μετά από μεγάλη αλλαγή ή σημαντικό περιστατικό, με γραπτή σύμβαση.'
+      status: 'no'
+      summary: Είναι υπηρεσία που αγοράζεις. Δεν την αντικαθιστά κανένα Secure Score.
+      license: Καμία άδεια Microsoft δεν το καλύπτει. Είναι υπηρεσία εξωτερικού ελεγκτή.
+      steps:
+      - 'Όρισε τι θα ελεγχθεί: δημόσιες IP, site, VPN, εσωτερικό δίκτυο, Microsoft 365.'
+      - Ζήτησε στη σύμβαση πεδίο, μεθοδολογία, ώρες, επαφή έκτακτης ανάγκης, προστασία των δεδομένων του ελέγχου και επανέλεγχο.
+      - Ζήτησε τις πιστοποιήσεις των ανθρώπων που θα κάνουν τον έλεγχο, όχι μόνο της εταιρείας.
+      - Αν έχεις εφαρμογές με AI, ζήτησε να ελεγχθούν και αυτές.
+      - Ζήτησε να παραδοθεί η έκθεση κρυπτογραφημένη, μόνο σε όσους τη χρειάζονται, και να διαγραφούν τα δεδομένα του ελέγχου στο τέλος.
+      evidence: Η σύμβαση, η έκθεση και η απόδειξη επανελέγχου.
+    - ask: Ρητή έγκριση του παρόχου cloud πριν από τον έλεγχο συστημάτων που φιλοξενεί.
+      status: 'no'
+      summary: Δεν είναι θέμα άδειας χρήσης. Για τα δικά σου συστήματα στο Azure η Microsoft δεν ζητά πλέον προέγκριση, αρκεί να τηρηθούν οι δημοσιευμένοι κανόνες της. Οι άλλοι πάροχοι έχουν δικούς τους.
+      license: Δεν χρειάζεσαι άδεια. Χρειάζεται να τηρηθούν οι κανόνες του κάθε παρόχου.
+      steps:
+      - Διάβασε τους κανόνες και βάλ' τους ως παράρτημα στη σύμβαση.
+      - Απαγορεύονται οι δοκιμές DoS και η πρόσβαση σε δεδομένα άλλων πελατών.
+      - Για το hosting του site σου, ζήτησε γραπτή άδεια από τον πάροχο.
+      evidence: Οι κανόνες ως παράρτημα και η άδεια του παρόχου.
+      warning: Έλεγχος χωρίς έγκριση μπορεί να οδηγήσει σε διακοπή της υπηρεσίας.
+      sources:
+      - title: Κανόνες pentest της Microsoft
+        path: azure/security/fundamentals/pen-testing
+    - ask: 'Για μικρή επιχείρηση χωρίς κρίσιμες εφαρμογές, αναλογικός έλεγχος: εξωτερική σάρωση και έλεγχος ρυθμίσεων cloud και email.'
+      status: part
+      summary: Τις ρυθμίσεις του Microsoft 365 τις ελέγχεις με το Secure Score. Η εξωτερική σάρωση θέλει άλλο εργαλείο.
+      license: '**Microsoft Defender EASM**, με χρέωση ανά στοιχείο, για την εξωτερική εικόνα.'
+      steps:
+      - Άνοιξε το **security.microsoft.com/securescore › Recommended actions** και κάνε όσες έχουν μεγάλη αξία και μικρή ενόχληση.
+      - Έλεγξε το domain σου για SPF, DKIM και DMARC.
+      - Ανάθεσε μία εξωτερική σάρωση στις δημόσιες διευθύνσεις σου.
+      evidence: Η βαθμολογία πριν και μετά, και η έκθεση σάρωσης.
+      warning: Πλήρης έλεγχος συνιστάται αν έχεις δημόσιες εφαρμογές, ευαίσθητα δεδομένα, μεγάλη αλλαγή στην αρχιτεκτονική ή αυξημένο κίνδυνο.
+      sources:
+      - title: Secure Score actions
+        path: defender-xdr/microsoft-secure-score-improvement-actions
+      - title: Billable assets στο EASM
+        path: azure/external-attack-surface-management/understanding-billable-assets
+    - ask: Σχέδιο αποκατάστασης των ευρημάτων με υπεύθυνο και προθεσμία, πρώτα τα κρίσιμα και τα υψηλά, και επανέλεγχος.
+      status: 'no'
+      summary: Χωρίς επανέλεγχο δεν ξέρεις αν έκλεισε η τρύπα.
+      license: Καμία άδεια Microsoft δεν το καλύπτει.
+      steps:
+      - Πέρασε κάθε εύρημα σε λίστα με υπεύθυνο και ημερομηνία.
+      - Ζήτησε από τον ελεγκτή να επιβεβαιώσει γραπτά το κλείσιμο των σοβαρών.
+      - Ό,τι δεν διορθωθεί πάει στο μητρώο κινδύνων, με υπογραφή της διοίκησης.
+      evidence: Η λίστα αποκατάστασης και η έκθεση επανελέγχου.
+    - ask: Εξέτασε συνεχή παρακολούθηση όσων φαίνονται από το Internet (EASM).
+      status: 'no'
+      summary: Δεν περιλαμβάνεται στο Business Premium. Υπάρχει δοκιμή 30 ημερών.
+      license: '**Microsoft Defender EASM**, με χρέωση ανά στοιχείο.'
+      steps:
+      - Ξεκίνα τη δοκιμή για να δεις ποια δικά σου συστήματα φαίνονται δημόσια.
+      - Σύγκρινε με το μητρώο αγαθών. Ό,τι δεν αναγνωρίζεις, βρες το ή κλείσ' το.
+      - Βάλε υπενθύμιση πριν λήξουν οι 30 ημέρες.
+      evidence: Η λίστα των δημόσιων συστημάτων.
+      warning: Μετά τη δοκιμή η χρέωση αρχίζει αυτόματα. Αν δεν το θέλεις, σβήσε το resource.
+      sources:
+      - title: Billable assets στο EASM
+        path: azure/external-attack-surface-management/understanding-billable-assets
+    table:
+      included: Secure Score για τις ρυθμίσεις του Microsoft 365
+      addon: '**Defender EASM** για την εξωτερική εικόνα, με χρέωση ανά στοιχείο'
+      missing: Λείπει ο ίδιος ο έλεγχος. Είναι υπηρεσία εξωτερικού ελεγκτή.
+  tools:
+  - page: /etoimotita-microsoft-365
+    title: Ετοιμότητα Microsoft 365
+    desc: Γρήγορος έλεγχος ρυθμίσεων
+- number: 16
+  title: Φυσική ασφάλεια πληροφοριακών αγαθών
+  requirements:
+  - code: '16.1'
+    title: Φυσική πρόσβαση
+    intro: Όποιος αγγίζει τον server, δεν χρειάζεται κωδικό.
+    kya:
+    - 23.α
+    - 23.β
+    - 23.γ
+    nis2:
+    - '21.1'
+    iso:
+    - A.7.1
+    - A.7.2
+    - A.7.4
+    - A.7.7
+    gdpr:
+    - 32.1.β
+    items:
+    - ask: 'Έλεγχος πρόσβασης σε χώρους με servers και racks: κάρτες, κλειδαριές και συναγερμός, κάμερες, προσωπικό ασφαλείας, αρχείο εισόδων, περιοδική αναθεώρηση δικαιωμάτων.'
+      status: 'no'
+      summary: Δεν είναι θέμα λογισμικού. Χρειάζονται κλειδαριές, κάμερες και κανόνες.
+      license: Καμία άδεια Microsoft δεν το καλύπτει.
+      steps:
+      - Κλείδωσε το rack και τον χώρο, και γράψε ποιος έχει κλειδί ή κάρτα.
+      - 'Κράτησε βιβλίο εισόδου για εξωτερικούς τεχνικούς: όνομα, ώρα, λόγος, συνοδός.'
+      - Κάθε έξι μήνες έλεγξε τη λίστα και πάρε πίσω κλειδιά όσων έφυγαν.
+      evidence: Η λίστα πρόσβασης, το βιβλίο εισόδου και ο έλεγχος.
+      warning: Για κάμερες σε χώρους εργασίας, ρώτα πρώτα τον DPO ή τον νομικό σου.
+    - ask: 'Καθαρό γραφείο και καθαρή οθόνη: έγγραφα και USB κλειδωμένα, οθόνη κλειδωμένη όταν λείπεις (Windows + L).'
+      status: part
+      summary: Το αυτόματο κλείδωμα μπαίνει από το Intune. Το χαρτί πάνω στο γραφείο δεν το βλέπει κανένα εργαλείο.
+      license: Δεν χρειάζεσαι άλλη άδεια.
+      steps:
+      - Εφάρμοσε το αυτόματο κλείδωμα της απαίτησης 5.2.
+      - 'Γράψε στην πολιτική ορθής χρήσης: κλείδωμα με **Windows + L**, έγγραφα σε συρτάρι, τίποτα στον εκτυπωτή.'
+      - Κάνε έναν γύρο στο γραφείο μία φορά τον μήνα, μετά το ωράριο.
+      evidence: Η πολιτική και οι σημειώσεις από τους ελέγχους.
+      sources:
+      - title: Machine inactivity limit
+        path: windows/client-management/mdm/policy-csp-localpoliciessecurityoptions
+    table:
+      included: Αυτόματο κλείδωμα οθόνης από το Intune
+      addon: Καμία άδεια Microsoft δεν το καλύπτει.
+      missing: Λείπουν κλειδαριές, κάμερες και αρχείο εισόδων.
+  - code: '16.2'
+    title: Συνέχεια λειτουργίας του χώρου
+    intro: Ρεύμα, θερμοκρασία, φωτιά, νερό.
+    kya:
+    - 23.δ
+    - 23.ε
+    nis2:
+    - 21.2.γ
+    iso:
+    - A.7.5
+    - A.7.11
+    gdpr:
+    - 32.1.β
+    items:
+    - ask: UPS, γεννήτρια, ψύξη, εφεδρικός εξοπλισμός και δίκτυο, πυρανίχνευση και πυρόσβεση, έλεγχος θερμοκρασίας, υγρασίας και πίεσης, ανίχνευση διαρροής νερού.
+      status: 'no'
+      summary: Εξοπλισμός του κτιρίου. Όσα έχεις μεταφέρει στο Microsoft 365 δεν εξαρτώνται από αυτόν.
+      license: Καμία άδεια Microsoft δεν το καλύπτει.
+      steps:
+      - Βάλε UPS σε servers, firewall και switches και ρύθμισε αυτόματο ομαλό κλείσιμο.
+      - Δοκίμασε το UPS μία φορά τον χρόνο. Οι μπαταρίες θέλουν αλλαγή. Αν δεν αντέχεις πολύωρη διακοπή, ζήτησε προσφορά για γεννήτρια.
+      - Βάλε αισθητήρα θερμοκρασίας και νερού που στέλνει ειδοποίηση στο κινητό.
+      - Αν ο server είναι σε υπόγειο ή κάτω από σωλήνες, μετάφερέ τον.
+      - Για ό,τι δεν αντέχει διακοπή, κράτησε εφεδρικό εξοπλισμό και δεύτερη γραμμή Internet.
+      - Αν υπάρξει απειλή βίας, πρόβλεψε ενίσχυση του προσωπικού ασφαλείας.
+      evidence: Πρακτικά συντήρησης και δοκιμών.
+    table:
+      included: Τίποτα
+      addon: Καμία άδεια Microsoft δεν το καλύπτει.
+      missing: Είναι εξοπλισμός του κτιρίου.
+- number: 17
+  title: Ασφαλής χρήση Τεχνητής Νοημοσύνης
+  requirements:
+  - code: '17.1'
+    title: Χρήση Τεχνητής Νοημοσύνης
+    intro: Το προσωπικό τη χρησιμοποιεί ήδη. Το ερώτημα είναι με ποιους όρους.
+    kya:
+    - 11.α
+    - 11.γ
+    nis2:
+    - 21.2.ζ
+    iso:
+    - A.5.10
+    - A.5.23
+    - A.8.12
+    gdpr:
+    - '25.1'
+    - '35.1'
+    items:
+    - ask: 'Σύντομη πολιτική: εγκεκριμένα εργαλεία, δεδομένα που απαγορεύονται σε δημόσια μοντέλα, κανόνες σύνδεσης με εταιρικά συστήματα, ανθρώπινος έλεγχος του αποτελέσματος.'
+      status: 'no'
+      summary: Μία σελίδα. Η αποδοχή της καταγράφεται με Terms of use, όπως στην απαίτηση 1.2.
+      license: Καμία άδεια Microsoft δεν γράφει την πολιτική. Το **Microsoft Purview Suite for Business Premium** βοηθά στην εφαρμογή της, με DLP στις συσκευές.
+      steps:
+      - Γράψε τα επιτρεπόμενα εργαλεία με το όνομά τους.
+      - 'Γράψε τι δεν μπαίνει ποτέ: προσωπικά δεδομένα, οικονομικά, κωδικοί, συμβάσεις, πηγαίος κώδικας.'
+      - Όρισε ότι άνθρωπος διαβάζει κάθε αποτέλεσμα πριν χρησιμοποιηθεί επίσημα.
+      evidence: Η πολιτική και οι αποδοχές.
+      sources:
+      - title: Terms of use
+        path: entra/identity/conditional-access/terms-of-use
+      - title: Άδειες Microsoft Purview
+        path: office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
+    - ask: Εξέτασε εταιρική συνδρομή AI, με διαχείριση ταυτότητας, καταγραφή, προστασία από απώλεια δεδομένων και εγγύηση ότι τα δεδομένα δεν εκπαιδεύουν μοντέλα.
+      status: part
+      summary: Το Copilot Chat με εταιρικό λογαριασμό έχει enterprise data protection. Τα prompts δεν εκπαιδεύουν τα μοντέλα.
+      license: Για κανόνες DLP μέσα στο Copilot, η τεκμηρίωση της Microsoft ζητά άδεια **E5**. Ρώτησε τον partner σου αν σε καλύπτει το **Microsoft Purview Suite for Business Premium**.
+      steps:
+      - Ζήτησε από όλους να μπαίνουν στο **m365.cloud.microsoft/chat** με τον εταιρικό λογαριασμό.
+      - Δείξε τους πώς ξεχωρίζουν τον εταιρικό από τον προσωπικό λογαριασμό.
+      - Εξήγησε ότι το Copilot Chat δεν διαβάζει από μόνο του τα εταιρικά αρχεία. Αυτό το κάνει το Microsoft Copilot, με χωριστή άδεια.
+      evidence: Η πολιτική με το εγκεκριμένο εργαλείο και το υλικό εκπαίδευσης.
+      warning: Οι αναζητήσεις στο web περνούν από το Bing, με δικούς του όρους.
+      sources:
+      - title: Enterprise data protection
+        path: copilot/plan/enterprise-data-protection
+      - title: Privacy στο Copilot Chat
+        path: copilot/plan/privacy-and-protections
+      - title: DLP για Copilot
+        path: purview/dlp-microsoft365-copilot-location-learn-about
+    - ask: Αποκλεισμός των μη εγκεκριμένων εργαλείων AI.
+      status: part
+      summary: Βλέπεις τη χρήση στο Cloud discovery και μπλοκάρεις διευθύνσεις μία μία στο Defender.
+      license: '**Microsoft Defender Suite for Business Premium**, που περιλαμβάνει το πλήρες Defender for Cloud Apps.'
+      steps:
+      - Άνοιξε το **security.microsoft.com**, πήγαινε **Cloud apps › Cloud discovery › Discovered apps** και φίλτραρε με κατηγορία **Generative AI**.
+      - Βάλε όσα δεν εγκρίνεις στα **Settings › Endpoints › Indicators › IP addresses or URLs/Domains**.
+      - Πες στο προσωπικό τι να χρησιμοποιεί στη θέση τους, την ίδια μέρα.
+      evidence: Η αναφορά και οι indicators.
+      warning: Πιάνει μόνο εταιρικές συσκευές. Το προσωπικό κινητό μένει έξω.
+      sources:
+      - title: Manage generative AI apps
+        path: copilot/manage/manage-generative-ai-apps
+      - title: Indicators για IP και URL
+        path: defender-endpoint/indicator-ip-domain
+      - title: Defender Suite για Business Premium
+        path: microsoft-365/admin/security-and-compliance/add-defender-suite-business-premium
+    - ask: AI agents με ελάχιστα δικαιώματα και ανθρώπινη έγκριση για κρίσιμες ενέργειες.
+      status: part
+      summary: Στο admin center βλέπεις τους agents, ορίζεις ποιος τους χρησιμοποιεί και τους μπλοκάρεις. Την έγκριση ανά ενέργεια τη σχεδιάζεις στον ίδιο τον agent.
+      license: '**Microsoft Agent 365**, για διαχείριση και πολιτικές πρόσβασης στους agents.'
+      steps:
+      - Άνοιξε το **admin.microsoft.com** και πήγαινε **Agents › All agents**. Δες ποιοι υπάρχουν και μπλόκαρε όσους δεν ξέρεις.
+      - Στο **Agents › Settings › User access** όρισε ποιοι χρήστες έχουν πρόσβαση.
+      - Για κάθε agent που στέλνει, πληρώνει ή σβήνει, ζήτησε βήμα έγκρισης από άνθρωπο.
+      evidence: Η λίστα agents με υπεύθυνο και δικαιώματα.
+      sources:
+      - title: Agent actions
+        path: microsoft-agent-365/admin/agent-actions
+      - title: Agent settings
+        path: microsoft-agent-365/admin/agent-settings
+      - title: Microsoft Agent 365
+        path: office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
+    - ask: Το AI στο μητρώο αγαθών, με ιδιοκτήτη και συνδέσεις. Εξέτασε τις υποχρεώσεις του Κανονισμού (ΕΕ) 2024/1689. Αν δίνεις chatbot σε πελάτες, ενημέρωσέ τους ότι μιλούν με AI.
+      status: 'no'
+      summary: Νομική και οργανωτική δουλειά.
+      license: '**Microsoft Agent 365** για μητρώο των agents. Η κατάταξη κινδύνου δεν καλύπτεται από άδεια.'
+      steps:
+      - 'Πρόσθεσε στο μητρώο στήλη AI: μοντέλα, agents, MCP servers, δεδομένα που διαβάζουν, υπεύθυνος.'
+      - Σημείωσε όσα αφορούν προσλήψεις, αξιολόγηση ή πιστοληπτική ικανότητα και ζήτησε νομική γνώμη.
+      - Αν έχεις chatbot στο site, γράψε καθαρά στην πρώτη οθόνη ότι ο επισκέπτης μιλά με AI.
+      evidence: Το μητρώο με την κατάταξη και screenshot του chatbot.
+      sources:
+      - title: Microsoft Agent 365
+        path: office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
+    - ask: Παρακολούθηση του κόστους των agents ως ένδειξη κατάχρησης κλειδιών. Εκπαίδευση σε σωστές εντολές, επαλήθευση, prompt injection, κακόβουλο κώδικα και deepfakes.
+      status: 'no'
+      summary: Απότομη αύξηση κόστους μπορεί να σημαίνει ότι έχει διαρρεύσει κλειδί.
+      license: '**Microsoft Defender Suite for Business Premium** για την εκπαίδευση. Το όριο δαπάνης ορίζεται στον πάροχο AI, χωρίς άδεια Microsoft.'
+      steps:
+      - Βάλε όριο δαπάνης και ειδοποίηση σε κάθε πάροχο AI.
+      - Κράτησε τα κλειδιά API στον password manager και άλλαζέ τα όταν φεύγει κάποιος.
+      - 'Στην ετήσια εκπαίδευση πρόσθεσε δύο παραδείγματα: ένα έγγραφο με κρυμμένη εντολή προς το AI και ένα ψεύτικο τηλεφώνημα από τον διευθυντή.'
+      evidence: Όρια δαπάνης, λίστα κλειδιών, υλικό εκπαίδευσης.
+      sources:
+      - title: Defender Suite για Business Premium
+        path: microsoft-365/admin/security-and-compliance/add-defender-suite-business-premium
+    table:
+      included: Copilot Chat με enterprise data protection, αποκλεισμός διευθύνσεων στο Defender
+      addon: '**Defender Suite for Business Premium** για αποκλεισμό εργαλείων AI, **Purview Suite for Business Premium** για DLP στις συσκευές, **Agent 365** για agents'
+      note: Για DLP μέσα στο Copilot η τεκμηρίωση ζητά E5. Ρώτησε τον partner σου.
+      missing: Την πολιτική και το μητρώο τα κάνεις εσύ. Λείπει ο πλήρης έλεγχος εργαλείων και agents.
