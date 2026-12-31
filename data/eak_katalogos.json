@@ -2,8 +2,8 @@
  "source": "https://cyber.gov.gr/ethnikos-katalogos-apokleismoy-kakovoylon-istotopon/",
  "endpoint": "https://cyber.gov.gr/wp-json/cyber/v1/datatable/12",
  "license": "CC BY-ND 4.0",
- "catalogUpdated": "2026-12-30 15:52:00",
- "checked": "2026-12-31T00:49:19+0200",
+ "catalogUpdated": "2026-12-31 12:06:00",
+ "checked": "2026-12-31T15:15:59+0200",
  "total": 379,
  "rawTotal": 499,
  "statuses": {
@@ -168,7 +168,7 @@
   "eu-pharm24.com",
   "eu-pharmacy.online",
   "eue7mjt7uadjf3ay7d5i6uogyq0wxbqs.lambda-url.eu-south-2.on.aws",
-  "ewlifewilufhieufhiweuhfiuwhfiuwhiuwehfiulwehfqiuehqeliwufhlq.bcdn.net",
+  "ewlifewilufhieufhiweuhfiuwhfiuwhiuwehfiulwehfqiuehqeliwufhlq.b-cdn.net",
   "exptablets.com",
   "farmakeio-heraklion.com",
   "farmakeio-patras.com",
@@ -1190,7 +1190,7 @@
    "decision": "38390 ΕΞ/29-12-2026",
    "status": "Ενεργή"
   },
-  "ewlifewilufhieufhiweuhfiuwhfiuwhiuwehfiulwehfqiuehqeliwufhlq.bcdn.net": {
+  "ewlifewilufhieufhiweuhfiuwhfiuwhiuwehfiulwehfqiuehqeliwufhlq.b-cdn.net": {
    "from": "2026-12-29",
    "to": "2027-03-29",
    "decision": "38390 ΕΞ/29-12-2026",
@@ -2692,6 +2692,38 @@
   }
  },
  "changes": [
+  {
+   "detected": "2026-12-31T15:15:59+0200",
+   "catalogUpdated": "2026-12-31 12:06:00",
+   "previousUpdated": "2026-12-30 15:52:00",
+   "statusColumn": "",
+   "activeBefore": 378,
+   "activeAfter": 378,
+   "added": [
+    {
+     "value": "ewlifewilufhieufhiweuhfiuwhfiuwhiuwehfiulwehfqiuehqeliwufhlq.b-cdn.net",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true
+    }
+   ],
+   "removed": [
+    {
+     "value": "ewlifewilufhieufhiweuhfiuwhfiuwhiuwehfiulwehfqiuehqeliwufhlq.bcdn.net",
+     "from": "2026-12-29",
+     "to": "2027-03-29",
+     "decision": "38390 ΕΞ/29-12-2026",
+     "status": "Ενεργή",
+     "inCsv": true,
+     "expired": false,
+     "selfExpires": false
+    }
+   ],
+   "revoked": [],
+   "modified": []
+  },
   {
    "detected": "2026-12-31T00:49:19+0200",
    "catalogUpdated": "2026-12-30 15:52:00",
